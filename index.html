@@ -1,0 +1,4002 @@
+<!doctype html>
+<html lang="ko" data-theme="dark" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0C1015">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>전세·월세 계약 함정 체커</title>
+<meta name="description" content="전세·월세 계약 조건을 넣으면 보증금 반환 위험도를 0~100으로 계산하고, 계약 전·계약 당일·잔금 단계별 함정 체커와 필수 특약 10종을 한 화면에. 4개국어, 로그인·서버 없음.">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="함정 체커">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lease Trap Checker">
+<meta property="og:title" content="전세·월세 계약 함정 체커 — 1분 위험 진단">
+<meta property="og:description" content="보증금 반환 위험도를 0~100으로 계산하고, 단계별 함정 체커와 필수 특약 10종, HUG 금액 요건 점검까지 한 화면에. 4개국어, 로그인 없음.">
+<meta property="og:url" content="https://cr7nhjjh7d-maker.github.io/lease-trap-checker/">
+<meta property="og:image" content="https://cr7nhjjh7d-maker.github.io/lease-trap-checker/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="전세·월세 계약 함정 체커 — 1분 위험 진단">
+<meta name="twitter:image" content="https://cr7nhjjh7d-maker.github.io/lease-trap-checker/og-image.png">
+
+<script>
+(function(){try{var t=localStorage.getItem('ltc.ui');if(t){t=JSON.parse(t);}if(t&&(t.theme==='light'||t.theme==='dark')){document.documentElement.setAttribute('data-theme',t.theme);}else{document.documentElement.setAttribute('data-theme',(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');}if(t&&(t.lang==='en'||t.lang==='ja'||t.lang==='zh'||t.lang==='ko')){document.documentElement.lang=t.lang;}}catch(e){}})();
+</script>
+<style>/* 전세·월세 계약 함정 체커 — 스타일 (종이 계약서 · 도장 · 눈금 게이지 · 모바일 우선 44px) */
+
+:root {
+  --r-lg: 18px;
+  --r-md: 13px;
+  --r-sm: 9px;
+  --tap: 44px;
+  --safe: #2F7D5B;
+  --risk: #D2691E;
+  --high: #C0392B;
+  --junk: #8E1B12;
+}
+html[data-theme="dark"] {
+  --bg: #0C1015;
+  --bg2: #11161D;
+  --panel: #151C24;
+  --panel2: #1C242E;
+  --line: #2A343F;
+  --line2: #3A4753;
+  --ink: #EDE7DA;
+  --muted: #A0ABA7;
+  --muted2: #7D8A87;
+  --stamp: #E4705A;
+  --safe: #64D6A4;
+  --amber: #F0C265;
+  --risk: #F0913F;
+  --high: #F0705C;
+  --junk: #FF8A7A;
+  --blue: #7FB3E0;
+  --shadow: 0 10px 26px rgba(0, 0, 0, .42);
+  --paper: #182028;
+  --glow: radial-gradient(120% 86% at 82% -8%, rgba(228, 112, 90, .13), transparent 62%);
+}
+html[data-theme="light"] {
+  --bg: #F2EDE2;
+  --bg2: #FAF6EC;
+  --panel: #FFFDF7;
+  --panel2: #F4EEE1;
+  --line: #E1D6C1;
+  --line2: #C9BBA1;
+  --ink: #1B1A16;
+  --muted: #5C5546;
+  --muted2: #7B7361;
+  --stamp: #B4392A;
+  --safe: #2C7454;
+  --amber: #94620A;
+  --risk: #A75A18;
+  --high: #B2321F;
+  --junk: #8A1B10;
+  --blue: #2F5F8F;
+  --shadow: 0 6px 18px rgba(60, 48, 30, .10);
+  --paper: #FFFDF7;
+  --glow: radial-gradient(120% 86% at 82% -8%, rgba(180, 57, 42, .08), transparent 64%);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  background: var(--glow), var(--bg);
+  color: var(--ink);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Segoe UI', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-x: hidden;
+  min-height: 100vh;
+  padding-bottom: calc(26px + env(safe-area-inset-bottom));
+  -webkit-tap-highlight-color: transparent;
+}
+body, .app { max-width: 100%; }
+img, svg { max-width: 100%; }
+
+.app { max-width: 760px; margin: 0 auto; padding: calc(10px + env(safe-area-inset-top)) 14px 0; }
+@media (min-width: 620px) { .app { padding: 20px 20px 0; } }
+
+/* ----------------------------------------------------------------- header */
+.top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 2px 2px 12px; }
+.brand { display: flex; gap: 10px; align-items: center; min-width: 0; }
+.logo {
+  flex: 0 0 auto;
+  width: 42px; height: 42px;
+  color: var(--stamp);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: grid; place-items: center;
+  box-shadow: var(--shadow);
+}
+.logo svg { width: 32px; height: 32px; display: block; }
+.brandtx { min-width: 0; }
+.appname {
+  font-family: 'Hahmlet', 'Pretendard', ui-serif, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.18;
+  margin: 0;
+  letter-spacing: -.3px;
+}
+.tagline { margin: 3px 0 0; font-size: 11px; color: var(--muted); line-height: 1.35; overflow-wrap: anywhere; }
+.topacts { display: flex; gap: 6px; flex: 0 0 auto; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: var(--tap);
+  padding: 0 14px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line2);
+  background: var(--panel2);
+  color: var(--ink);
+  font: inherit; font-weight: 700; font-size: 14px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none; user-select: none;
+  text-decoration: none;
+}
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--stamp); border-color: transparent; color: #FFF7F2; }
+html[data-theme="dark"] .btn.primary { color: #1A0C08; }
+.btn.ghost { background: transparent; }
+.btn.danger { color: var(--stamp); border-color: var(--line2); }
+.btn.wide { width: 100%; margin-top: 10px; }
+.btn.sm { min-height: var(--tap); font-size: 12.5px; padding: 0 11px; }
+.btn.aibtn {
+  width: 100%;
+  min-height: 50px;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--stamp) 16%, transparent), color-mix(in srgb, var(--blue) 14%, transparent));
+  border-color: var(--line2);
+}
+.iconbtn {
+  width: var(--tap); height: var(--tap); min-width: var(--tap);
+  display: grid; place-items: center;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 17px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.langbtn { min-width: 62px; padding: 0 10px; font-size: 13px; letter-spacing: .5px; }
+.langbtn svg { width: 9px; height: 6px; opacity: .7; }
+
+/* ------------------------------------------------------------------- tabs */
+.tabs {
+  position: sticky;
+  top: env(safe-area-inset-top);
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  padding: 5px;
+  margin: 0 0 12px;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+.tab {
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: var(--tap);
+  padding: 0 3px;
+  border: 0; border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit; font-size: 11.5px; font-weight: 800;
+  cursor: pointer;
+  min-width: 0;
+}
+.tab .tlab { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tab .tico { font-size: 14px; }
+.tab.on { background: var(--panel); color: var(--ink); box-shadow: var(--shadow); }
+
+/* ------------------------------------------------------------------ cards */
+.card {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 14px;
+  margin: 0 0 12px;
+  box-shadow: var(--shadow);
+}
+.cardhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.h2 {
+  display: flex; align-items: center; gap: 7px; margin: 0;
+  font-family: 'Hahmlet', 'Pretendard', ui-serif, system-ui, sans-serif;
+  font-weight: 700; font-size: 16.5px; letter-spacing: -.1px;
+}
+.h2 > span:first-child { font-size: 15px; }
+.pill {
+  flex: 0 0 auto;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px; font-weight: 700;
+  color: var(--muted);
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+.note { margin: 8px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--muted2); overflow-wrap: anywhere; }
+.mini { font-size: 10.5px; color: var(--muted2); }
+
+/* ------------------------------------------------------------------- hero */
+.hero { padding: 16px 14px 12px; overflow: hidden; }
+.hero-top { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 6px; align-items: center; }
+@media (min-width: 460px) { .hero-top { grid-template-columns: minmax(0, 186px) minmax(0, 1fr); gap: 14px; } }
+.gauge { position: relative; min-width: 0; }
+.gaugesvg { width: 100%; height: auto; display: block; }
+#needle { transition: transform .65s cubic-bezier(.22, .9, .28, 1); }
+#arcVal { transition: stroke-dasharray .65s ease, stroke .4s ease; }
+.greadout { display: flex; align-items: baseline; gap: 4px; }
+.greadout b {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: clamp(30px, 9vw, 40px);
+  line-height: 1; font-weight: 700; letter-spacing: -1.5px;
+  color: var(--lvl, var(--muted));
+}
+.greadout .gmax { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: var(--muted2); }
+.hlab { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+.riskcol { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.stamp {
+  display: inline-flex; align-items: center; gap: 4px;
+  transform: rotate(-4deg);
+  font-family: 'Hahmlet', 'Pretendard', ui-serif, serif;
+  font-weight: 700;
+  font-size: 12.5px;
+  letter-spacing: .5px;
+  color: var(--lvl, var(--muted));
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  padding: 1px 8px 2px;
+  opacity: .95;
+}
+.stamplv { font-size: 11px; color: var(--muted); line-height: 1.42; overflow-wrap: anywhere; }
+.lvl-safe { --lvl: var(--safe); }
+.lvl-care { --lvl: var(--amber); }
+.lvl-risk { --lvl: var(--risk); }
+.lvl-high { --lvl: var(--high); }
+.lvl-junk { --lvl: var(--junk); }
+.lvl-none { --lvl: var(--muted); }
+
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 13px; }
+.stat { min-width: 0; padding: 8px 10px; border-radius: var(--r-md); background: var(--panel2); border: 1px solid var(--line); }
+.stat.main { grid-column: 1 / -1; }
+.stat span { display: block; font-size: 10.5px; color: var(--muted2); font-weight: 700; }
+.stat b {
+  display: block;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: clamp(15px, 4.6vw, 19px);
+  line-height: 1.24;
+  overflow-wrap: anywhere;
+}
+.stat.main b { font-size: clamp(24px, 7.6vw, 34px); letter-spacing: -1px; color: var(--lvl, var(--ink)); }
+
+/* ------------------------------------------------------- 집값 구성 막대 */
+.housebar { margin-top: 12px; }
+.housebar .hbtitle { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font-size: 11px; color: var(--muted2); font-weight: 700; }
+.housebar .hbtitle b { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: var(--muted); }
+.hbar {
+  position: relative;
+  display: flex;
+  height: 26px;
+  margin: 14px 0 6px;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid var(--line2);
+  background: var(--panel2);
+}
+.hbar i { display: block; height: 100%; transition: width .45s ease; }
+.hbar .seg-senior { background: repeating-linear-gradient(135deg, var(--line2) 0 4px, transparent 4px 8px); background-color: color-mix(in srgb, var(--line2) 40%, var(--panel2)); }
+.hbar .seg-dep { background: var(--blue, #7FB3E0); opacity: .9; }
+.hbar .seg-free { background: color-mix(in srgb, var(--safe) 34%, transparent); }
+.hbar .mark {
+  position: absolute; top: -12px; bottom: -4px; width: 0;
+  border-left: 2px dashed var(--muted);
+  transition: left .45s ease;
+}
+.hbar .mark::after {
+  content: ''; position: absolute; left: -3px; bottom: -3px;
+  border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid var(--muted);
+}
+.hblegend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 10.5px; color: var(--muted2); }
+.hblegend span { display: inline-flex; align-items: center; gap: 4px; }
+.hblegend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+.hblegend .k-senior { background: color-mix(in srgb, var(--line2) 55%, var(--panel2)); }
+.hblegend .k-dep { background: var(--blue, #7FB3E0); opacity: .9; }
+.hblegend .k-free { background: color-mix(in srgb, var(--safe) 34%, transparent); }
+.hblegend .k-mark { background: none; border-left: 2px dashed var(--muted); border-radius: 0; height: 10px; width: 0; }
+.overbadge {
+  display: inline-flex; align-items: center; gap: 4px;
+  margin-top: 6px;
+  font-size: 11px; font-weight: 800;
+  color: var(--high);
+  background: color-mix(in srgb, var(--high) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--high) 42%, transparent);
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+
+/* ------------------------------------------------------------------ form */
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.exchip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: var(--tap);
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px dashed var(--line2);
+  background: var(--panel2);
+  color: var(--ink);
+  font: inherit; font-size: 12px; font-weight: 700;
+  cursor: pointer; touch-action: manipulation;
+  max-width: 100%;
+}
+.exchip:active { border-style: solid; }
+.exchip span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin: 2px 0 10px; }
+.seg.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.segbtn {
+  min-height: var(--tap);
+  padding: 0 8px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: var(--muted);
+  font: inherit; font-size: 12px; font-weight: 800;
+  cursor: pointer; touch-action: manipulation;
+  min-width: 0;
+}
+.segbtn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.segbtn:active { transform: translateY(1px); }
+
+.cform { display: grid; gap: 9px; }
+.frow { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.frow2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.flab { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+.fin {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 8px 11px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line2);
+  background: var(--panel2);
+  color: var(--ink);
+  font: inherit; font-size: 16px;
+}
+select.fin { -webkit-appearance: none; appearance: none; background-image: none; }
+.fin:focus-visible, .btn:focus-visible, .tab:focus-visible, .minibtn:focus-visible, .exchip:focus-visible,
+.segbtn:focus-visible, .chkrow:focus-visible, .stagebtn:focus-visible, .alloc:focus-visible { outline: 2px solid var(--stamp); outline-offset: 2px; }
+.unit { font-size: 11px; color: var(--muted2); }
+.toggles { display: grid; gap: 6px; margin-top: 2px; }
+.togrow {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: var(--tap);
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--panel2);
+}
+.togrow .tlab2 { font-size: 12.5px; font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+.sw {
+  flex: 0 0 auto;
+  width: 52px; height: var(--tap);
+  border: 0; background: transparent;
+  position: relative; cursor: pointer; padding: 0; touch-action: manipulation;
+}
+.sw::before {
+  content: ''; position: absolute; left: 2px; top: 50%; transform: translateY(-50%);
+  width: 48px; height: 28px; border-radius: 999px;
+  border: 1px solid var(--line2); background: var(--panel);
+  transition: background .18s ease, border-color .18s ease;
+}
+.sw::after {
+  content: ''; position: absolute; left: 6px; top: 50%; margin-top: -10px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--muted2); opacity: .75;
+  transition: transform .18s ease, background .18s ease, opacity .18s ease;
+}
+.sw[aria-checked="true"]::before { background: color-mix(in srgb, var(--stamp) 28%, var(--panel)); border-color: var(--stamp); }
+.sw[aria-checked="true"]::after { transform: translateX(20px); background: var(--stamp); opacity: 1; }
+.sw:focus-visible { outline: 2px solid var(--stamp); outline-offset: 2px; border-radius: 999px; }
+
+/* ------------------------------------------------------------------ why */
+.whylist { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 7px; }
+.whylist li {
+  display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 7px;
+  padding: 9px 10px;
+  border-radius: var(--r-sm);
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.whylist li.good { border-left: 3px solid var(--safe); }
+.whylist li.bad { border-left: 3px solid var(--high); }
+.whylist .wico { font-size: 13px; line-height: 1.35; }
+.whylist b { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 700; }
+
+.factors { display: grid; gap: 7px; margin-top: 4px; }
+.fac { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; align-items: center; font-size: 11.5px; }
+.fac .fname { color: var(--muted); font-weight: 700; }
+.fac .fpts { font-family: 'JetBrains Mono', ui-monospace, monospace; color: var(--muted2); font-size: 11px; }
+.fac .ftrack { grid-column: 1 / -1; height: 7px; border-radius: 4px; background: var(--panel2); overflow: hidden; border: 1px solid var(--line); }
+.fac .ftrack i { display: block; height: 100%; background: var(--lvl, var(--stamp)); opacity: .8; transition: width .4s ease; }
+
+/* -------------------------------------------------------------- alternatives */
+.alts { display: grid; gap: 8px; }
+.alt {
+  display: grid; gap: 3px;
+  padding: 10px 11px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--panel2);
+}
+.alt.best { border-color: color-mix(in srgb, var(--safe) 55%, var(--line)); background: color-mix(in srgb, var(--safe) 9%, var(--panel2)); }
+.althead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.altname { font-size: 12.5px; font-weight: 800; min-width: 0; overflow-wrap: anywhere; }
+.altscore { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; font-weight: 700; color: var(--lvl, var(--ink)); white-space: nowrap; }
+.alt p { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
+.alt .altacts { display: flex; gap: 6px; margin-top: 5px; flex-wrap: wrap; }
+
+.hugbox { display: grid; gap: 6px; }
+.hugline { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--muted); }
+.hugline b { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: var(--ink); text-align: right; overflow-wrap: anywhere; }
+.hugflag { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line2); }
+.hugflag.ok { color: var(--safe); border-color: color-mix(in srgb, var(--safe) 45%, transparent); }
+.hugflag.no { color: var(--high); border-color: color-mix(in srgb, var(--high) 45%, transparent); background: color-mix(in srgb, var(--high) 10%, transparent); }
+.warnline {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  border: 1px dashed color-mix(in srgb, var(--high) 55%, var(--line2));
+  background: color-mix(in srgb, var(--high) 8%, transparent);
+  font-size: 11.5px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------------ saved */
+.savedlist { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 7px; }
+.savedrow {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px; align-items: center;
+  padding: 4px 4px 4px 8px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--panel2);
+}
+.savedrow .sname { display: block; font-size: 12.5px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.savedrow .smeta { display: block; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10.5px; color: var(--muted2); }
+.sdot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 5px; background: var(--lvl, var(--muted)); }
+.savebtn {
+  width: var(--tap); height: var(--tap);
+  display: grid; place-items: center;
+  border: 0; background: transparent; color: var(--muted); font-size: 15px;
+  border-radius: 10px; cursor: pointer; touch-action: manipulation;
+}
+.savebtn:active { background: var(--line); }
+
+/* ------------------------------------------------------------------ check */
+.stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-bottom: 10px; }
+.stagebtn {
+  display: grid; gap: 1px; justify-items: center;
+  min-height: 56px;
+  padding: 5px 3px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: var(--muted);
+  font: inherit; cursor: pointer; touch-action: manipulation;
+  min-width: 0;
+}
+.stagebtn .sname2 { font-size: 11.5px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.stagebtn .scount { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10.5px; }
+.stagebtn[aria-selected="true"] { background: var(--panel); color: var(--ink); border-color: var(--line2); box-shadow: var(--shadow); }
+.stagebtn.done .scount { color: var(--safe); }
+.stagesub { margin: 0 0 8px; font-size: 11.5px; color: var(--muted2); }
+.pbar { height: 6px; border-radius: 4px; background: var(--panel2); overflow: hidden; border: 1px solid var(--line); margin: 8px 0 2px; }
+.pbar i { display: block; height: 100%; background: var(--safe); transition: width .3s ease; }
+
+.chklist { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.chkrow {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr) 14px; gap: 4px; align-items: start;
+  padding: 5px 8px 5px 2px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--panel2);
+}
+.cboxbtn {
+  width: 44px; min-height: 44px;
+  display: grid; place-items: center;
+  border: 0; background: transparent; color: var(--ink);
+  padding: 0; border-radius: 10px;
+  cursor: pointer; touch-action: manipulation;
+}
+.cboxbtn .cbox {
+  width: 26px; height: 26px;
+  border-radius: 6px;
+  border: 1.5px solid var(--line2);
+  display: grid; place-items: center;
+  font-size: 14px; color: transparent;
+  background: var(--panel);
+}
+.cboxbtn[aria-checked="true"] .cbox { background: var(--safe); border-color: var(--safe); color: #08130E; }
+.ctext {
+  display: block; width: 100%; min-height: 44px;
+  padding: 8px 2px;
+  border: 0; background: transparent; color: var(--ink);
+  font: inherit; text-align: left; cursor: pointer;
+  touch-action: manipulation; min-width: 0;
+}
+.ctext .ctitle { display: block; font-size: 12.5px; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+.ctext .csum { display: block; font-size: 11px; color: var(--muted2); line-height: 1.45; margin-top: 2px; overflow-wrap: anywhere; }
+.cboxbtn[aria-checked="true"] + .ctext .ctitle { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+.chkrow .cmore { color: var(--muted2); font-size: 13px; margin-top: 14px; }
+.chkall { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+/* ----------------------------------------------------------------- clause */
+.clausetop { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.chips { display: flex; gap: 5px; flex-wrap: wrap; }
+.chip {
+  min-height: var(--tap);
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font: inherit; font-size: 11.5px; font-weight: 800;
+  cursor: pointer; touch-action: manipulation;
+}
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.clauselist { display: grid; gap: 8px; }
+.clause {
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  padding: 10px 11px;
+}
+.clause.starred { border-color: color-mix(in srgb, var(--amber) 55%, var(--line)); }
+.clhead { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.clno {
+  flex: 0 0 auto;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10.5px; font-weight: 700;
+  color: var(--stamp);
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  padding: 1px 5px;
+  margin-top: 1px;
+}
+.cltitle { font-size: 13px; font-weight: 800; line-height: 1.35; min-width: 0; overflow-wrap: anywhere; }
+.clstar {
+  flex: 0 0 auto;
+  width: var(--tap); height: var(--tap);
+  display: grid; place-items: center;
+  border: 0; background: transparent; color: var(--muted2);
+  font-size: 17px; border-radius: 10px; cursor: pointer; touch-action: manipulation;
+  margin: -8px -6px 0 0;
+}
+.clstar[aria-pressed="true"] { color: var(--amber); }
+.clbody {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.62;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.clause.open .clbody { -webkit-line-clamp: unset; display: block; }
+.cltags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+.cltag {
+  font-size: 9.5px; font-weight: 800;
+  color: var(--muted2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 1px 7px;
+  background: var(--panel);
+}
+.clacts { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.clacts .btn { flex: 1 1 96px; }
+
+/* -------------------------------------------------------------------- ref */
+.reflist { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.reflist a {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: 50px;
+  padding: 8px 11px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 12.5px; font-weight: 700;
+  touch-action: manipulation;
+}
+.reflist a .arw { color: var(--muted2); font-size: 13px; }
+.reflist a .rsub { display: block; font-size: 10.5px; color: var(--muted2); font-weight: 500; overflow-wrap: anywhere; }
+.basislist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.basislist li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 6px; font-size: 11.5px; color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
+.basislist .bnum { font-family: 'JetBrains Mono', ui-monospace, monospace; color: var(--muted2); font-size: 10.5px; }
+
+/* ------------------------------------------------------------- backup/ai */
+.brow { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+.brow .btn, .filelabel { flex: 1 1 132px; min-height: var(--tap); font-size: 12.5px; }
+.filelabel { display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; }
+.airow { margin: 0 0 12px; }
+.promptlink { display: flex; }
+.promptlink[hidden] { display: none !important; }
+
+.foot { padding: 6px 6px 10px; text-align: center; }
+.foot p { margin: 0; font-size: 10.5px; color: var(--muted2); line-height: 1.5; }
+
+/* --------------------------------------------------------- undo/toast/modal */
+.undobar {
+  position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom));
+  transform: translateX(-50%); z-index: 60;
+  display: flex; align-items: center; gap: 10px;
+  width: calc(100% - 24px); max-width: 420px;
+  padding: 8px 8px 10px 14px;
+  border-radius: var(--r-md);
+  background: var(--ink); color: var(--bg);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .38);
+  overflow: hidden;
+}
+.undobar .utext { flex: 1 1 auto; font-size: 12.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ubtn {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px;
+  min-height: var(--tap); padding: 0 12px;
+  border-radius: 10px; border: 0;
+  background: var(--stamp); color: #FFF7F2;
+  font: inherit; font-size: 12.5px; font-weight: 800;
+  cursor: pointer;
+}
+.ucount { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; opacity: .85; }
+.uprogress { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--stamp); transform-origin: left center; animation: ushrink 6s linear forwards; }
+@keyframes ushrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.toast {
+  position: fixed; left: 50%; bottom: calc(78px + env(safe-area-inset-bottom));
+  transform: translateX(-50%); z-index: 70;
+  max-width: calc(100% - 28px);
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--ink); color: var(--bg);
+  font-size: 12.5px; font-weight: 700;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .35);
+  text-align: center;
+  animation: toastin .18s ease;
+}
+@keyframes toastin { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+.modal { position: fixed; inset: 0; z-index: 80; display: flex; align-items: flex-end; justify-content: center; }
+.modalback { position: absolute; inset: 0; background: rgba(0, 0, 0, .52); }
+.sheet {
+  position: relative;
+  width: 100%; max-width: 540px; max-height: 86vh;
+  overflow: auto; -webkit-overflow-scrolling: touch;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px 20px 0 0;
+  padding: 14px 14px calc(18px + env(safe-area-inset-bottom));
+  animation: sheetin .22s ease;
+}
+@keyframes sheetin { from { transform: translateY(14px); opacity: .62; } to { transform: none; opacity: 1; } }
+.sheethead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.sheetbody { display: grid; gap: 8px; }
+.confirmtext { font-size: 13px; line-height: 1.55; margin: 0 0 6px; overflow-wrap: anywhere; }
+.copybox {
+  width: 100%;
+  min-height: 150px;
+  padding: 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line2);
+  background: var(--panel2);
+  color: var(--ink);
+  font-family: 'Pretendard', system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+  resize: vertical;
+}
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .001ms !important; transition-duration: .001ms !important; } }
+</style>
+<!--PU-HEAD-->
+<style id="pu-css">
+/* ============================================================
+   PU — 공통 하단 바 · ⚙️ 화면 설정 시트 (2026-12-17)
+   · 색은 앱마다 다른 변수(--card/--panel 등)에 기대지 않고 자체 팔레트를 쓴다.
+     라이트/다크는 html[data-pu-theme] 로만 결정되므로 10개 앱에서 똑같이 보인다.
+   · 강조색만 앱의 --accent 가 있으면 그대로 빌려 앱 색감을 유지한다.
+   ============================================================ */
+html[data-pu-theme="light"]{
+  --pu-surface:#FFFFFF;
+  --pu-surface2:#F1F4F8;
+  --pu-ink:#121A24;
+  --pu-ink2:#39465A;
+  --pu-muted:#6B7686;
+  --pu-line:rgba(15,23,35,.13);
+  --pu-line2:rgba(15,23,35,.22);
+  --pu-bar:rgba(255,255,255,.94);
+  --pu-barline:rgba(15,23,35,.10);
+  --pu-chip:#FBFCFE;
+  --pu-shadow:0 -18px 48px -18px rgba(15,23,35,.28);
+}
+html[data-pu-theme="dark"], html[data-pu]:not([data-pu-theme]){
+  --pu-surface:#171C26;
+  --pu-surface2:#10151D;
+  --pu-ink:#F0ECE3;
+  --pu-ink2:#C8C2B6;
+  --pu-muted:#8C96A6;
+  --pu-line:rgba(255,255,255,.13);
+  --pu-line2:rgba(255,255,255,.24);
+  --pu-bar:rgba(12,15,21,.88);
+  --pu-barline:rgba(255,255,255,.10);
+  --pu-chip:#1D2430;
+  --pu-shadow:0 -18px 48px -18px rgba(0,0,0,.62);
+}
+html[data-pu]{
+  --pu-accent:var(--accent, #4FBFAD);
+}
+
+/* 하단 바가 마지막 콘텐츠를 가리지 않도록 본문 끝에 자리를 남긴다 */
+html[data-pu] body{
+  padding-bottom:calc(62px + env(safe-area-inset-bottom)) !important;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+html[data-pu] input,
+html[data-pu] textarea,
+html[data-pu] pre,
+html[data-pu] code,
+html[data-pu] blockquote,
+html[data-pu] [contenteditable="true"],
+html[data-pu] .pu-selectable{
+  -webkit-user-select:text !important; user-select:text !important;
+  -webkit-touch-callout:default;
+}
+/* 앱이 상단에 두던 테마/언어 버튼은 화면에서 감춘다(설정 시트로 통합) */
+.pu-hide{ display:none !important; }
+
+#puBar{
+  position:fixed; left:0; right:0; bottom:0; z-index:40;
+  display:flex; align-items:center; gap:8px;
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+  background:var(--pu-bar);
+  border-top:1px solid var(--pu-barline);
+  -webkit-backdrop-filter:saturate(160%) blur(14px);
+  backdrop-filter:saturate(160%) blur(14px);
+  box-sizing:border-box;
+  font-family:var(--f-read, 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif);
+  -webkit-user-select:none; user-select:none;
+}
+#puBar[hidden], #puBar #puTop[hidden]{ display:none !important; }
+#puBar .pu-ic{
+  flex:0 0 auto; width:44px; height:44px; min-width:44px;
+  display:grid; place-items:center;
+  border-radius:14px; border:1px solid var(--pu-line);
+  background:var(--pu-chip);
+  color:var(--pu-ink); font-size:17px; line-height:1;
+  padding:0; margin:0; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+#puBar .pu-ic:active{ transform:scale(.95); }
+#puBar .pu-main{
+  flex:1 1 auto; min-width:0; height:44px;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  border-radius:14px; border:1px solid var(--pu-accent);
+  background:var(--pu-surface2);
+  color:var(--pu-accent);
+  font-size:15px; font-weight:800; letter-spacing:-.01em;
+  padding:0 12px; margin:0; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  font-family:inherit;
+}
+#puBar .pu-main .pu-ico{ font-size:17px; line-height:1; }
+#puBar .pu-main .pu-lbl{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#puBar .pu-main:active{ transform:scale(.99); }
+#puBar .pu-main[aria-expanded="true"]{ background:var(--pu-accent); color:#06201C; }
+
+/* ── 시트 ── */
+#puWrap{ position:fixed; inset:0; z-index:95; }
+#puWrap[hidden]{ display:none !important; }
+#puBd{
+  position:absolute; inset:0; background:rgba(4,6,10,.58);
+  opacity:0; transition:opacity .18s ease;
+}
+#puWrap.on #puBd{ opacity:1; }
+#puSheet{
+  position:absolute; left:0; right:0; bottom:0;
+  max-height:86vh; max-height:86dvh;
+  display:flex; flex-direction:column;
+  background:var(--pu-surface);
+  color:var(--pu-ink);
+  border-radius:22px 22px 0 0;
+  border-top:1px solid var(--pu-line);
+  box-shadow:var(--pu-shadow);
+  transform:translateY(12px); opacity:.98;
+  transition:transform .2s cubic-bezier(.2,.8,.2,1), opacity .2s ease;
+  padding-bottom:calc(10px + env(safe-area-inset-bottom));
+  font-family:var(--f-read, 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif);
+  box-sizing:border-box;
+  -webkit-user-select:none; user-select:none;
+}
+#puWrap.on #puSheet{ transform:translateY(0); opacity:1; }
+#puSheet .pu-grip{
+  width:38px; height:4px; border-radius:2px; margin:8px auto 0;
+  background:var(--pu-line2);
+}
+#puSheet:focus{ outline:none; }
+#puSheet button:focus-visible{ outline:2px solid var(--pu-accent); outline-offset:2px; }
+#puSheet .pu-hd{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:8px 14px 6px 18px;
+}
+#puSheet .pu-hd b{ font-size:16px; font-weight:800; letter-spacing:-.01em; color:var(--pu-ink); }
+#puSheet .pu-x{
+  width:44px; height:44px; min-width:44px; display:grid; place-items:center;
+  border:0; border-radius:12px; background:transparent; color:var(--pu-muted);
+  font-size:16px; cursor:pointer; padding:0; margin:0;
+  -webkit-tap-highlight-color:transparent;
+}
+#puSheet .pu-x:active{ background:var(--pu-surface2); }
+#puSheet .pu-body{
+  overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:2px 16px 12px;
+}
+#puSheet .pu-grp{ margin-top:14px; }
+#puSheet .pu-grp:first-child{ margin-top:4px; }
+#puSheet .pu-grp h3{
+  margin:0 0 8px; font-size:12.5px; font-weight:800; letter-spacing:.02em;
+  color:var(--pu-muted);
+}
+#puSheet .pu-seg{
+  display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:6px;
+  border:1px solid var(--pu-line);
+  background:var(--pu-surface2);
+  border-radius:14px; padding:4px;
+}
+#puSheet .pu-seg button{
+  min-height:44px; border:0; border-radius:11px;
+  background:var(--pu-chip); color:var(--pu-ink2);
+  font-family:inherit; font-size:14px; font-weight:750; letter-spacing:-.01em;
+  display:flex; align-items:center; justify-content:center; gap:5px;
+  padding:0 6px; margin:0; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+#puSheet .pu-seg button[aria-pressed="true"]{
+  background:var(--pu-accent); color:#06201C;
+}
+#puSheet .pu-seg button .au{ font-weight:900; line-height:1; }
+#puSheet .pu-seg button .au.s1{ font-size:12px; }
+#puSheet .pu-seg button .au.s2{ font-size:15px; }
+#puSheet .pu-seg button .au.s3{ font-size:18px; }
+#puSheet .pu-grid{
+  display:grid; grid-template-columns:1fr 1fr; gap:6px;
+}
+#puSheet .pu-grid button{
+  min-height:48px; border-radius:13px;
+  border:1px solid var(--pu-line);
+  background:var(--pu-chip);
+  color:var(--pu-ink); font-family:inherit; font-size:14px; font-weight:750;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  padding:0 8px; margin:0; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+#puSheet .pu-grid button[aria-pressed="true"]{
+  border-color:var(--pu-accent);
+  background:color-mix(in srgb, var(--pu-accent) 18%, var(--pu-surface));
+  color:var(--pu-accent);
+}
+#puSheet .pu-grid button .fn{ font-size:13px; opacity:.72; font-weight:800; }
+#puSheet .pu-note{
+  margin:14px 2px 2px; font-size:11.5px; line-height:1.5;
+  color:var(--pu-muted);
+}
+/* 하단 탭바에 ⚙️ 를 통합하는 앱 */
+.pu-navbtn{
+  border:0; background:transparent; border-radius:15px; padding:8px 4px 7px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  font-size:11px; font-weight:800; color:var(--pu-muted);
+  font-family:inherit; min-height:48px; cursor:pointer; margin:0;
+  -webkit-tap-highlight-color:transparent;
+}
+.pu-navbtn[aria-expanded="true"]{ color:var(--pu-accent); }
+.pu-navbtn .g{ font-size:18px; line-height:1; }
+
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <path d="M8 22 L24 9 L40 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 21 V38 H36 V21" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="20" y="27" width="8" height="11" rx="1.6" fill="currentColor" opacity=".55"/>
+          <circle cx="34" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/>
+          <path d="M34 18.5 V24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brandtx">
+        <h1 class="appname" data-i18n="appName">전세·월세 함정 체커</h1>
+        <p class="tagline" data-i18n="tagline">1분 위험 진단 · 단계별 함정 체커 · 필수 특약 10종</p>
+      </div>
+    </div>
+    <div class="topacts">
+      <button type="button" class="btn langbtn" id="langBtn" aria-label="언어" data-i18n-aria="langLabel"><span id="langCur">KO</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="iconbtn" id="themeBtn" aria-label="라이트 모드로 보기">☀️</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="기능 탭" data-i18n-aria="tabsLabel">
+    <button type="button" class="tab on" id="tab-risk" role="tab" aria-selected="true" aria-controls="panel-risk" data-tab="risk"><span class="tico" aria-hidden="true">📊</span><span class="tlab" data-i18n="tabRisk">진단</span></button>
+    <button type="button" class="tab" id="tab-check" role="tab" aria-selected="false" aria-controls="panel-check" data-tab="check"><span class="tico" aria-hidden="true">✅</span><span class="tlab" data-i18n="tabCheck">함정 체커</span></button>
+    <button type="button" class="tab" id="tab-clause" role="tab" aria-selected="false" aria-controls="panel-clause" data-tab="clause"><span class="tico" aria-hidden="true">📄</span><span class="tlab" data-i18n="tabClause">특약 10종</span></button>
+    <button type="button" class="tab" id="tab-ref" role="tab" aria-selected="false" aria-controls="panel-ref" data-tab="ref"><span class="tico" aria-hidden="true">🔗</span><span class="tlab" data-i18n="tabRef">근거·링크</span></button>
+  </nav>
+
+  <main id="main">
+
+    <!-- ============================ 1. 위험도 진단 ============================ -->
+    <section class="panel" id="panel-risk" role="tabpanel" aria-labelledby="tab-risk">
+
+      <div class="card hero lvl-none" id="heroCard">
+        <div class="hero-top">
+          <div class="gauge" id="gaugeBox" role="img" aria-label="보증금 반환 위험도" data-i18n-aria="heroScore">
+            <svg viewBox="0 0 240 140" aria-hidden="true" class="gaugesvg">
+              <g id="ticks"></g>
+              <path id="arcTrack" d="M28 118 A92 92 0 0 1 212 118" fill="none" stroke="var(--line)" stroke-width="11" stroke-linecap="round"/>
+              <path id="arcVal" d="M28 118 A92 92 0 0 1 212 118" fill="none" stroke="var(--lvl, var(--stamp))" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+              <g id="needle" transform="rotate(-90 120 118)">
+                <line x1="120" y1="118" x2="120" y2="52" stroke="var(--ink)" stroke-width="4.6" stroke-linecap="round"/>
+              </g>
+              <circle cx="120" cy="118" r="6.6" fill="var(--ink)"/>
+              <circle cx="120" cy="118" r="2.4" fill="var(--panel)"/>
+            </svg>
+          </div>
+          <div class="riskcol">
+            <span class="hlab" data-i18n="heroScore">보증금 반환 위험도</span>
+            <div class="greadout"><b id="gaugeNum">—</b><span class="gmax">/ 100</span></div>
+            <span class="stamp" id="stampLv">—</span>
+            <span class="stamplv" id="stampDesc"></span>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat main">
+            <span data-i18n="heroRate">부채비율(선순위 포함)</span>
+            <b id="statRate">—</b>
+          </div>
+          <div class="stat">
+            <span data-i18n="heroLoss">경매 시 못 받을 수 있는 돈</span>
+            <b id="statLoss">—</b>
+          </div>
+          <div class="stat">
+            <span id="labRoom" data-i18n="heroLimit">HUG 한도까지 여유</span>
+            <b id="statRoom">—</b>
+          </div>
+        </div>
+
+        <div class="housebar" id="houseBar" hidden>
+          <div class="hbtitle"><span data-i18n="barTitle">집값은 이렇게 나뉘어 있어요</span><b id="barMax">—</b></div>
+          <div class="hbar" id="hbar">
+            <i class="seg-senior" id="segSenior" style="width:0%"></i>
+            <i class="seg-dep" id="segDep" style="width:0%"></i>
+            <i class="seg-free" id="segFree" style="width:100%"></i>
+            <b class="mark" id="barMark" style="left:80%"></b>
+          </div>
+          <div class="hblegend">
+            <span><i class="k-senior"></i><span data-i18n="barSenior">선순위 채권</span> <b id="lgSenior"></b></span>
+            <span><i class="k-dep"></i><span data-i18n="barDeposit">내 보증금</span> <b id="lgDep"></b></span>
+            <span><i class="k-free"></i><span data-i18n="barFree">남는 집값</span> <b id="lgFree"></b></span>
+            <span><i class="k-mark"></i><span data-i18n="barAuction">예상 낙찰가 80%</span></span>
+          </div>
+          <span class="overbadge" id="overBadge" hidden>⚠️ <span data-i18n="barOver">빚과 보증금이 집값을 넘었어요</span></span>
+        </div>
+
+        <p class="note" id="heroNote" data-i18n="heroNote">예상 낙찰가는 시세의 80%로 가정했어요. 실제 경매 결과와 다를 수 있어요.</p>
+      </div>
+
+      <div class="card">
+        <div class="cardhead">
+          <h2 class="h2"><span aria-hidden="true">📝</span><span data-i18n="formTitle">계약 조건</span></h2>
+          <span class="pill" data-i18n="presetLabel">1탭 예시 체험</span>
+        </div>
+        <div class="presets">
+          <button type="button" class="exchip" id="presetSafe"><span aria-hidden="true">🏢</span><span data-i18n="presetSafe">안전한 아파트</span></button>
+          <button type="button" class="exchip" id="presetRisk"><span aria-hidden="true">⚠️</span><span data-i18n="presetRisk">위험한 다가구</span></button>
+        </div>
+
+        <div class="cform">
+          <div class="frow">
+            <span class="flab" data-i18n="fPriceMode">집값 기준</span>
+            <div class="seg" id="segMode" role="group">
+              <button type="button" class="segbtn" data-mode="market" aria-pressed="true"><span data-i18n="pmMarket">매매가(시세)</span></button>
+              <button type="button" class="segbtn" data-mode="public" aria-pressed="false"><span data-i18n="pmPublic">공시가격</span></button>
+            </div>
+          </div>
+
+          <div class="frow" id="rowMarket">
+            <label class="flab" for="fMarket" data-i18n="fMarket">매매가(시세)</label>
+            <input class="fin" id="fMarket" type="text" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="320000000" data-i18n-ph="fMarketPh">
+          </div>
+          <div class="frow" id="rowPublic" hidden>
+            <label class="flab" for="fPublic" data-i18n="fPublic">공시가격</label>
+            <input class="fin" id="fPublic" type="text" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="180000000" data-i18n-ph="fPublicPh">
+          </div>
+          <p class="note" id="marketEst" hidden></p>
+          <p class="note" data-i18n="fMarketHint">공시가격만 알면 ×1.26으로 시세를 추정해요(빌라 보증한도 상한 기준).</p>
+
+          <div class="frow">
+            <span class="flab" data-i18n="fType">주택 유형</span>
+            <div class="seg three" id="segType" role="group">
+              <button type="button" class="segbtn" data-type="apt" aria-pressed="false"><span data-i18n="typeApt">아파트</span></button>
+              <button type="button" class="segbtn" data-type="villa" aria-pressed="true"><span data-i18n="typeVilla">빌라·오피스텔</span></button>
+              <button type="button" class="segbtn" data-type="multi" aria-pressed="false"><span data-i18n="typeMulti">다가구</span></button>
+            </div>
+          </div>
+
+          <div class="frow2">
+            <div class="frow">
+              <label class="flab" for="fDeposit" data-i18n="fDeposit">보증금</label>
+              <input class="fin" id="fDeposit" type="text" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="0">
+            </div>
+            <div class="frow">
+              <label class="flab" for="fMonthly" data-i18n="fMonthly">월세(전세면 0)</label>
+              <input class="fin" id="fMonthly" type="text" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="0">
+            </div>
+          </div>
+
+          <div class="frow">
+            <label class="flab" for="fSenior" data-i18n="fSenior">선순위 채권</label>
+            <input class="fin" id="fSenior" type="text" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="0">
+            <p class="note" data-i18n="fSeniorHint">등기부 을구의 근저당 채권최고액을 넣으세요. 실제 대출액보다 큽니다.</p>
+          </div>
+
+          <div class="frow">
+            <span class="flab" data-i18n="fGuarantee">보증보험 가입</span>
+            <div class="seg three" id="segGuar" role="group">
+              <button type="button" class="segbtn" data-guar="ok" aria-pressed="false"><span data-i18n="gOk">가능</span></button>
+              <button type="button" class="segbtn" data-guar="no" aria-pressed="false"><span data-i18n="gNo">불가</span></button>
+              <button type="button" class="segbtn" data-guar="unknown" aria-pressed="true"><span data-i18n="gUnknown">모름</span></button>
+            </div>
+          </div>
+
+          <button type="button" class="btn ghost wide" id="advToggle" aria-expanded="false"><span aria-hidden="true">⚙️</span><span data-i18n="advancedToggle">세부 항목 더 보기</span></button>
+          <div class="toggles" id="advBox" hidden>
+            <div class="togrow">
+              <span class="tlab2" data-i18n="flagViolation">건축물대장에 위반건축물 표시</span>
+              <button type="button" class="sw" id="swViolation" role="switch" aria-checked="false" aria-label="위반건축물 표시" data-i18n-aria="flagViolation"></button>
+            </div>
+            <div class="togrow">
+              <span class="tlab2" data-i18n="flagSeizure">등기부에 압류·가압류·경매신청</span>
+              <button type="button" class="sw" id="swSeizure" role="switch" aria-checked="false" aria-label="압류·경매신청" data-i18n-aria="flagSeizure"></button>
+            </div>
+          </div>
+          <p class="note" data-i18n="localNote">입력한 내용은 이 기기에만 저장돼요. 서버로 보내지 않아요.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cardhead"><h2 class="h2"><span aria-hidden="true">🔍</span><span data-i18n="whyTitle">왜 이 점수인가</span></h2></div>
+        <ul class="whylist" id="whyList"></ul>
+      </div>
+
+      <div class="card">
+        <div class="cardhead"><h2 class="h2"><span aria-hidden="true">📊</span><span data-i18n="factorTitle">항목별 위험 기여도</span></h2><span class="pill" id="facTotal">0</span></div>
+        <div class="factors" id="factorList"></div>
+      </div>
+
+      <div class="card">
+        <div class="cardhead"><h2 class="h2"><span aria-hidden="true">⚖️</span><span data-i18n="altTitle">다른 선택지와 비교</span></h2></div>
+        <div class="alts" id="altList"></div>
+        <p class="note" id="altNone" hidden data-i18n="altNone">지금 조건이 가장 낮은 위험도예요.</p>
+      </div>
+
+      <div class="card">
+        <div class="cardhead"><h2 class="h2"><span aria-hidden="true">🛡️</span><span data-i18n="hugTitle">HUG 보증보험 금액 요건 점검</span></h2></div>
+        <div class="hugbox" id="hugBox"></div>
+        <p class="note" data-i18n="hugNote">금액 요건만 본 자체 점검이에요. 실제 가입은 HUG·SGI 심사로 정해져요.</p>
+      </div>
+
+      <div class="card">
+        <div class="cardhead"><h2 class="h2"><span aria-hidden="true">💾</span><span data-i18n="savedTitle">저장한 진단</span></h2><span class="pill" id="savedCount">0</span></div>
+        <button type="button" class="btn primary wide" id="saveBtn"><span aria-hidden="true">＋</span><span data-i18n="saveBtn">이 진단 저장</span></button>
+        <ul class="savedlist" id="savedList"></ul>
+        <p class="note" id="savedEmpty" data-i18n="savedEmpty">저장한 진단이 없어요.</p>
+      </div>
+
+      <div class="airow" id="aiSlot"><button type="button" class="btn aibtn" id="aiCopy"><span aria-hidden="true">🤖</span><span data-i18n="aiBtn">AI에게 이 조건 더 물어보기</span></button></div>
+    </section>
+
+    <!-- ============================ 2. 함정 체커 ============================ -->
+    <section class="panel" id="panel-check" role="tabpanel" aria-labelledby="tab-check" hidden>
+      <div class="card">
+        <p class="note" data-i18n="checkIntro">계약 전 → 계약 당일 → 잔금·입주 순서로 확인하세요. 항목을 누르면 자세한 설명이 나와요.</p>
+        <div class="stages" id="stages" role="tablist" aria-label="단계" data-i18n-aria="stageLabel"></div>
+        <p class="stagesub" id="stageSub"></p>
+        <div class="chkall">
+          <span class="hlab" data-i18n="checkAll">전체 진행률</span>
+          <span class="pill" id="progNum">0 / 0</span>
+        </div>
+        <div class="pbar"><i id="progBar" style="width:0%"></i></div>
+        <ul class="chklist" id="chkList"></ul>
+        <div class="chkall">
+          <span class="mini" data-i18n="checkSaved">확인 표시는 이 기기에 저장돼요.</span>
+          <button type="button" class="btn ghost sm" id="stageReset"><span aria-hidden="true">↺</span><span data-i18n="stageReset">이 단계 초기화</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 3. 특약 10종 ============================ -->
+    <section class="panel" id="panel-clause" role="tabpanel" aria-labelledby="tab-clause" hidden>
+      <div class="card">
+        <p class="note" data-i18n="clauseIntro">계약서 특약란에 그대로 넣을 수 있는 문구예요. 필요한 것만 골라 쓰세요.</p>
+        <div class="clausetop">
+          <div class="chips">
+            <button type="button" class="chip" id="chipAll" aria-pressed="true"><span data-i18n="clauseFilterAll">전체</span></button>
+            <button type="button" class="chip" id="chipFav" aria-pressed="false"><span aria-hidden="true">★</span> <span data-i18n="clauseFilterFav">즐겨찾기</span></button>
+          </div>
+        </div>
+        <div class="clauselist" id="clauseList"></div>
+        <p class="note" id="favEmpty" hidden data-i18n="clauseFavEmpty">즐겨찾기한 특약이 없어요.</p>
+        <button type="button" class="btn ghost wide" id="expClause"><span aria-hidden="true">⬇️</span><span data-i18n="clauseExport">특약서 TXT로 저장</span></button>
+        <p class="note" data-i18n="clauseNote">문구는 참고용이에요. 계약서는 한국어로 쓰고, 서명 전 공인중개사나 전문가에게 확인하세요.</p>
+      </div>
+
+      <div class="card">
+        <div class="cardhead"><h2 class="h2"><span aria-hidden="true">🗂️</span><span data-i18n="backupTitle">백업·복원</span></h2></div>
+        <p class="note" data-i18n="backupHint">로그인 없이 JSON 파일 하나로 저장해요. 새 기기에서 복원하면 그대로 돌아와요.</p>
+        <div class="brow">
+          <button type="button" class="btn ghost" id="expBtn"><span aria-hidden="true">⬇️</span><span data-i18n="backupExport">JSON 백업</span></button>
+          <label class="btn ghost filelabel" for="impFile"><span aria-hidden="true">⬆️</span><span data-i18n="backupImport">JSON 복원</span></label>
+          <input type="file" id="impFile" accept="application/json,.json" hidden>
+        </div>
+        <button type="button" class="btn ghost danger wide" id="clearAll"><span aria-hidden="true">🗑</span><span data-i18n="clearAll">전체 초기화</span></button>
+      </div>
+    </section>
+
+    <!-- ============================ 4. 근거·링크 ============================ -->
+    <section class="panel" id="panel-ref" role="tabpanel" aria-labelledby="tab-ref" hidden>
+      <div class="card">
+        <div class="cardhead"><h2 class="h2"><span aria-hidden="true">🔗</span><span data-i18n="refTitle">공식 확인처</span></h2></div>
+        <p class="note" data-i18n="refIntro">계약 전에 직접 열어 확인하세요. 모두 공식 사이트예요.</p>
+        <ul class="reflist" id="refList"></ul>
+      </div>
+      <div class="card">
+        <div class="cardhead"><h2 class="h2"><span aria-hidden="true">📐</span><span data-i18n="basisTitle">계산 기준</span></h2></div>
+        <ul class="basislist" id="basisList"></ul>
+        <p class="note" data-i18n="basisDate">기준일 2026년 12월 17일 · 제도와 요율은 바뀔 수 있어요</p>
+      </div>
+      <p class="note" data-i18n="disclaimer">참고용이에요. 최종 계약 전 등기부등본·건축물대장을 직접 확인하고, 필요하면 공인중개사·대한법률구조공단·HUG에 확인하세요. 이 앱은 법률 자문이 아니에요.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p data-i18n="footer">로그인·서버 없음 · 입력값은 이 기기에만 · 참고용 진단</p>
+  </footer>
+</div>
+
+<div id="undoBar" class="undobar" hidden role="status" aria-live="polite">
+  <span class="utext" id="undoText"></span>
+  <button type="button" class="ubtn" id="undoBtn"><span data-i18n="undo">되돌리기</span><span class="ucount" id="undoSec">6</span></button>
+  <i class="uprogress" id="undoProg"></i>
+</div>
+
+<div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+<div id="modal" class="modal" hidden>
+  <div class="modalback" id="modalBack"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="sheethead">
+      <h2 id="modalTitle" class="h2"></h2>
+      <button type="button" class="iconbtn" id="modalClose" aria-label="닫기" data-i18n-aria="close">✕</button>
+    </div>
+    <div id="modalBody" class="sheetbody"></div>
+  </div>
+</div>
+
+<script>window.__LTC_MINI=false;</script>
+<script>/* 전세·월세 계약 함정 체커 — 4개국어 문자열 · 단계별 체크 · 특약 10종 · 공식 링크 · 예시 조건
+   제도 수치는 2026년 12월 17일 공개 자료로 확인한 값이며, 화면에 기준일과 면책을 함께 표시한다. */
+(function (root) {
+  'use strict';
+
+  var LANGS = ['ko', 'en', 'ja', 'zh'];
+  var LANG_NAME = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文' };
+  var LANG_SHORT = { ko: 'KO', en: 'EN', ja: 'JA', zh: 'ZH' };
+  var LOCALE = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN' };
+
+  /* --------------------------------------------------------------- 화면 문구 */
+  var STR = {
+    ko: {
+      appName: '전세·월세 함정 체커',
+      tagline: '1분 위험 진단 · 단계별 함정 체커 · 필수 특약 10종',
+      tabsLabel: '기능 탭',
+      tabRisk: '진단', tabCheck: '함정 체커', tabClause: '특약 10종', tabRef: '근거·링크',
+      langLabel: '언어',
+      themeToLight: '라이트 모드로 보기', themeToDark: '다크 모드로 보기',
+      close: '닫기', undo: '되돌리기',
+
+      heroScore: '보증금 반환 위험도',
+      heroEmpty: '조건을 입력하면 3초 만에 위험도를 계산해요.',
+      heroRate: '부채비율(선순위 포함)',
+      heroLoss: '경매 시 못 받을 수 있는 돈',
+      heroLimit: 'HUG 한도까지 여유', heroShort: 'HUG 한도에 부족한 금액',
+      heroNote: '예상 낙찰가는 시세의 80%로 가정했어요. 실제 경매 결과와 다를 수 있어요.',
+      lvSafe: '안전', lvCare: '주의', lvRisk: '위험', lvHigh: '매우 위험', lvJunk: '깡통 위험',
+      lvSafeD: '지금 조건은 큰 손실 없이 돌려받을 수 있는 범위예요.',
+      lvCareD: '한두 가지가 어긋나면 손실이 생길 수 있어요.',
+      lvRiskD: '집값이 조금 떨어지거나 경매로 넘어가면 보증금이 위험해요.',
+      lvHighD: '보증금을 못 돌려받을 가능성이 큰 조건이에요.',
+      lvJunkD: '집값보다 빚과 보증금이 많아 담보가 거의 없는 조건이에요.',
+
+      barTitle: '집값은 이렇게 나뉘어 있어요',
+      barSenior: '선순위 채권', barDeposit: '내 보증금', barFree: '남는 집값', barAuction: '예상 낙찰가 80%',
+      barOver: '빚과 보증금이 집값을 넘었어요', barMax: '집값 {v}',
+
+      presetLabel: '1탭 예시 체험',
+      presetSafe: '안전한 아파트', presetRisk: '위험한 다가구',
+      presetDone: '예시 조건을 불러왔어요',
+
+      formTitle: '계약 조건',
+      fPriceMode: '집값 기준',
+      pmMarket: '매매가(시세)', pmPublic: '공시가격',
+      fMarket: '매매가(시세)', fMarketPh: '예: 320000000',
+      fPublic: '공시가격', fPublicPh: '예: 180000000',
+      fMarketHint: '공시가격만 알면 ×1.26으로 시세를 추정해요(빌라 보증한도 상한 기준).',
+      fType: '주택 유형',
+      typeApt: '아파트', typeVilla: '빌라·오피스텔', typeMulti: '다가구',
+      fDeposit: '보증금', fMonthly: '월세(전세면 0)', fSenior: '선순위 채권',
+      fSeniorHint: '등기부 을구의 근저당 채권최고액을 넣으세요. 실제 대출액보다 큽니다.',
+      fGuarantee: '보증보험 가입',
+      gOk: '가능', gNo: '불가', gUnknown: '모름',
+      advancedToggle: '세부 항목 더 보기', advancedHide: '세부 항목 접기',
+      flagViolation: '건축물대장에 위반건축물 표시',
+      flagSeizure: '등기부에 압류·가압류·경매신청',
+      localNote: '입력한 내용은 이 기기에만 저장돼요. 서버로 보내지 않아요.',
+
+      whyTitle: '왜 이 점수인가', whyEmpty: '조건을 입력하면 위험 요인을 하나씩 짚어 드려요.',
+      factorTitle: '항목별 위험 기여도',
+      facRate: '부채비율', facSenior: '선순위 채권', facLoss: '경매 손실', facType: '주택 유형',
+      facGuarantee: '보증보험', facBuilding: '위반건축물', facSeizure: '압류·경매', facTotal: '합계',
+
+      altTitle: '다른 선택지와 비교',
+      altNow: '지금 조건', altBest: '추천', altApply: '이 조건으로 바꾸기',
+      altSafeDeposit: '보증금을 {v}까지 낮추기',
+      altApt: '아파트 + 보증보험 가능으로 바꾸기',
+      altMonthly: '보증금 {d} + 월세 {m}(반전세)',
+      altGuarOk: '보증보험 가입을 확인한 조건',
+      altReasonRate: '부채비율이 {p}%로 내려가 집값이 떨어져도 버틸 여지가 생겨요.',
+      altReasonApt: '다가구의 다른 세입자 보증금 부담이 사라지고 시세 확인도 쉬워져요.',
+      altReasonMonthly: '맡기는 돈을 줄이면 못 돌려받을 금액 자체가 줄어요.',
+      altReasonGuarOk: '보증보험에 들면 집주인이 못 돌려줘도 보증기관이 대신 갚아요.',
+      altNone: '지금 조건이 가장 낮은 위험도예요.', altBetter: '지금 조건보다 {d}점 낮아요.',
+      altApplied: '조건을 바꿔 다시 계산했어요',
+      stageLabel: '단계',
+
+      hugTitle: 'HUG 보증보험 금액 요건 점검',
+      hugPass: '금액 요건 통과', hugFail: '금액 요건 초과',
+      hugLimit: '보증한도 = 시세 × 90% − 선순위',
+      hugNeed: '보증금 {v} / 한도 {l}',
+      hugSenior60: '선순위 채권이 주택가액(시세 90%)의 60%를 넘어요',
+      hugConv: '환산보증금(월세 포함) {v}',
+      hugConvLimit: '수도권 7억 · 그 외 5억',
+      hugConvOver: '환산보증금이 {r} 상한을 넘어요',
+      hugNote: '금액 요건만 본 자체 점검이에요. 실제 가입은 HUG·SGI 심사로 정해져요.',
+      guarConflict: '말로만 들은 "가능"은 위험해요. 계산으로는 금액 요건을 넘어요.',
+
+      saveBtn: '이 진단 저장', saveAsk: '진단 이름', savePh: '예: A빌라 302호',
+      saveOk: '저장했어요', saveNeed: '이름을 입력해 주세요',
+      savedTitle: '저장한 진단', savedEmpty: '저장한 진단이 없어요',
+      savedLoad: '불러오기', savedDel: '삭제', savedScore: '{s}점',
+      aiBtn: 'AI에게 이 조건 더 물어보기',
+      aiCopied: '질문을 복사했어요. ChatGPT·Gemini에 붙여 넣으세요.',
+      aiCopyFail: '복사가 막혔어요. 아래 글을 길게 눌러 복사하세요.',
+      aiTitle: 'AI 질문 미리보기',
+      aiNeed: '먼저 계약 조건을 입력해 주세요.',
+      aiPromptHead: '아래는 내 전세·월세 계약 조건 진단 결과야.',
+      aiPromptTerms: '조건: 시세 {market} / 보증금 {deposit} / 월세 {monthly} / 선순위 채권 {senior} / {type} / 보증보험 {guar}',
+      aiPromptScore: '위험도 {s}/100 ({lv})',
+      aiPromptNums: '부채비율 {rate}% · 경매 예상 손실 {loss} · HUG 한도 {limit}',
+      aiPromptAlts: '바꿔 볼 조건과 예상 점수:',
+      aiAsk: '이 조건에서 계약 전에 확인할 점과, 보증금을 지키려면 무엇을 바꿔야 하는지 순서대로 알려줘.',
+
+      checkIntro: '계약 전 → 계약 당일 → 잔금·입주 순서로 확인하세요. 항목을 누르면 자세한 설명이 나와요.',
+      stagePre: '계약 전', stageDay: '계약 당일', stageMove: '잔금·입주',
+      stagePreS: '집과 집주인을 확인하는 단계예요.',
+      stageDayS: '서명 전 마지막 점검이에요.',
+      stageMoveS: '대항력과 보증보험을 갖추는 단계예요.',
+      progress: '{d} / {t} 확인', checkAll: '전체 진행률', checkSaved: '확인 표시는 이 기기에 저장돼요.',
+      stageReset: '이 단계 초기화', resetAsk: '이 단계의 확인 표시를 모두 지울까요?',
+      resetYes: '지우기', resetNo: '취소', resetDone: '확인 표시를 지웠어요',
+      itemDone: '확인했어요', itemUndone: '확인 취소',
+
+      clauseIntro: '계약서 특약란에 그대로 넣을 수 있는 문구예요. 필요한 것만 골라 쓰세요.',
+      clauseCopy: '복사', clauseCopied: '복사했어요',
+      clauseCopyFail: '복사가 막혔어요. 아래 글을 길게 눌러 직접 복사하세요.',
+      clauseCopyTitle: '특약 문구',
+      clauseStar: '즐겨찾기', clauseStarOn: '즐겨찾기에 담았어요', clauseStarOff: '즐겨찾기에서 뺐어요',
+      clauseFilterAll: '전체', clauseFilterFav: '즐겨찾기', clauseFavEmpty: '즐겨찾기한 특약이 없어요',
+      clauseExport: '특약서 TXT로 저장', clauseExportEmpty: '내보낼 특약이 없어요',
+      clauseNote: '문구는 참고용이에요. 계약서는 한국어로 쓰고, 서명 전 공인중개사나 전문가에게 확인하세요.',
+      clauseExpand: '펼쳐 보기', clauseCollapse: '접기', copySelectAll: '전체 선택', copyHintMini: '아래 글을 길게 눌러 복사한 뒤 계약서 특약란에 붙여 넣으세요.',
+      tagDay: '계약 당일', tagMove: '잔금·입주', tagPre: '계약 전', tagMulti: '다가구', tagMonthly: '반전세',
+
+      backupTitle: '백업·복원',
+      backupHint: '로그인 없이 JSON 파일 하나로 저장해요. 새 기기에서 복원하면 그대로 돌아와요.',
+      backupExport: 'JSON 백업', backupImport: 'JSON 복원',
+      backupOk: '{n}개 항목을 복원했어요', backupBad: '이 앱의 백업 파일이 아니에요', backupEmpty: '백업할 내용이 없어요',
+      clearAll: '전체 초기화',
+      clearAllAsk: '입력한 조건·확인 표시·즐겨찾기·저장한 진단을 모두 지울까요? 되돌리기는 6초 동안만 돼요.',
+      clearAllYes: '모두 지우기', clearAllNo: '취소',
+      cleared: '모두 지웠어요', deleted: '{name} 삭제',
+
+      refTitle: '공식 확인처', refIntro: '계약 전에 직접 열어 확인하세요. 모두 공식 사이트예요.',
+      refRealprice: '실거래가 공개시스템', refRealpriceS: '국토교통부 · 최근 매매·전세 실거래',
+      refPrice: '부동산공시가격 알리미', refPriceS: '공시가격 조회 (주택·토지)',
+      refIros: '인터넷등기소', refIrosS: '등기부등본 갑구·을구 열람',
+      refHug: 'HUG 주택도시보증공사', refHugS: '전세보증금반환보증 요건·한도',
+      refGov24: '정부24', refGov24S: '전입신고·확정일자·임대차신고',
+      refEais: '건축물대장(세움터)', refEaisS: '위반건축물·용도 확인',
+      refHometax: '홈택스', refHometaxS: '국세 체납 내역 확인',
+      refLaw: '국가법령정보센터', refLawS: '주택임대차보호법 원문',
+      refSgi: 'SGI서울보증', refSgiS: '전세금보증보험 안내',
+
+      basisTitle: '계산 기준',
+      basis1: '부채비율 = (보증금 + 선순위 채권) ÷ 시세',
+      basis2: 'HUG 보증한도 = 시세 × 90% − 선순위 채권, 선순위 채권은 주택가액의 60% 이내',
+      basis3: '예상 낙찰가 = 시세 × 80% (가정한 값)',
+      basis4: '반전세 환산보증금 = 보증금 + 월세 × 12 ÷ 6.5%',
+      basis5: '공시가격만 알 때 시세 ≈ 공시가 × 1.26',
+      basis6: '위험도 점수는 위 항목을 더해 0~100으로 맞춘 자체 지표예요',
+      basisDate: '기준일 2026년 12월 17일 · 제도와 요율은 바뀔 수 있어요',
+      disclaimer: '참고용이에요. 최종 계약 전 등기부등본·건축물대장을 직접 확인하고, 필요하면 공인중개사·대한법률구조공단·HUG에 확인하세요. 이 앱은 법률 자문이 아니에요.',
+      footer: '로그인·서버 없음 · 입력값은 이 기기에만 · 참고용 진단',
+
+      rRate: '선순위 채권까지 더한 부채비율이 {p}%예요. 집값이 그만큼 떨어지면 보증금을 받을 담보가 사라져요.',
+      rSenior: '근저당 채권최고액이 {v}(집값의 {p}%)예요. 경매에서는 이 돈을 먼저 가져가요.',
+      rLoss: '경매 예상가(시세 80%)로 계산하면 {v}을 돌려받지 못할 수 있어요.',
+      rTypeMulti: '다가구는 다른 세입자 보증금까지 선순위로 계산해요. 내 순서가 뒤로 밀릴 수 있어요.',
+      rTypeVilla: '빌라·오피스텔은 보증기관이 보는 가격이 시세보다 낮을 수 있어요.',
+      rGuarNo: '보증보험에 들 수 없으면, 집주인이 못 돌려줄 때 혼자 감당해야 해요.',
+      rGuarUnknown: '보증보험 가입 가능 여부가 확인되지 않았어요. 계약 전에 꼭 확인하세요.',
+      rViolation: '위반건축물로 표시된 집은 보증보험과 전세대출이 막히는 경우가 많아요.',
+      rSeizure: '등기부에 압류·가압류·경매신청이 있으면 계약을 멈출 신호예요.',
+      rHugOver: 'HUG 금액 요건(시세 90%에서 선순위를 뺀 한도)을 넘어서 가입이 어려워요.',
+      rHugSenior: '선순위 채권이 주택가액의 60%를 넘어 HUG 가입이 어려운 조건이에요.',
+      rMonthly: '월세 {m}을 환산하면 {v}만큼 보증금처럼 계산돼요.',
+      gRate: '부채비율이 {p}%로, 집값이 {d}% 떨어져도 보증금이 남아요.',
+      gLoss: '경매로 넘어가도 보증금 전액을 돌려받을 수 있는 범위예요.',
+      gGuar: '보증보험이 가능한 조건이에요.',
+      gApt: '아파트라 시세 확인과 보증보험 심사가 상대적으로 수월해요.',
+      reasonNone: '조건을 입력하면 위험 요인을 하나씩 짚어 드려요.'
+    },
+
+    en: {
+      appName: 'Lease Trap Checker',
+      tagline: '1-minute risk score · step-by-step traps · 10 must-have clauses',
+      tabsLabel: 'Sections',
+      tabRisk: 'Risk', tabCheck: 'Checklist', tabClause: 'Clauses', tabRef: 'Sources',
+      langLabel: 'Language',
+      themeToLight: 'Switch to light mode', themeToDark: 'Switch to dark mode',
+      close: 'Close', undo: 'Undo',
+
+      heroScore: 'Deposit return risk',
+      heroEmpty: 'Enter your terms and the score appears in 3 seconds.',
+      heroRate: 'Debt ratio (incl. senior claims)',
+      heroLoss: 'Money you may lose in an auction',
+      heroLimit: 'Room left under the HUG cap', heroShort: 'Short of the HUG cap by',
+      heroNote: 'The expected auction price is assumed at 80% of market value. Real results differ.',
+      lvSafe: 'Safe', lvCare: 'Caution', lvRisk: 'Risky', lvHigh: 'Very risky', lvJunk: 'No real collateral',
+      lvSafeD: 'This deal is inside the range where you get the deposit back.',
+      lvCareD: 'One or two things going wrong could cost you money.',
+      lvRiskD: 'A small price drop or an auction puts the deposit at risk.',
+      lvHighD: 'There is a real chance the deposit is not returned.',
+      lvJunkD: 'Debt and deposit together exceed the home value, so little collateral is left.',
+
+      barTitle: 'How the home value is split',
+      barSenior: 'Senior claims', barDeposit: 'My deposit', barFree: 'Remaining value', barAuction: 'Expected auction 80%',
+      barOver: 'Debt and deposit exceed the home value', barMax: 'Value {v}',
+
+      presetLabel: 'Try an example',
+      presetSafe: 'Safe apartment', presetRisk: 'Risky multi-household',
+      presetDone: 'Example terms loaded',
+
+      formTitle: 'Contract terms',
+      fPriceMode: 'Home value basis',
+      pmMarket: 'Market price', pmPublic: 'Assessed value',
+      fMarket: 'Market price', fMarketPh: 'e.g. 320000000',
+      fPublic: 'Assessed value', fPublicPh: 'e.g. 180000000',
+      fMarketHint: 'With the assessed value only, market price is estimated at ×1.26 (villa cap basis).',
+      fType: 'Housing type',
+      typeApt: 'Apartment', typeVilla: 'Villa / officetel', typeMulti: 'Multi-household',
+      fDeposit: 'Deposit', fMonthly: 'Monthly rent (0 if pure jeonse)', fSenior: 'Senior claims',
+      fSeniorHint: 'Use the maximum mortgage amount in section Eul of the registry. It is above the real loan.',
+      fGuarantee: 'Deposit guarantee',
+      gOk: 'Available', gNo: 'Not available', gUnknown: 'Unknown',
+      advancedToggle: 'Show details', advancedHide: 'Hide details',
+      flagViolation: 'Building register marks it as an illegal building',
+      flagSeizure: 'Registry shows seizure or auction filing',
+      localNote: 'What you type stays on this device. Nothing is sent to a server.',
+
+      whyTitle: 'Why this score', whyEmpty: 'Enter your terms and each risk factor is explained.',
+      factorTitle: 'Where the points come from',
+      facRate: 'Debt ratio', facSenior: 'Senior claims', facLoss: 'Auction loss', facType: 'Housing type',
+      facGuarantee: 'Guarantee', facBuilding: 'Illegal building', facSeizure: 'Seizure / auction', facTotal: 'Total',
+
+      altTitle: 'Compared with other options',
+      altNow: 'Current terms', altBest: 'Suggested', altApply: 'Use these terms',
+      altSafeDeposit: 'Lower the deposit to {v}',
+      altApt: 'Apartment with a guarantee available',
+      altMonthly: 'Deposit {d} + rent {m}',
+      altGuarOk: 'Terms with the guarantee confirmed',
+      altReasonRate: 'The debt ratio drops to {p}%, leaving room if prices fall.',
+      altReasonApt: 'The other tenants of a multi-household no longer rank ahead of you.',
+      altReasonMonthly: 'Leaving less money behind cuts the amount you could lose.',
+      altReasonGuarOk: 'With a guarantee, the agency repays if the owner cannot.',
+      altNone: 'Your current terms already carry the lowest risk.', altBetter: '{d} points lower than now.',
+      altApplied: 'Terms changed and recalculated',
+      stageLabel: 'Stages',
+
+      hugTitle: 'HUG guarantee amount check',
+      hugPass: 'Within the amount rules', hugFail: 'Above the amount rules',
+      hugLimit: 'Cap = value × 90% − senior claims',
+      hugNeed: 'Deposit {v} / cap {l}',
+      hugSenior60: 'Senior claims exceed 60% of the home value (90% of market)',
+      hugConv: 'Converted deposit (rent included) {v}',
+      hugConvLimit: '₩700M in the capital area · ₩500M elsewhere',
+      hugConvOver: 'Converted deposit exceeds the {r} cap',
+      hugNote: 'This checks the amount rules only. HUG or SGI decides actual cover.',
+      guarConflict: 'A verbal "available" is risky: by calculation this breaks the amount rules.',
+
+      saveBtn: 'Save this check', saveAsk: 'Name this check', savePh: 'e.g. Building A, unit 302',
+      saveOk: 'Saved', saveNeed: 'Please enter a name',
+      savedTitle: 'Saved checks', savedEmpty: 'No saved checks yet',
+      savedLoad: 'Load', savedDel: 'Delete', savedScore: '{s} pts',
+      aiBtn: 'Ask AI more about these terms',
+      aiCopied: 'Question copied. Paste it into ChatGPT or Gemini.',
+      aiCopyFail: 'Copy was blocked. Press and hold the text below to copy.',
+      aiTitle: 'AI question preview',
+      aiNeed: 'Enter the contract terms first.',
+      aiPromptHead: 'Here is the result of my Korean lease risk check.',
+      aiPromptTerms: 'Terms: value {market} / deposit {deposit} / rent {monthly} / senior claims {senior} / {type} / guarantee {guar}',
+      aiPromptScore: 'Risk {s}/100 ({lv})',
+      aiPromptNums: 'Debt ratio {rate}% · expected auction loss {loss} · HUG cap {limit}',
+      aiPromptAlts: 'Alternatives and their scores:',
+      aiAsk: 'Tell me what to check before signing and what to change, in order.',
+
+      checkIntro: 'Work through before signing, signing day, then balance and move-in. Tap an item for detail.',
+      stagePre: 'Before', stageDay: 'Signing day', stageMove: 'Balance / move-in',
+      stagePreS: 'Check the home and the owner.',
+      stageDayS: 'The last check before you sign.',
+      stageMoveS: 'Secure your priority right and the guarantee.',
+      progress: '{d} / {t} done', checkAll: 'Overall progress', checkSaved: 'Ticks are saved on this device.',
+      stageReset: 'Reset this stage', resetAsk: 'Clear every tick in this stage?',
+      resetYes: 'Clear', resetNo: 'Cancel', resetDone: 'Ticks cleared',
+      itemDone: 'Mark as done', itemUndone: 'Mark as not done',
+
+      clauseIntro: 'Wording you can paste into the special-terms section. Take only what you need.',
+      clauseCopy: 'Copy', clauseCopied: 'Copied',
+      clauseCopyFail: 'Copy was blocked. Press and hold the text below to copy it yourself.',
+      clauseCopyTitle: 'Clause wording',
+      clauseStar: 'Favourite', clauseStarOn: 'Added to favourites', clauseStarOff: 'Removed from favourites',
+      clauseFilterAll: 'All', clauseFilterFav: 'Favourites', clauseFavEmpty: 'No favourite clauses yet',
+      clauseExport: 'Save clauses as TXT', clauseExportEmpty: 'Nothing to export',
+      clauseNote: 'Wording for reference. The contract itself is in Korean; confirm with a licensed agent or lawyer before signing.',
+      clauseExpand: 'Read more', clauseCollapse: 'Show less', copySelectAll: 'Select all', copyHintMini: 'Press and hold the text below to copy it, then paste it into the contract.',
+      tagDay: 'Signing day', tagMove: 'Balance', tagPre: 'Before', tagMulti: 'Multi-household', tagMonthly: 'Rent deposit',
+
+      backupTitle: 'Backup and restore',
+      backupHint: 'One JSON file, no login. Restore it on a new phone and everything is back.',
+      backupExport: 'Back up JSON', backupImport: 'Restore JSON',
+      backupOk: 'Restored {n} items', backupBad: 'This is not a backup of this app', backupEmpty: 'Nothing to back up',
+      clearAll: 'Reset everything',
+      clearAllAsk: 'Clear the terms, ticks, favourites and saved checks? Undo lasts 6 seconds.',
+      clearAllYes: 'Clear all', clearAllNo: 'Cancel',
+      cleared: 'Everything cleared', deleted: '{name} deleted',
+
+      refTitle: 'Official sources', refIntro: 'Open these before you sign. All are official sites.',
+      refRealprice: 'Real transaction price system', refRealpriceS: 'Ministry of Land · recent sale and jeonse prices',
+      refPrice: 'Official assessed price service', refPriceS: 'Look up the assessed value of a home',
+      refIros: 'Internet Registry Office', refIrosS: 'Registry sections Gap and Eul',
+      refHug: 'HUG Korea Housing & Urban Guarantee', refHugS: 'Deposit return guarantee rules and caps',
+      refGov24: 'Government24', refGov24S: 'Move-in report, date stamp, lease report',
+      refEais: 'Building register (Seumteo)', refEaisS: 'Illegal building and use check',
+      refHometax: 'Hometax', refHometaxS: 'National tax arrears check',
+      refLaw: 'Korean Law Information Center', refLawS: 'Housing Lease Protection Act text',
+      refSgi: 'SGI Seoul Guarantee', refSgiS: 'Jeonse deposit guarantee insurance',
+
+      basisTitle: 'How the numbers work',
+      basis1: 'Debt ratio = (deposit + senior claims) ÷ market value',
+      basis2: 'HUG cap = value × 90% − senior claims; senior claims stay under 60% of the home value',
+      basis3: 'Expected auction price = market value × 80% (assumption)',
+      basis4: 'Converted deposit = deposit + monthly rent × 12 ÷ 6.5%',
+      basis5: 'With only the assessed value, market value ≈ assessed × 1.26',
+      basis6: 'The risk score is our own 0–100 index adding the items above',
+      basisDate: 'Basis date 17 Dec 2026 · rules and rates can change',
+      disclaimer: 'For reference only. Before signing, check the registry and building register yourself and confirm with a licensed agent, the Korea Legal Aid Corporation, or HUG. This app is not legal advice.',
+      footer: 'No login, no server · values stay on this device · reference check',
+
+      rRate: 'Debt including senior claims is {p}% of the value. A fall of that size leaves no collateral for your deposit.',
+      rSenior: 'The mortgage maximum is {v}, or {p}% of the value, and it is paid first in an auction.',
+      rLoss: 'At an expected auction price (80% of market) you may not recover {v}.',
+      rTypeMulti: 'In a multi-household, other tenants deposits also rank ahead of you.',
+      rTypeVilla: 'For villas and officetels, the agency value can be lower than the market price.',
+      rGuarNo: 'Without a guarantee, you carry the loss alone if the owner cannot repay.',
+      rGuarUnknown: 'Guarantee eligibility is not confirmed yet. Check it before signing.',
+      rViolation: 'An illegal building on the register often blocks guarantees and jeonse loans.',
+      rSeizure: 'A seizure or auction filing on the registry is a signal to stop.',
+      rHugOver: 'This exceeds the HUG amount rules (90% of value minus senior claims), so cover is unlikely.',
+      rHugSenior: 'Senior claims exceed 60% of the home value, which HUG does not accept.',
+      rMonthly: 'Monthly rent {m} counts as about {v} of additional deposit.',
+      gRate: 'The debt ratio is {p}%, so the deposit survives a {d}% fall in value.',
+      gLoss: 'Even in an auction, the whole deposit comes back in this range.',
+      gGuar: 'A guarantee is available for these terms.',
+      gApt: 'An apartment is easier to price and to guarantee.',
+      reasonNone: 'Enter your terms and each risk factor is explained.'
+    },
+
+    ja: {
+      appName: '賃貸契約トラップ診断',
+      tagline: '1分リスク診断・段階別チェック・必須特約10種',
+      tabsLabel: '機能タブ',
+      tabRisk: '診断', tabCheck: 'チェック', tabClause: '特約10種', tabRef: '根拠',
+      langLabel: '言語',
+      themeToLight: 'ライトモードで見る', themeToDark: 'ダークモードで見る',
+      close: '閉じる', undo: '元に戻す',
+
+      heroScore: '保証金返還リスク',
+      heroEmpty: '条件を入れると3秒でリスク度を計算します。',
+      heroRate: '負債比率（先順位含む）',
+      heroLoss: '競売で戻らない可能性のある金額',
+      heroLimit: 'HUG上限までの余裕', heroShort: 'HUG上限に足りない額',
+      heroNote: '予想落札価格は時価の80%と仮定しています。実際の結果とは異なります。',
+      lvSafe: '安全', lvCare: '注意', lvRisk: '危険', lvHigh: '非常に危険', lvJunk: '担保なし',
+      lvSafeD: '今の条件は大きな損失なく返ってくる範囲です。',
+      lvCareD: 'ひとつ崩れると損失が出る可能性があります。',
+      lvRiskD: '価格が少し下がるか競売になると保証金が危険です。',
+      lvHighD: '保証金が戻らない可能性が高い条件です。',
+      lvJunkD: '借金と保証金が家の価値を超え、担保がほとんど残りません。',
+
+      barTitle: '家の価値の内訳',
+      barSenior: '先順位債権', barDeposit: '私の保証金', barFree: '残りの価値', barAuction: '予想落札価格80%',
+      barOver: '借金と保証金が家の価値を超えています', barMax: '価値 {v}',
+
+      presetLabel: '1タップで例を試す',
+      presetSafe: '安全なアパート', presetRisk: '危険な多世帯住宅',
+      presetDone: '例の条件を読み込みました',
+
+      formTitle: '契約条件',
+      fPriceMode: '価格の基準',
+      pmMarket: '売買価格（時価）', pmPublic: '公示価格',
+      fMarket: '売買価格（時価）', fMarketPh: '例: 320000000',
+      fPublic: '公示価格', fPublicPh: '例: 180000000',
+      fMarketHint: '公示価格だけの場合は×1.26で時価を推定します（ビラの保証上限基準）。',
+      fType: '住宅の種類',
+      typeApt: 'アパート', typeVilla: 'ビラ・オフィステル', typeMulti: '多世帯住宅',
+      fDeposit: '保証金', fMonthly: '家賃（チョンセは0）', fSenior: '先順位債権',
+      fSeniorHint: '登記簿の乙区にある根抵当権の債権最高額を入れてください。実際の融資額より大きめです。',
+      fGuarantee: '保証保険の加入',
+      gOk: '可能', gNo: '不可', gUnknown: '不明',
+      advancedToggle: '詳細項目を見る', advancedHide: '詳細項目を閉じる',
+      flagViolation: '建築物台帳に違反建築物の表示',
+      flagSeizure: '登記簿に差押え・仮差押え・競売申立て',
+      localNote: '入力内容はこの端末にだけ保存されます。サーバーには送りません。',
+
+      whyTitle: 'この点数になった理由', whyEmpty: '条件を入れると危険要因を一つずつ説明します。',
+      factorTitle: '項目別の危険度',
+      facRate: '負債比率', facSenior: '先順位債権', facLoss: '競売損失', facType: '住宅の種類',
+      facGuarantee: '保証保険', facBuilding: '違反建築物', facSeizure: '差押え・競売', facTotal: '合計',
+
+      altTitle: 'ほかの選択肢との比較',
+      altNow: '今の条件', altBest: 'おすすめ', altApply: 'この条件に変える',
+      altSafeDeposit: '保証金を{v}まで下げる',
+      altApt: 'アパート＋保証保険が可能な条件',
+      altMonthly: '保証金{d}＋家賃{m}',
+      altGuarOk: '保証保険の加入を確認した条件',
+      altReasonRate: '負債比率が{p}%に下がり、価格が下がっても耐えられます。',
+      altReasonApt: '多世帯住宅の他の入居者の保証金の負担が消えます。',
+      altReasonMonthly: '預ける金額を減らせば、戻らない可能性のある額も減ります。',
+      altReasonGuarOk: '保証保険があれば、家主が返せなくても保証機関が払います。',
+      altNone: '今の条件がもっともリスクが低いです。', altBetter: '今より{d}点低いです。',
+      altApplied: '条件を変えて再計算しました',
+      stageLabel: '段階',
+
+      hugTitle: 'HUG保証保険の金額要件チェック',
+      hugPass: '金額要件を満たす', hugFail: '金額要件を超える',
+      hugLimit: '保証限度 = 時価 × 90% − 先順位債権',
+      hugNeed: '保証金 {v} / 限度 {l}',
+      hugSenior60: '先順位債権が住宅価額（時価90%）の60%を超えています',
+      hugConv: '換算保証金（家賃含む）{v}',
+      hugConvLimit: '首都圏7億・その他5億',
+      hugConvOver: '換算保証金が{r}の上限を超えています',
+      hugNote: '金額要件だけを見る自己点検です。実際の加入はHUG・SGIの審査で決まります。',
+      guarConflict: '口頭の「可能」は危険です。計算上は金額要件を超えています。',
+
+      saveBtn: 'この診断を保存', saveAsk: '診断の名前', savePh: '例: Aビラ302号',
+      saveOk: '保存しました', saveNeed: '名前を入力してください',
+      savedTitle: '保存した診断', savedEmpty: '保存した診断はありません',
+      savedLoad: '読み込む', savedDel: '削除', savedScore: '{s}点',
+      aiBtn: 'AIにもっと聞く',
+      aiCopied: '質問をコピーしました。ChatGPTやGeminiに貼り付けてください。',
+      aiCopyFail: 'コピーできませんでした。下の文を長押ししてコピーしてください。',
+      aiTitle: 'AI質問のプレビュー',
+      aiNeed: '先に契約条件を入力してください。',
+      aiPromptHead: '韓国の賃貸契約のリスク診断結果です。',
+      aiPromptTerms: '条件：時価 {market} / 保証金 {deposit} / 家賃 {monthly} / 先順位債権 {senior} / {type} / 保証保険 {guar}',
+      aiPromptScore: 'リスク {s}/100（{lv}）',
+      aiPromptNums: '負債比率 {rate}% · 競売予想損失 {loss} · HUG限度 {limit}',
+      aiPromptAlts: '変えた場合の条件と点数：',
+      aiAsk: '契約前に確認する点と、保証金を守るために変えるべき点を順番に教えてください。',
+
+      checkIntro: '契約前 → 契約当日 → 残金・入居の順に確認してください。項目を押すと説明が出ます。',
+      stagePre: '契約前', stageDay: '契約当日', stageMove: '残金・入居',
+      stagePreS: '家と家主を確認する段階です。',
+      stageDayS: '署名前の最後の点検です。',
+      stageMoveS: '対抗要件と保証保険を整える段階です。',
+      progress: '{d} / {t} 確認', checkAll: '全体の進み具合', checkSaved: 'チェックはこの端末に保存されます。',
+      stageReset: 'この段階を初期化', resetAsk: 'この段階のチェックをすべて消しますか？',
+      resetYes: '消す', resetNo: 'キャンセル', resetDone: 'チェックを消しました',
+      itemDone: '確認した', itemUndone: '確認を取り消す',
+
+      clauseIntro: '契約書の特約欄にそのまま入れられる文面です。必要なものだけ使ってください。',
+      clauseCopy: 'コピー', clauseCopied: 'コピーしました',
+      clauseCopyFail: 'コピーできませんでした。下の文を長押ししてコピーしてください。',
+      clauseCopyTitle: '特約文面',
+      clauseStar: 'お気に入り', clauseStarOn: 'お気に入りに追加しました', clauseStarOff: 'お気に入りから外しました',
+      clauseFilterAll: 'すべて', clauseFilterFav: 'お気に入り', clauseFavEmpty: 'お気に入りの特約はありません',
+      clauseExport: '特約をTXTで保存', clauseExportEmpty: '書き出す特約がありません',
+      clauseNote: '文面は参考用です。契約書は韓国語で作成し、署名前に公認仲介士や専門家に確認してください。',
+      clauseExpand: '全文を見る', clauseCollapse: '閉じる', copySelectAll: 'すべて選択', copyHintMini: '下の文を長押ししてコピーし、契約書の特約欄に貼り付けてください。',
+      tagDay: '契約当日', tagMove: '残金・入居', tagPre: '契約前', tagMulti: '多世帯', tagMonthly: '半チョンセ',
+
+      backupTitle: 'バックアップと復元',
+      backupHint: 'ログインなしでJSONファイル1つに保存します。新しい端末で復元すれば元に戻ります。',
+      backupExport: 'JSONバックアップ', backupImport: 'JSON復元',
+      backupOk: '{n}件を復元しました', backupBad: 'このアプリのバックアップではありません', backupEmpty: 'バックアップする内容がありません',
+      clearAll: 'すべて初期化',
+      clearAllAsk: '入力した条件・チェック・お気に入り・保存した診断をすべて消しますか？元に戻せるのは6秒間だけです。',
+      clearAllYes: 'すべて消す', clearAllNo: 'キャンセル',
+      cleared: 'すべて消しました', deleted: '{name}を削除しました',
+
+      refTitle: '公式の確認先', refIntro: '契約前に直接開いて確認してください。すべて公式サイトです。',
+      refRealprice: '実取引価格システム', refRealpriceS: '国土交通部・最近の売買とチョンセ価格',
+      refPrice: '不動産公示価格案内', refPriceS: '公示価格の照会（住宅・土地）',
+      refIros: 'インターネット登記所', refIrosS: '登記簿の甲区・乙区を確認',
+      refHug: 'HUG 住宅都市保証公社', refHugS: 'チョンセ保証金返還保証の要件と限度',
+      refGov24: 'Government24', refGov24S: '転入届・確定日付・賃貸申告',
+      refEais: '建築物台帳（セウムト）', refEaisS: '違反建築物と用途の確認',
+      refHometax: 'Hometax', refHometaxS: '国税の滞納確認',
+      refLaw: '国家法令情報センター', refLawS: '住宅賃貸借保護法の原文',
+      refSgi: 'SGIソウル保証', refSgiS: 'チョンセ保証保険の案内',
+
+      basisTitle: '計算の基準',
+      basis1: '負債比率 =（保証金＋先順位債権）÷ 時価',
+      basis2: 'HUG保証限度 = 時価 × 90% − 先順位債権、先順位債権は住宅価額の60%以内',
+      basis3: '予想落札価格 = 時価 × 80%（仮定）',
+      basis4: '換算保証金 = 保証金 ＋ 家賃 × 12 ÷ 6.5%',
+      basis5: '公示価格だけのとき時価 ≈ 公示価格 × 1.26',
+      basis6: 'リスク点数は上の項目を足して0〜100にした独自指標です',
+      basisDate: '基準日 2026年12月17日 · 制度と料率は変わることがあります',
+      disclaimer: '参考用です。契約前に登記簿と建築物台帳を自分で確認し、必要なら公認仲介士・大韓法律構造公団・HUGに確認してください。このアプリは法律相談ではありません。',
+      footer: 'ログイン・サーバーなし · 入力値はこの端末にのみ · 参考用の診断',
+
+      rRate: '先順位債権まで含めた負債比率は{p}%です。その分価格が下がると保証金の担保が消えます。',
+      rSenior: '根抵当の債権最高額は{v}（価格の{p}%）で、競売では先に持っていかれます。',
+      rLoss: '予想落札価格（時価80%）で計算すると{v}が戻らない可能性があります。',
+      rTypeMulti: '多世帯住宅は他の入居者の保証金も先順位として計算されます。',
+      rTypeVilla: 'ビラ・オフィステルは保証機関の見る価格が時価より低いことがあります。',
+      rGuarNo: '保証保険に入れないと、家主が返せないときに一人で負担します。',
+      rGuarUnknown: '保証保険の加入可否が未確認です。契約前に必ず確認してください。',
+      rViolation: '違反建築物の表示があると、保証保険やチョンセ融資が止まることが多いです。',
+      rSeizure: '登記簿に差押え・仮差押え・競売申立てがあれば契約を止める合図です。',
+      rHugOver: 'HUGの金額要件（時価90%から先順位を引いた限度）を超え、加入が難しいです。',
+      rHugSenior: '先順位債権が住宅価額の60%を超え、HUGの加入が難しい条件です。',
+      rMonthly: '家賃{m}を換算すると{v}分が保証金のように計算されます。',
+      gRate: '負債比率は{p}%で、価格が{d}%下がっても保証金が残ります。',
+      gLoss: '競売になっても保証金全額が戻る範囲です。',
+      gGuar: '保証保険が可能な条件です。',
+      gApt: 'アパートは価格確認と保証審査が比較的しやすいです。',
+      reasonNone: '条件を入れると危険要因を一つずつ説明します。'
+    },
+
+    zh: {
+      appName: '租房合同陷阱检测',
+      tagline: '1分钟风险诊断 · 分阶段检查 · 必备特约10条',
+      tabsLabel: '功能标签',
+      tabRisk: '诊断', tabCheck: '检查清单', tabClause: '特约条款', tabRef: '依据·链接',
+      langLabel: '语言',
+      themeToLight: '切换到浅色模式', themeToDark: '切换到深色模式',
+      close: '关闭', undo: '撤销',
+
+      heroScore: '押金返还风险',
+      heroEmpty: '输入条件后3秒算出风险分数。',
+      heroRate: '负债比（含优先债权）',
+      heroLoss: '拍卖时可能拿不回的钱',
+      heroLimit: '距 HUG 上限的余量', heroShort: '距 HUG 上限不足',
+      heroNote: '预计成交价按市场价的80%估算，实际结果可能不同。',
+      lvSafe: '安全', lvCare: '注意', lvRisk: '危险', lvHigh: '很危险', lvJunk: '无担保',
+      lvSafeD: '现在这个条件在能完整拿回押金的范围内。',
+      lvCareD: '一两处出问题就可能造成损失。',
+      lvRiskD: '房价稍跌或进入拍卖，押金就有风险。',
+      lvHighD: '押金收不回来的可能性很大。',
+      lvJunkD: '债务加押金超过房价，几乎没有担保。',
+
+      barTitle: '房价是这样分配的',
+      barSenior: '优先债权', barDeposit: '我的押金', barFree: '剩余价值', barAuction: '预计成交价80%',
+      barOver: '债务和押金超过了房价', barMax: '房价 {v}',
+
+      presetLabel: '一键试试例子',
+      presetSafe: '安全的公寓', presetRisk: '危险的多户住宅',
+      presetDone: '已载入示例条件',
+
+      formTitle: '合同条件',
+      fPriceMode: '房价依据',
+      pmMarket: '成交价（市场价）', pmPublic: '公示价格',
+      fMarket: '成交价（市场价）', fMarketPh: '例: 320000000',
+      fPublic: '公示价格', fPublicPh: '例: 180000000',
+      fMarketHint: '只知道公示价格时，按×1.26估算市场价（别墅保证上限口径）。',
+      fType: '住宅类型',
+      typeApt: '公寓', typeVilla: '别墅·写字楼住宅', typeMulti: '多户住宅',
+      fDeposit: '押金', fMonthly: '月租（纯全租填0）', fSenior: '优先债权',
+      fSeniorHint: '请填登记簿乙区的最高额抵押债权额，它高于实际贷款额。',
+      fGuarantee: '押金保证保险',
+      gOk: '可以', gNo: '不可以', gUnknown: '不清楚',
+      advancedToggle: '展开细项', advancedHide: '收起细项',
+      flagViolation: '建筑台账标注为违章建筑',
+      flagSeizure: '登记簿有查封·假扣押·拍卖申请',
+      localNote: '输入的内容只保存在这台设备，不会发送到服务器。',
+
+      whyTitle: '为什么是这个分数', whyEmpty: '输入条件后，会逐条说明风险因素。',
+      factorTitle: '各项风险贡献',
+      facRate: '负债比', facSenior: '优先债权', facLoss: '拍卖损失', facType: '住宅类型',
+      facGuarantee: '保证保险', facBuilding: '违章建筑', facSeizure: '查封·拍卖', facTotal: '合计',
+
+      altTitle: '与其他选择比较',
+      altNow: '现在的条件', altBest: '推荐', altApply: '改用这个条件',
+      altSafeDeposit: '把押金降到{v}',
+      altApt: '换成公寓且保证保险可用',
+      altMonthly: '押金{d}＋月租{m}',
+      altGuarOk: '确认保证保险可用后',
+      altReasonRate: '负债比降到{p}%，房价下跌也有余地。',
+      altReasonApt: '多户住宅里其他租户押金的负担消失了。',
+      altReasonMonthly: '少押一些钱，可能拿不回的金额本身也会减少。',
+      altReasonGuarOk: '有保证保险，房东还不上时由保证机构代偿。',
+      altNone: '现在的条件风险最低。', altBetter: '比现在低{d}分。',
+      altApplied: '已修改条件并重新计算',
+      stageLabel: '阶段',
+
+      hugTitle: 'HUG 保证保险金额条件自检',
+      hugPass: '符合金额条件', hugFail: '超出金额条件',
+      hugLimit: '保证上限 = 市场价 × 90% − 优先债权',
+      hugNeed: '押金 {v} / 上限 {l}',
+      hugSenior60: '优先债权超过住宅价值的60%（市场价的90%）',
+      hugConv: '换算押金（含月租）{v}',
+      hugConvLimit: '首都圈7亿 · 其他地区5亿',
+      hugConvOver: '换算押金超过{r}上限',
+      hugNote: '这里只看金额条件，实际能否加入由 HUG·SGI 审核决定。',
+      guarConflict: '只听口头说“可以”很危险，按计算已经超过金额条件。',
+
+      saveBtn: '保存这次诊断', saveAsk: '诊断名称', savePh: '例：A别墅302号',
+      saveOk: '已保存', saveNeed: '请输入名称',
+      savedTitle: '已保存的诊断', savedEmpty: '还没有保存的诊断',
+      savedLoad: '载入', savedDel: '删除', savedScore: '{s}分',
+      aiBtn: '让 AI 再看看这个条件',
+      aiCopied: '问题已复制，粘贴到 ChatGPT 或 Gemini。',
+      aiCopyFail: '复制被阻止，请长按下面的文字复制。',
+      aiTitle: 'AI 问题预览',
+      aiNeed: '请先输入合同条件。',
+      aiPromptHead: '这是我的韩国租房合同风险诊断结果。',
+      aiPromptTerms: '条件：市场价 {market} / 押金 {deposit} / 月租 {monthly} / 优先债权 {senior} / {type} / 保证保险 {guar}',
+      aiPromptScore: '风险 {s}/100（{lv}）',
+      aiPromptNums: '负债比 {rate}% · 拍卖预计损失 {loss} · HUG 上限 {limit}',
+      aiPromptAlts: '可调整的条件与预计分数：',
+      aiAsk: '签合同前要确认什么，押金要守住需要改什么，请按顺序告诉我。',
+
+      checkIntro: '按签约前 → 签约当天 → 尾款·入住的顺序检查。点项目可看详细说明。',
+      stagePre: '签约前', stageDay: '签约当天', stageMove: '尾款·入住',
+      stagePreS: '确认房子和房东的阶段。',
+      stageDayS: '签字前最后的检查。',
+      stageMoveS: '落实对抗力和保证保险的阶段。',
+      progress: '{d} / {t} 已确认', checkAll: '总体进度', checkSaved: '勾选保存在这台设备。',
+      stageReset: '重置这个阶段', resetAsk: '要清空这个阶段的勾选吗？',
+      resetYes: '清空', resetNo: '取消', resetDone: '已清空勾选',
+      itemDone: '确认完成', itemUndone: '取消确认',
+
+      clauseIntro: '可直接放进合同特约栏的文字。只取需要的部分。',
+      clauseCopy: '复制', clauseCopied: '已复制',
+      clauseCopyFail: '复制被阻止，请长按下面的文字自行复制。',
+      clauseCopyTitle: '特约文字',
+      clauseStar: '收藏', clauseStarOn: '已加入收藏', clauseStarOff: '已取消收藏',
+      clauseFilterAll: '全部', clauseFilterFav: '收藏', clauseFavEmpty: '还没有收藏的特约',
+      clauseExport: '特约保存为 TXT', clauseExportEmpty: '没有可导出的内容',
+      clauseNote: '文字仅供参考。合同正文用韩语书写，签字前请让持牌中介或专业人士确认。',
+      clauseExpand: '展开全文', clauseCollapse: '收起', copySelectAll: '全选', copyHintMini: '长按下面的文字复制，然后粘贴到合同的特别约定栏。',
+      tagDay: '签约当天', tagMove: '尾款', tagPre: '签约前', tagMulti: '多户住宅', tagMonthly: '半全租',
+
+      backupTitle: '备份与恢复',
+      backupHint: '无需登录，存成一个 JSON 文件。换手机恢复后原样回来。',
+      backupExport: '备份 JSON', backupImport: '恢复 JSON',
+      backupOk: '已恢复 {n} 项', backupBad: '这不是本应用的备份文件', backupEmpty: '没有可备份的内容',
+      clearAll: '全部重置',
+      clearAllAsk: '要清空输入的条件、勾选、收藏和已保存的诊断吗？撤销只在6秒内有效。',
+      clearAllYes: '全部清除', clearAllNo: '取消',
+      cleared: '已全部清除', deleted: '已删除{name}',
+
+      refTitle: '官方查询处', refIntro: '签约前请自己打开确认，全部是官方网站。',
+      refRealprice: '实际交易价公开系统', refRealpriceS: '国土交通部 · 最近买卖与全租价格',
+      refPrice: '不动产公示价格服务', refPriceS: '查询公示价格（住宅·土地）',
+      refIros: '网上登记所', refIrosS: '登记簿甲区·乙区查阅',
+      refHug: 'HUG 住宅城市保证公社', refHugS: '全租押金返还保证条件与上限',
+      refGov24: '政府24', refGov24S: '迁入申报·确定日期·租赁申报',
+      refEais: '建筑台账（Seumteo）', refEaisS: '违章建筑与用途确认',
+      refHometax: 'Hometax', refHometaxS: '国税欠税查询',
+      refLaw: '国家法令信息中心', refLawS: '住宅租赁保护法原文',
+      refSgi: 'SGI首尔保证', refSgiS: '全租保证金保险介绍',
+
+      basisTitle: '计算依据',
+      basis1: '负债比 =（押金＋优先债权）÷ 市场价',
+      basis2: 'HUG 保证上限 = 市场价 × 90% − 优先债权，优先债权须在住宅价值的60%以内',
+      basis3: '预计成交价 = 市场价 × 80%（假设）',
+      basis4: '换算押金 = 押金 ＋ 月租 × 12 ÷ 6.5%',
+      basis5: '只有公示价格时，市场价 ≈ 公示价 × 1.26',
+      basis6: '风险分数是把上面各项相加后换算成0~100的自有指标',
+      basisDate: '基准日 2026年12月17日 · 制度与费率可能变化',
+      disclaimer: '仅供参考。签约前请自己确认登记簿与建筑台账，必要时向持牌中介、大韩法律救助公团或 HUG 确认。本应用不是法律意见。',
+      footer: '无需登录·没有服务器 · 输入值只在这台设备 · 参考诊断',
+
+      rRate: '加上优先债权后的负债比是{p}%。房价跌这么多，押金就没有担保了。',
+      rSenior: '最高额抵押债权为{v}（占房价{p}%），拍卖时先被拿走。',
+      rLoss: '按预计成交价（市场价80%）计算，可能有{v}拿不回来。',
+      rTypeMulti: '多户住宅里其他租户的押金也算优先，你的顺序可能被挤后。',
+      rTypeVilla: '别墅和写字楼住宅，保证机构看的价值可能低于市场价。',
+      rGuarNo: '进不了保证保险，房东还不上时只能自己承担。',
+      rGuarUnknown: '保证保险能否加入还没确认，签约前一定要问清。',
+      rViolation: '台账标注违章建筑，保证保险和全租贷款常常被拒。',
+      rSeizure: '登记簿有查封·假扣押·拍卖申请，就是该停下签约的信号。',
+      rHugOver: '超过了 HUG 的金额条件（市场价90%减去优先债权），很难加入。',
+      rHugSenior: '优先债权超过住宅价值的60%，HUG 很难接受。',
+      rMonthly: '月租{m}换算后相当于{v}的押金。',
+      gRate: '负债比是{p}%，房价跌{d}%押金仍然在。',
+      gLoss: '即使进入拍卖，押金也能全额拿回的范围。',
+      gGuar: '这个条件可以加入保证保险。',
+      gApt: '公寓的价格确认和保证审核相对容易。',
+      reasonNone: '输入条件后，会逐条说明风险因素。'
+    }
+  };
+
+  /* --------------------------------------------------- 단계별 함정 체커 19개 */
+  var STAGES = [
+    {
+      id: 'pre', icon: '🔎',
+      t: { ko: '계약 전', en: 'Before', ja: '契約前', zh: '签约前' },
+      s: { ko: '집과 집주인을 확인하는 단계예요.', en: 'Check the home and the owner.', ja: '家と家主を確認する段階です。', zh: '确认房子和房东的阶段。' },
+      items: [
+        {
+          id: 'p1',
+          t: { ko: '등기부등본 갑구·을구 확인', en: 'Read registry sections Gap and Eul', ja: '登記簿の甲区・乙区を確認', zh: '查看登记簿甲区和乙区' },
+          d: {
+            ko: '계약 당일 발급본으로 갑구에서 압류·가압류·경매신청을, 을구에서 근저당 채권최고액을 확인하세요. 등기된 소유자가 계약 상대방과 같은지도 봐야 해요.',
+            en: 'Use a copy issued on the day you sign. Section Gap shows seizure or auction filings, section Eul shows mortgage maximums. Check that the registered owner is the person you are signing with.',
+            ja: '契約当日に取得した原本で、甲区の差押え・競売申立て、乙区の根抵当の債権最高額を確認します。登記の所有者が契約相手と同じかも必ず見てください。',
+            zh: '用签约当天开出的文件，甲区看查封·假扣押·拍卖申请，乙区看最高额抵押债权。还要确认登记的所有人和签约对象是同一个人。'
+          }
+        },
+        {
+          id: 'p2',
+          t: { ko: '건축물대장 위반건축물·용도 확인', en: 'Check the building register for violations and use', ja: '建築物台帳の違反建築物・用途を確認', zh: '确认建筑台账是否违章及用途' },
+          d: {
+            ko: '위반건축물 표시가 있거나 근린생활시설(근생) 용도면 보증보험과 전세대출이 막혀요. 아파트가 아니면 건축물대장을 꼭 열어 보세요.',
+            en: 'An illegal-building mark or a commercial (geunsaeng) use often blocks the guarantee and jeonse loans. If it is not an apartment, always open the building register.',
+            ja: '違反建築物の表示や近隣生活施設（商業用）の用途だと、保証保険とチョンセ融資が止まります。アパートでなければ必ず確認してください。',
+            zh: '有违章标注或属于近邻生活设施（商用）用途，保证保险和全租贷款常会被拒。不是公寓就一定要查台账。'
+          }
+        },
+        {
+          id: 'p3',
+          t: { ko: '실거래가로 시세·부채비율 계산', en: 'Price it with real transactions', ja: '実取引価格で時価と負債比率を計算', zh: '用实际成交价算市价和负债比' },
+          d: {
+            ko: '실거래가 공개시스템에서 최근 6개월 거래를 보고, 중개사가 말한 시세보다 낮으면 낮은 값을 기준으로 계산하세요. 이 앱에 넣고 부채비율을 확인해 보세요.',
+            en: 'Look at the last six months of real transactions. If the price is lower than the agent claims, calculate with the lower number and check the debt ratio here.',
+            ja: '実取引価格システムで直近6か月の取引を見て、仲介士の言う時価より低ければ低い方で計算してください。このアプリで負債比率も確認できます。',
+            zh: '在实际交易价系统看最近6个月的成交，如果低于中介报的价，就按低的算，并在这里看负债比。'
+          }
+        },
+        {
+          id: 'p4',
+          t: { ko: '임대인 동의로 세금 체납 확인', en: 'Confirm tax arrears with the owner\'s consent', ja: '家主の同意で税金の滞納を確認', zh: '取得房东同意后查欠税' },
+          d: {
+            ko: '임대인 동의를 받아 국세·지방세 체납 내역을 확인하세요. 동의를 거부하면 그 자체가 계약을 다시 생각해 볼 신호예요.',
+            en: 'With the owner\'s consent, check national and local tax arrears. A refusal to agree is itself a reason to reconsider.',
+            ja: '家主の同意を得て国税・地方税の滞納を確認します。同意を拒むこと自体が再検討のサインです。',
+            zh: '取得房东同意后查询国税·地方税欠税。对方拒绝同意本身就是需要重新考虑的信号。'
+          }
+        },
+        {
+          id: 'p5',
+          t: { ko: '다가구는 다른 세입자 보증금 확인', en: 'For multi-household homes, check other tenants', ja: '多世帯は他の入居者の保証金を確認', zh: '多户住宅要查其他租户押金' },
+          d: {
+            ko: '전입세대확인서와 확정일자부여현황으로 나보다 먼저 들어온 세입자의 보증금을 확인하세요. 다가구는 그 보증금이 내 보증금보다 먼저 변제받아요.',
+            en: 'Use the household move-in list and date-stamp records to see deposits of tenants who came before you: in a multi-household they are repaid before you.',
+            ja: '転入世帯確認書と確定日付の記録で、自分より先に入った入居者の保証金を確認します。多世帯では先に返済されます。',
+            zh: '用迁入世带确认书和确定日期记录，查比自己先进来的租户押金，多户住宅里他们会先受偿。'
+          }
+        },
+        {
+          id: 'p6',
+          t: { ko: '보증보험 가입 가능 금액 미리 확인', en: 'Confirm guarantee eligibility before signing', ja: '保証保険の加入可否を事前に確認', zh: '签约前先确认能否加入保证保险' },
+          d: {
+            ko: 'HUG 안심전세앱의 사전한도심사나 SGI 상담으로 가입 가능 금액을 계약 전에 확인하세요. "가능하다"는 말만 듣고 계약하면 위험해요.',
+            en: 'Use the HUG pre-check app or an SGI consultation to confirm the coverable amount before you sign. A verbal "it is fine" is not enough.',
+            ja: 'HUGの事前限度審査やSGIの相談で、契約前に加入できる金額を確認してください。「大丈夫」という口頭だけでは危険です。',
+            zh: '用 HUG 安心全租 App 的预先额度审核或 SGI 咨询，在签约前确认可保金额。只听一句“可以”很危险。'
+          }
+        }
+      ]
+    },
+    {
+      id: 'day', icon: '✍️',
+      t: { ko: '계약 당일', en: 'Signing day', ja: '契約当日', zh: '签约当天' },
+      s: { ko: '서명 전 마지막 점검이에요.', en: 'The last check before you sign.', ja: '署名前の最後の点検です。', zh: '签字前最后的检查。' },
+      items: [
+        {
+          id: 'd1',
+          t: { ko: '대리인 계약이면 위임장·인감증명서', en: 'For an agent, get a power of attorney and seal certificate', ja: '代理人契約なら委任状・印鑑証明書', zh: '代理人签约要授权书和印章证明' },
+          d: {
+            ko: '임대인 대리인과 계약하면 위임장, 인감증명서(3개월 이내), 신분증을 받아 대조하세요. 서류가 없으면 서명을 미루는 게 안전해요.',
+            en: 'If an agent signs for the owner, collect a power of attorney, a seal certificate issued within three months, and an ID, then compare them. Without them, postpone signing.',
+            ja: '家主の代理人と契約する場合、委任状・印鑑証明書（3か月以内）・身分証を受け取り照合します。なければ署名を延期しましょう。',
+            zh: '与房东代理人签约时，要收取授权书、印章证明（3个月内）和身份证并核对。资料不全就先别签。'
+          }
+        },
+        {
+          id: 'd2',
+          t: { ko: '서명 직전 등기부 재발급 대조', en: 'Re-issue the registry just before signing', ja: '署名直前に登記簿を再取得して照合', zh: '签字前重新开具登记簿核对' },
+          d: {
+            ko: '계약서에 서명하기 직전에 등기부등본을 다시 발급해 새 근저당이나 압류가 없는지 확인하세요. 그 자리에서 확인하는 것이 가장 확실해요.',
+            en: 'Re-issue the registry right before you sign and look for new mortgages or seizures. Checking on the spot is the surest way.',
+            ja: '署名の直前に登記簿を再取得し、新しい根抵当や差押えがないか確認します。その場で見るのが一番確実です。',
+            zh: '签字前重新开一份登记簿，确认有没有新的抵押或查封。当场确认最可靠。'
+          }
+        },
+        {
+          id: 'd3',
+          t: { ko: '필수 특약 4종 넣기', en: 'Insert the four must-have clauses', ja: '必須特約4種を入れる', zh: '写入4条必备特约' },
+          d: {
+            ko: '보증보험 불가 시 해제·계약금 반환, 잔금일 근저당 말소, 권리 변동 시 해제, 전입신고·확정일자 협조를 특약에 넣으세요. 특약 탭에서 그대로 복사할 수 있어요.',
+            en: 'Add clauses for cancellation with a full deposit refund if the guarantee is refused, mortgage discharge by the balance date, cancellation on any rights change, and cooperation with the move-in report and date stamp. Copy them from the Clauses tab.',
+            ja: '保証保険が不可なら解除・契約金返還、残金日までの抵当権抹消、権利変動時の解除、転入届・確定日付への協力を特約に入れます。特約タブからそのままコピーできます。',
+            zh: '把保证保险不可时解除并退还定金、尾款日前注销抵押、权利变动时解除、协助迁入申报和确定日期这几条写进特约。可在特约标签直接复制。'
+          }
+        },
+        {
+          id: 'd4',
+          t: { ko: '계약금은 임대인 명의 계좌로', en: 'Pay the deposit only to the owner\'s account', ja: '契約金は家主名義の口座へ', zh: '定金只汇到房东本人账户' },
+          d: {
+            ko: '계약금은 임대인 명의 계좌로 보내고 이체 내역을 남기세요. 중개사나 대리인 개인 계좌로 보내면 나중에 돌려받기 어려워요.',
+            en: 'Send the contract deposit to an account in the owner\'s name and keep the transfer record. Money sent to an agent\'s personal account is hard to recover.',
+            ja: '契約金は家主名義の口座に送り、振込記録を残します。仲介士や代理人の個人口座に送ると後で取り戻しにくくなります。',
+            zh: '定金汇到房东本人名下账户并保留转账记录。汇到中介或代理人个人账户，日后很难追回。'
+          }
+        },
+        {
+          id: 'd5',
+          t: { ko: '인감도장·확인설명서 받기', en: 'Check the seal and get the disclosure sheet', ja: '実印・確認説明書を受け取る', zh: '核对印章并拿确认说明书' },
+          d: {
+            ko: '계약서의 도장이 임대인 인감도장인지 인감증명서와 대조하고, 중개대상물 확인·설명서를 받아 보관하세요. 나중에 설명 의무 위반을 따질 근거가 돼요.',
+            en: 'Compare the seal on the contract with the seal certificate, and keep the property disclosure sheet the agent must give you. It is your evidence if the agent misdescribed the home.',
+            ja: '契約書の印が実印か印鑑証明書と照合し、仲介対象物の確認・説明書を受け取って保管します。説明義務違反を問う根拠になります。',
+            zh: '把合同上的印章与印章证明核对，并收好中介必须提供的标的物确认说明书，日后可作为追究说明义务的依据。'
+          }
+        },
+        {
+          id: 'd6',
+          t: { ko: '계약서에 확정일자 미리 받기', en: 'Get a date stamp on the contract early', ja: '契約書に確定日付を早めに取る', zh: '尽早给合同办确定日期' },
+          d: {
+            ko: '잔금 전이라도 계약서에 확정일자를 받아 두면 순위 다툼에서 도움이 돼요. 주민센터나 정부24에서 받을 수 있어요.',
+            en: 'A date stamp on the contract before the balance date helps you hold your rank. Get it at the community centre or on Government24.',
+            ja: '残金前でも契約書に確定日付を取っておくと順位争いで有利です。住民センターやGovernment24で取得できます。',
+            zh: '即使还没付尾款，先给合同办确定日期，在顺位争议中有帮助。可在居民中心或政府24办理。'
+          }
+        }
+      ]
+    },
+    {
+      id: 'move', icon: '🔑',
+      t: { ko: '잔금·입주', en: 'Balance and move-in', ja: '残金・入居', zh: '尾款·入住' },
+      s: { ko: '대항력과 보증보험을 갖추는 단계예요.', en: 'Secure your priority right and the guarantee.', ja: '対抗要件と保証保険を整える段階です。', zh: '落实对抗力和保证保险的阶段。' },
+      items: [
+        {
+          id: 'm1',
+          t: { ko: '잔금 직전 등기부 다시 확인', en: 'Check the registry again before the balance', ja: '残金直前に登記簿を再確認', zh: '付尾款前再查登记簿' },
+          d: {
+            ko: '잔금을 보내기 직전에 등기부등본을 다시 확인하세요. 새 근저당이나 압류가 있으면 잔금을 보내지 말고 특약대로 해제를 요구하세요.',
+            en: 'Check the registry once more right before paying the balance. If there is a new mortgage or seizure, hold the payment and demand cancellation under your clause.',
+            ja: '残金を送る直前に登記簿を再確認します。新しい根抵当や差押えがあれば送金せず、特約どおり解除を求めます。',
+            zh: '汇尾款前再查一次登记簿。若有新抵押或查封，先不要付款，按特约要求解除。'
+          }
+        },
+        {
+          id: 'm2',
+          t: { ko: '전입신고와 확정일자를 같은 날', en: 'Move-in report and date stamp on the same day', ja: '転入届と確定日付を同じ日に', zh: '迁入申报和确定日期同一天办' },
+          d: {
+            ko: '이사한 날 전입신고와 확정일자를 함께 받으세요. 이 두 가지가 있어야 대항력과 우선변제권이 생겨요.',
+            en: 'On moving day, file the move-in report and get the date stamp together. Only with both do you gain priority against later creditors.',
+            ja: '引っ越した日に転入届と確定日付を一緒に受けます。この二つで対抗力と優先弁済権が生まれます。',
+            zh: '搬家当天同时办迁入申报和确定日期。两者齐全才有对抗力和优先受偿权。'
+          }
+        },
+        {
+          id: 'm3',
+          t: { ko: '잔금 영수증·이체 내역 보관', en: 'Keep the balance receipt and transfer record', ja: '残金の領収書・振込記録を保管', zh: '保存尾款收据和转账记录' },
+          d: {
+            ko: '잔금 영수증과 계좌이체 내역을 사진으로 남기고, 계약서와 함께 보관하세요. 보증보험 청구 때 필요해요.',
+            en: 'Photograph the receipt and transfer record and keep them with the contract. You need them to claim on the guarantee.',
+            ja: '残金の領収書と振込記録を写真に残し、契約書と一緒に保管します。保証保険の請求に必要です。',
+            zh: '把尾款收据和转账记录拍照，与合同一起保存。申请保证保险理赔时需要。'
+          }
+        },
+        {
+          id: 'm4',
+          t: { ko: '보증보험은 기간 절반 전에 가입', en: 'Join the guarantee before half the term passes', ja: '保証保険は期間の半分までに加入', zh: '保证保险要在租期过半前加入' },
+          d: {
+            ko: '잔금과 전입을 마친 뒤, 계약기간의 절반이 지나기 전에 보증보험에 가입하세요. 늦으면 신청 자체가 거절될 수 있어요.',
+            en: 'After the balance and move-in report, join the guarantee before half the lease term passes. Late applications are refused.',
+            ja: '残金と転入を終えた後、契約期間の半分が過ぎる前に加入します。遅れると申込自体が断られます。',
+            zh: '付完尾款并迁入后，要在租期过半之前加入保证保险。晚了连申请都会被拒。'
+          }
+        },
+        {
+          id: 'm5',
+          t: { ko: '임대차신고 대상인지 확인', en: 'Check whether the lease must be reported', ja: '賃貸借申告の対象か確認', zh: '确认是否需做租赁申报' },
+          d: {
+            ko: '보증금이 수도권 6억·그 외 3억을 넘거나 월세가 30만 원을 넘으면 계약 후 30일 안에 임대차신고 대상이에요. 기준은 정부24에서 다시 확인하세요.',
+            en: 'If the deposit exceeds 600 million won in the capital area (300 million elsewhere) or the rent exceeds 300,000 won, the lease must be reported within 30 days. Confirm the current rule on Government24.',
+            ja: '保証金が首都圏6億・その他3億を超えるか、家賃が30万ウォンを超えると契約後30日以内の申告対象です。基準はGovernment24で確認してください。',
+            zh: '押金超过首都圈6亿（其他地区3亿）或月租超过30万韩元时，签约后30天内必须申报。标准请以政府24为准。'
+          }
+        },
+        {
+          id: 'm6',
+          t: { ko: '입주 직후 하자 사진 남기기', en: 'Photograph the condition right after moving in', ja: '入居直後に不具合の写真を残す', zh: '入住后马上拍下房屋状况' },
+          d: {
+            ko: '누수·곰팡이·보일러·배관 상태를 날짜가 보이게 사진으로 남기세요. 퇴거할 때 원상복구 분쟁을 막아 줘요.',
+            en: 'Photograph leaks, mould, the boiler and pipes with the date visible. It prevents disputes over restoration when you leave.',
+            ja: '漏水・カビ・ボイラー・配管の状態を日付が分かるように撮影します。退去時の原状回復の争いを防げます。',
+            zh: '把漏水、霉斑、锅炉、管道状态拍下来并带日期。退租时能避免原状恢复纠纷。'
+          }
+        },
+        {
+          id: 'm7',
+          t: { ko: '만기 6개월 전부터 갱신·반환 준비', en: 'Prepare renewal or return six months ahead', ja: '満期6か月前から更新・返還の準備', zh: '到期前6个月开始准备续约或退租' },
+          d: {
+            ko: '만기 6개월~2개월 전에 갱신이나 반환 의사를 서면으로 남기세요. 가만히 있으면 묵시적 갱신으로 2년이 더해질 수 있어요.',
+            en: 'Give written notice of renewal or return two to six months before the end. Silence can add two more years automatically.',
+            ja: '満期6〜2か月前に更新や返還の意思を書面で伝えます。何もしないと黙示の更新で2年延びることがあります。',
+            zh: '到期前6至2个月以书面表明续约或退租。什么都不做可能被视为默示续约，再延长两年。'
+          }
+        }
+      ]
+    }
+  ];
+
+  /* --------------------------------------------------------- 필수 특약 10종 */
+  var CLAUSES = [
+    {
+      id: 'c1', tags: ['day', 'guar'],
+      t: { ko: '보증보험 불가 시 계약 해제·계약금 반환', en: 'Cancel with a full refund if the guarantee is refused', ja: '保証保険不可なら解除・契約金返還', zh: '保证保险不可时解除并退还定金' },
+      b: {
+        ko: '임대인은 임차인이 잔금일까지 전세보증금반환보증(HUG·SGI)에 가입할 수 있도록 필요한 서류를 제공하고 협조한다. 가입이 불가능한 것으로 확인될 경우 본 계약은 해제되며, 임대인은 수령한 계약금 전액을 즉시 반환한다. 임대인은 전세보증금 반환채권의 담보 제공이나 양도를 제한하는 특약을 주장하지 않는다.',
+        en: 'The lessor shall provide the documents needed for the lessee to join a deposit return guarantee (HUG or SGI) by the balance date. If cover proves unavailable, this contract is cancelled and the lessor immediately returns the whole contract deposit received. The lessor shall not rely on any clause restricting pledge or assignment of the deposit return claim.',
+        ja: '賃貸人は、賃借人が残金日までにチョンセ保証金返還保証（HUG・SGI）に加入できるよう必要書類を提供し協力する。加入が不可能と確認された場合、本契約は解除され、賃貸人は受領した契約金全額を直ちに返還する。賃貸人は保証金返還債権の担保提供や譲渡を制限する特約を主張しない。',
+        zh: '出租人应提供必要文件，协助承租人在尾款日前加入全租押金返还保证（HUG 或 SGI）。若确认无法加入，本合同解除，出租人立即全额返还已收定金。出租人不得主张限制押金返还债权设质或转让的特约。'
+      }
+    },
+    {
+      id: 'c2', tags: ['move'],
+      t: { ko: '잔금일까지 근저당 말소', en: 'Discharge mortgages by the balance date', ja: '残金日までの根抵当抹消', zh: '尾款日前注销抵押' },
+      b: {
+        ko: '임대인은 잔금일까지 본 목적물에 설정된 근저당권·질권·가압류 등 일체의 권리 제한을 말소한다. 말소가 확인되기 전까지 임차인은 잔금 지급을 거절할 수 있으며, 이로 인한 지연 책임은 임대인이 부담한다.',
+        en: 'By the balance date the lessor shall discharge all mortgages, pledges and provisional seizures on the property. Until discharge is confirmed the lessee may withhold the balance, and the lessor bears any delay.',
+        ja: '賃貸人は残金日までに、目的物の根抵当権・質権・仮差押えなどすべての権利制限を抹消する。抹消が確認されるまで賃借人は残金の支払いを拒むことができ、遅延の責任は賃貸人が負う。',
+        zh: '出租人应在尾款日前注销房屋上的全部抵押、质权和假扣押等权利限制。注销确认之前，承租人可拒付尾款，由此产生的延迟由出租人承担。'
+      }
+    },
+    {
+      id: 'c3', tags: ['day'],
+      t: { ko: '권리 변동 시 해제·배상', en: 'Cancel and compensation on any rights change', ja: '権利変動時の解除・賠償', zh: '权利变动时解除并赔偿' },
+      b: {
+        ko: '계약일부터 잔금일까지 목적물에 새로운 근저당권 설정, 압류, 가압류, 경매신청 등 권리 변동이 발생하는 경우 임차인은 본 계약을 해제할 수 있고, 임대인은 계약금의 배액을 배상한다.',
+        en: 'If a new mortgage, seizure, provisional seizure or auction filing appears between the contract date and the balance date, the lessee may cancel and the lessor shall pay double the contract deposit.',
+        ja: '契約日から残金日までの間に、新たな根抵当権設定・差押え・仮差押え・競売申立てなどの権利変動が生じた場合、賃借人は本契約を解除でき、賃貸人は契約金の倍額を賠償する。',
+        zh: '自签约日至尾款日若出现新的抵押设定、查封、假扣押、拍卖申请等权利变动，承租人可解除合同，出租人双倍返还定金。'
+      }
+    },
+    {
+      id: 'c4', tags: ['pre'],
+      t: { ko: '세금 체납 열람 동의', en: 'Consent to a tax arrears check', ja: '税金滞納の閲覧同意', zh: '同意查询欠税' },
+      b: {
+        ko: '임대인은 임차인이 계약 전과 잔금 전에 국세·지방세 체납 내역을 확인하기 위해 열람 동의를 요청하는 것에 동의하며, 요청이 있으면 관련 서류를 제공한다.',
+        en: 'The lessor consents to the lessee requesting access to national and local tax arrears records before signing and before the balance, and shall provide the related documents on request.',
+        ja: '賃貸人は、賃借人が契約前と残金前に国税・地方税の滞納を確認するための閲覧同意を求めることに同意し、求めがあれば関連書類を提供する。',
+        zh: '出租人同意承租人在签约前和付尾款前申请查阅国税·地方税欠税记录，并在被要求时提供相关文件。'
+      }
+    },
+    {
+      id: 'c5', tags: ['move'],
+      t: { ko: '전입신고·확정일자 협조', en: 'Cooperate with the move-in report and date stamp', ja: '転入届・確定日付への協力', zh: '协助迁入申报和确定日期' },
+      b: {
+        ko: '임대인은 임차인의 전입신고와 확정일자 신청에 필요한 서류를 제공하고 협조하며, 이를 이유로 임차인에게 불이익을 주지 않는다.',
+        en: 'The lessor shall provide the documents and cooperation needed for the lessee\'s move-in report and date stamp, and shall not disadvantage the lessee for doing so.',
+        ja: '賃貸人は、賃借人の転入届と確定日付の申請に必要な書類を提供し協力する。これを理由に賃借人へ不利益を与えない。',
+        zh: '出租人应提供承租人办理迁入申报和确定日期所需文件并予协助，不得因此使承租人受损。'
+      }
+    },
+    {
+      id: 'c6', tags: [],
+      t: { ko: '보증금 증액·갱신 제한', en: 'No deposit increase during the term', ja: '保証金の増額・更新の制限', zh: '租期内不得涨押金' },
+      b: {
+        ko: '계약기간 중 임대인은 보증금 증액을 요구하지 않으며, 갱신 시에도 「주택임대차보호법」이 정한 범위를 넘지 않는다. 임대차 종료 통지는 만기 2개월 전까지 서면으로 한다.',
+        en: 'During the term the lessor shall not raise the deposit, and on renewal shall stay within the limits of the Housing Lease Protection Act. Notice to end the lease shall be given in writing at least two months before expiry.',
+        ja: '契約期間中、賃貸人は保証金の増額を求めず、更新時も「住宅賃貸借保護法」の定める範囲を超えない。終了の通知は満期2か月前までに書面で行う。',
+        zh: '租期内出租人不得要求提高押金，续约时也不得超过《住宅租赁保护法》规定的范围。终止通知应在到期前2个月以书面作出。'
+      }
+    },
+    {
+      id: 'c7', tags: ['move'],
+      t: { ko: '하자 수리비 임대인 부담', en: 'The owner pays for repairs of existing defects', ja: '不具合の修理費は賃貸人負担', zh: '原有缺陷修理费由出租人承担' },
+      b: {
+        ko: '계약 전부터 존재한 누수·곰팡이·보일러·배관 등 주요 설비의 하자 수리는 임대인 부담으로 한다. 임차인은 입주 전에 하자 목록을 서면으로 작성해 임대인의 확인을 받을 수 있다.',
+        en: 'Repair of defects in major facilities that existed before the contract, such as leaks, mould, the boiler and pipes, is at the lessor\'s cost. The lessee may list them in writing and have the lessor confirm before moving in.',
+        ja: '契約前から存在した漏水・カビ・ボイラー・配管など主要設備の不具合の修理は賃貸人負担とする。賃借人は入居前に書面で一覧を作り、賃貸人の確認を受けられる。',
+        zh: '签约前就存在的漏水、霉斑、锅炉、管道等主要设施的缺陷，修理费由出租人负担。承租人可在入住前以书面列出并由出租人确认。'
+      }
+    },
+    {
+      id: 'c8', tags: ['move'],
+      t: { ko: '원상복구 범위 제한', en: 'Limit the restoration obligation', ja: '原状回復の範囲を限定', zh: '限定原状恢复范围' },
+      b: {
+        ko: '퇴거 시 임차인의 원상복구 의무는 통상적인 사용에 따른 마모를 포함하지 않는다. 임대인과 임차인은 입주 당시 촬영한 사진을 기준으로 상태를 확인한다.',
+        en: 'On leaving, the lessee\'s duty to restore does not include wear from ordinary use. Both parties check the condition against photographs taken at move-in.',
+        ja: '退去時の賃借人の原状回復義務には、通常の使用による摩耗を含まない。賃貸人と賃借人は入居時に撮影した写真を基準に状態を確認する。',
+        zh: '退租时，承租人的原状恢复义务不包括正常使用造成的磨损。双方以入住时拍摄的照片为准确认房屋状况。'
+      }
+    },
+    {
+      id: 'c9', tags: ['move'],
+      t: { ko: '보증금 반환 기한·지연이자', en: 'Deposit refund deadline and late interest', ja: '保証金返還の期限・遅延利息', zh: '押金返还期限和逾期利息' },
+      b: {
+        ko: '임대차 종료 시 임대인은 보증금을 명도일로부터 14일 이내에 반환한다. 이를 넘기면 지연 일수에 대해 연 5%의 지연이자를 가산해 지급한다.',
+        en: 'At the end of the lease the lessor returns the deposit within 14 days of the handover date. After that, late interest of 5% a year is added for each day of delay.',
+        ja: '賃貸借終了時、賃貸人は明渡し日から14日以内に保証金を返還する。超えた場合は遅延日数に対し年5%の遅延利息を加算して支払う。',
+        zh: '租赁结束时，出租人应在交房日起14天内返还押金。逾期则按延迟天数加付年5%的逾期利息。'
+      }
+    },
+    {
+      id: 'c10', tags: ['day'],
+      t: { ko: '대리인 계약 시 서류 제시', en: 'Documents required for an agent', ja: '代理人契約時の書類提出', zh: '代理人签约须出示文件' },
+      b: {
+        ko: '임대인을 대리하는 자가 계약하는 경우 위임장, 인감증명서, 신분증을 제시하고, 임차인은 이를 대조해 확인한다. 서류가 확인되지 않는 경우 본 계약은 효력이 발생하지 않는다.',
+        en: 'Anyone signing for the lessor shall present a power of attorney, a seal certificate and an ID, and the lessee shall check them. Without confirmed documents this contract has no effect.',
+        ja: '賃貸人を代理する者が契約する場合、委任状・印鑑証明書・身分証を提示し、賃借人が照合して確認する。書類が確認できない場合、本契約は効力を生じない。',
+        zh: '代理出租人签约者须出示授权书、印章证明和身份证，由承租人核对。文件未能确认时，本合同不生效。'
+      }
+    }
+  ];
+
+  /* ------------------------------------------------------------- 공식 링크 */
+  var LINKS = [
+    { id: 'realprice', url: 'https://rt.molit.go.kr/', l: 'refRealprice', s: 'refRealpriceS' },
+    { id: 'price', url: 'https://www.realtyprice.kr/notice/m/main/main.do', l: 'refPrice', s: 'refPriceS' },
+    { id: 'iros', url: 'https://www.iros.go.kr/', l: 'refIros', s: 'refIrosS' },
+    { id: 'khug', url: 'https://www.khug.or.kr/', l: 'refHug', s: 'refHugS' },
+    { id: 'gov24', url: 'https://www.gov.kr/', l: 'refGov24', s: 'refGov24S' },
+    { id: 'eais', url: 'https://www.eais.go.kr/', l: 'refEais', s: 'refEaisS' },
+    { id: 'hometax', url: 'https://www.hometax.go.kr/', l: 'refHometax', s: 'refHometaxS' },
+    { id: 'law', url: 'https://www.law.go.kr/', l: 'refLaw', s: 'refLawS' },
+    { id: 'sgi', url: 'https://www.sgic.co.kr/', l: 'refSgi', s: 'refSgiS' }
+  ];
+
+  /* ------------------------------------------------------------- 예시 조건 */
+  var PRESETS = {
+    safe: { market: 520000000, publicv: 0, type: 'apt', deposit: 320000000, monthly: 0, senior: 0, guarantee: 'ok', violation: false, seizure: false },
+    risk: { market: 240000000, publicv: 0, type: 'multi', deposit: 210000000, monthly: 0, senior: 130000000, guarantee: 'no', violation: false, seizure: false }
+  };
+
+  /* ------------------------------------- 미니앱용 prompt: 링크 (한 줄 120자 이내) */
+  var PROMPT_STATIC = {
+    ko: '전세·월세 함정 체커로 진단했어. 저장된 진단값을 읽고 이 조건에서 조심할 점과 바꿀 조건을 알려줘.',
+    en: 'I ran the Lease Trap Checker. Read the saved result and tell me what to watch and what to change.',
+    ja: '賃貸契約トラップ診断を使いました。保存した診断値を読んで、注意点と変えるべき条件を教えてください。',
+    zh: '我用租房合同陷阱检测做了诊断。请读取保存的诊断结果，告诉我注意事项和要改的条件。'
+  };
+
+  var API = {
+    LANGS: LANGS, LANG_NAME: LANG_NAME, LANG_SHORT: LANG_SHORT, LOCALE: LOCALE,
+    STR: STR, STAGES: STAGES, CLAUSES: CLAUSES, LINKS: LINKS, PRESETS: PRESETS,
+    PROMPT_STATIC: PROMPT_STATIC,
+    CONVERT_RATE: 0.065, HUG_RATIO: 0.9, SENIOR_SHARE: 0.6, AUCTION_RATIO: 0.8, PUBLIC_FACTOR: 1.26
+  };
+  root.LTC = API;
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* 전세·월세 계약 함정 체커 — 계산 엔진 (순수 함수 · 외부 요청 없음)
+   부채비율 · 경매 예상 손실 · HUG 금액 요건 · 위험도 점수 · 대안 · AI 질문문 */
+(function (root) {
+  'use strict';
+  var D = root.LTC;
+
+  function fmtNum(n) {
+    n = Math.round(n);
+    var neg = n < 0;
+    n = Math.abs(n);
+    var s = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + s;
+  }
+
+  function money(n, lang) {
+    if (n === null || n === undefined || isNaN(n)) return '-';
+    var s = fmtNum(n);
+    return lang === 'ko' ? s + '원' : '₩' + s;
+  }
+
+  /* 한국어는 억·만 단위로 읽기 쉽게: 350000000 -> 3억 5,000만 원 */
+  function won(n, lang) {
+    if (n === null || n === undefined || isNaN(n)) return '-';
+    var v = Math.round(n);
+    var neg = v < 0;
+    v = Math.abs(v);
+    if (lang !== 'ko') return (neg ? '-' : '') + '₩' + fmtNum(v);
+    if (v >= 100000000) {
+      var eok = Math.floor(v / 100000000);
+      var man = Math.round((v % 100000000) / 10000);
+      var out = eok + '억';
+      if (man > 0) out += ' ' + fmtNum(man) + '만';
+      return (neg ? '-' : '') + out + ' 원';
+    }
+    if (v >= 10000) return (neg ? '-' : '') + fmtNum(Math.round(v / 10000)) + '만 원';
+    return (neg ? '-' : '') + fmtNum(v) + '원';
+  }
+
+  /* 짧은 금액(이유 문장 안에서 사용): 1억 2,000만 */
+  function shortWon(n, lang) {
+    var s = won(n, lang);
+    return lang === 'ko' ? s.replace(/ 원$/, '원') : s;
+  }
+
+  function pct(x) {
+    if (x === null || x === undefined || isNaN(x)) return '-';
+    var p = x * 100;
+    return (Math.round(p * 10) / 10).toLocaleString('en-US');
+  }
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  /* ------------------------------------------------------------- 점수 곡선 */
+  function fRate(r) {
+    if (r <= 0.6) return 0;
+    if (r <= 0.7) return (r - 0.6) / 0.1 * 5;
+    if (r <= 0.8) return 5 + (r - 0.7) / 0.1 * 10;
+    if (r <= 0.9) return 15 + (r - 0.8) / 0.1 * 11;
+    if (r <= 1.0) return 26 + (r - 0.9) / 0.1 * 8;
+    return 34;
+  }
+  function fSenior(s) {
+    if (s <= 0) return 0;
+    if (s <= 0.1) return s / 0.1 * 4;
+    if (s <= 0.2) return 4 + (s - 0.1) / 0.1 * 4;
+    if (s <= 0.3) return 8 + (s - 0.2) / 0.1 * 4;
+    return 16;
+  }
+  function fLoss(l) {
+    if (l <= 0) return 0;
+    if (l <= 0.1) return l / 0.1 * 8;
+    if (l <= 0.3) return 8 + (l - 0.1) / 0.2 * 6;
+    if (l <= 0.6) return 14 + (l - 0.3) / 0.3 * 5;
+    return 22;
+  }
+  function fType(t) { return t === 'multi' ? 10 : t === 'villa' ? 5 : 0; }
+  function fGuar(g) { return g === 'no' ? 12 : g === 'unknown' ? 6 : 0; }
+
+  function levelOf(score) {
+    if (score === null) return 'none';
+    if (score < 20) return 'safe';
+    if (score < 40) return 'care';
+    if (score < 60) return 'risk';
+    if (score < 80) return 'high';
+    return 'junk';
+  }
+
+  function marketOf(inp) {
+    var m = Number(inp.market) || 0;
+    var p = Number(inp.publicv) || 0;
+    if (inp.mode === 'public' && p > 0) return { value: p * D.PUBLIC_FACTOR, estimated: true };
+    return { value: m, estimated: false };
+  }
+
+  /* ---------------------------------------------------------------- 분석 */
+  function metrics(inp) {
+    var mk = marketOf(inp);
+    var market = mk.value;
+    var deposit = Math.max(0, Number(inp.deposit) || 0);
+    var monthly = Math.max(0, Number(inp.monthly) || 0);
+    var senior = Math.max(0, Number(inp.senior) || 0);
+    var type = inp.type || 'villa';
+    var guarantee = inp.guarantee || 'unknown';
+
+    var valid = market > 0 && deposit > 0;
+    var debt = deposit + senior;
+    var rate = market > 0 ? debt / market : null;
+    var rateOnly = market > 0 ? deposit / market : null;
+    var seniorRatio = market > 0 ? senior / market : null;
+    var auction = market * D.AUCTION_RATIO;
+    var recover = Math.max(0, auction - senior);
+    var loss = Math.max(0, deposit - recover);
+    var lossRatio = deposit > 0 ? loss / deposit : 0;
+    var limit = Math.max(0, market * D.HUG_RATIO - senior);
+    var room = limit - deposit;              /* HUG 한도까지 여유 */
+    var conv = deposit + (monthly * 12) / D.CONVERT_RATE;
+
+    var parts = {
+      rate: fRate(rate || 0),
+      senior: fSenior(seniorRatio || 0),
+      loss: fLoss(lossRatio),
+      type: fType(type),
+      guarantee: fGuar(guarantee),
+      building: inp.violation ? 6 : 0,
+      seizure: inp.seizure ? 6 : 0
+    };
+    var sum = 0;
+    for (var k in parts) if (Object.prototype.hasOwnProperty.call(parts, k)) sum += parts[k];
+    var score = valid ? Math.round(clamp(sum, 0, 100)) : null;
+
+    /* HUG 금액 요건 자체 점검 */
+    var capValue = market * D.HUG_RATIO;
+    var pass90 = debt <= capValue + 1;
+    var pass60 = market > 0 && senior <= capValue * D.SENIOR_SHARE + 1;
+    var hug = {
+      capValue: capValue,
+      limit: limit,
+      pass90: pass90,
+      pass60: pass60,
+      pass: pass90 && pass60,
+      conv: conv,
+      convOver: conv > 500000000,
+      convOverCapital: conv > 700000000
+    };
+
+    return {
+      valid: valid, estimated: mk.estimated, market: market, deposit: deposit, monthly: monthly,
+      senior: senior, type: type, guarantee: guarantee, debt: debt, rate: rate, rateOnly: rateOnly,
+      seniorRatio: seniorRatio, auction: auction, recover: recover, loss: loss, lossRatio: lossRatio,
+      limit: limit, room: room, conv: conv, parts: parts, score: score, level: levelOf(score), hug: hug
+    };
+  }
+
+  function analyze(inp) {
+    var m = metrics(inp);
+    m.alts = alternatives(inp, m);
+    m.reasons = reasons(inp, m);
+    return m;
+  }
+
+  function scoreWith(inp, patch) {
+    var copy = {};
+    for (var k in inp) if (Object.prototype.hasOwnProperty.call(inp, k)) copy[k] = inp[k];
+    for (var j in patch) if (Object.prototype.hasOwnProperty.call(patch, j)) copy[j] = patch[j];
+    var mm = metrics(copy);
+    return { score: mm.score, level: mm.level, m: mm, inp: copy };
+  }
+
+  function floorMan(v) { return Math.max(0, Math.floor(v / 10000) * 10000); }
+
+  /* --------------------------------------------------------------- 대안 */
+  function alternatives(inp, m) {
+    var out = [];
+    if (!m.valid) return out;
+    var market = m.market, senior = m.senior, deposit = m.deposit;
+
+    var d80 = floorMan(Math.max(0, market * 0.8 - senior));
+    if (d80 < deposit) {
+      var a1 = scoreWith(inp, { deposit: d80 });
+      out.push({ kind: 'deposit', score: a1.score, level: a1.level, patch: { deposit: d80, monthly: m.monthly },
+        num: { v: d80, p: (d80 + senior) / market } });
+    }
+    var d70 = floorMan(Math.max(0, market * 0.7 - senior));
+    if (m.monthly === 0 && deposit - d70 >= 10000000) {
+      var monthly = Math.round(((deposit - d70) * D.CONVERT_RATE / 12) / 10000) * 10000;
+      if (monthly > 0) {
+        var a3 = scoreWith(inp, { deposit: d70, monthly: monthly });
+        out.push({ kind: 'monthly', score: a3.score, level: a3.level, patch: { deposit: d70, monthly: monthly },
+          num: { d: d70, m: monthly, p: (d70 + senior) / market } });
+      }
+    }
+    if (m.type !== 'apt' || m.guarantee !== 'ok') {
+      var a2 = scoreWith(inp, { type: 'apt', guarantee: 'ok' });
+      out.push({ kind: 'apt', score: a2.score, level: a2.level, patch: { type: 'apt', guarantee: 'ok' }, num: {} });
+    }
+    if (m.guarantee !== 'ok') {
+      var a4 = scoreWith(inp, { guarantee: 'ok' });
+      out.push({ kind: 'guar', score: a4.score, level: a4.level, patch: { guarantee: 'ok' }, num: {} });
+    }
+    out.sort(function (a, b) { return a.score - b.score; });
+    return out;
+  }
+
+  /* --------------------------------------------------------------- 이유 */
+  function reasons(inp, m) {
+    var out = [];
+    if (!m.valid) return out;
+    var items = [];
+    if (m.rate !== null && m.rate > 0.7) items.push({ w: m.parts.rate, k: 'rRate', bad: true, num: { p: m.rate } });
+    if (m.parts.senior > 0.5) items.push({ w: m.parts.senior, k: 'rSenior', bad: true, num: { v: m.senior, p: m.seniorRatio } });
+    if (m.parts.loss > 0.5) items.push({ w: m.parts.loss, k: 'rLoss', bad: true, num: { v: m.loss } });
+    if (m.parts.type > 0.5) items.push({ w: m.parts.type, k: m.type === 'multi' ? 'rTypeMulti' : 'rTypeVilla', bad: true, num: {} });
+    if (m.parts.guarantee > 0.5) items.push({ w: m.parts.guarantee, k: m.guarantee === 'no' ? 'rGuarNo' : 'rGuarUnknown', bad: true, num: {} });
+    if (m.parts.building > 0.5) items.push({ w: m.parts.building, k: 'rViolation', bad: true, num: {} });
+    if (m.parts.seizure > 0.5) items.push({ w: m.parts.seizure, k: 'rSeizure', bad: true, num: {} });
+    if (!m.hug.pass90) items.push({ w: 4, k: 'rHugOver', bad: true, num: {} });
+    if (!m.hug.pass60) items.push({ w: 4, k: 'rHugSenior', bad: true, num: {} });
+    if (m.monthly > 0) items.push({ w: 2, k: 'rMonthly', bad: false, num: { m: m.monthly, v: (m.monthly * 12) / D.CONVERT_RATE } });
+    items.sort(function (a, b) { return b.w - a.w; });
+
+    var maxBad = 4, bad = 0, good = 0;
+    for (var i = 0; i < items.length && (bad < maxBad || good < 2); i++) {
+      var it = items[i];
+      if (it.bad && bad >= maxBad) continue;
+      if (!it.bad && good >= 2) continue;
+      out.push({ k: it.k, bad: it.bad, num: it.num || {} });
+      if (it.bad) bad++; else good++;
+    }
+    /* 좋은 점 한두 개 */
+    if (m.rate !== null && m.rate <= 0.7) out.push({ k: 'gRate', bad: false, num: { p: m.rate, d: 1 - m.rate } });
+    if (m.loss === 0) out.push({ k: 'gLoss', bad: false, num: {} });
+    if (m.guarantee === 'ok') out.push({ k: 'gGuar', bad: false, num: {} });
+    if (m.type === 'apt' && out.length < 6) out.push({ k: 'gApt', bad: false, num: {} });
+    return out;
+  }
+
+  /* ------------------------------------------------------ AI 질문문 (웹) */
+  function promptText(inp, m, lang, T) {
+    var L = [];
+    L.push(T('aiPromptHead'));
+    L.push(T('aiPromptTerms', {
+      market: won(m.market, lang), deposit: won(m.deposit, lang), monthly: won(m.monthly, lang),
+      senior: won(m.senior, lang), type: T(m.type === 'apt' ? 'typeApt' : m.type === 'multi' ? 'typeMulti' : 'typeVilla'),
+      guar: T(m.guarantee === 'ok' ? 'gOk' : m.guarantee === 'no' ? 'gNo' : 'gUnknown')
+    }));
+    L.push(T('aiPromptScore', { s: m.score, lv: T('lv' + m.level.charAt(0).toUpperCase() + m.level.slice(1)) }));
+    L.push(T('aiPromptNums', {
+      rate: pct(m.rate), loss: won(m.loss, lang), limit: won(m.limit, lang)
+    }));
+    for (var i = 0; i < m.reasons.length && i < 5; i++) {
+      L.push('- ' + reasonText(m.reasons[i], lang, T));
+    }
+    if (m.alts.length) {
+      L.push(T('aiPromptAlts'));
+      for (var j = 0; j < m.alts.length; j++) {
+        var a = m.alts[j];
+        L.push('- ' + altLabel(a, lang, T) + ' → ' + a.score + '/100');
+      }
+    }
+    L.push(T('aiAsk'));
+    return L.join('\n');
+  }
+
+  function reasonText(r, lang, T) {
+    var vars = {}, n = r.num || {};
+    if (n.p !== undefined && n.p !== null) vars.p = pct(n.p);
+    if (n.d !== undefined && n.d !== null) vars.d = pct(n.d);
+    if (n.v !== undefined && n.v !== null) vars.v = won(n.v, lang);
+    if (n.m !== undefined && n.m !== null) vars.m = won(n.m, lang);
+    return T(r.k, vars);
+  }
+
+  function altLabel(a, lang, T) {
+    if (a.kind === 'deposit') return T('altSafeDeposit', { v: won(a.patch.deposit, lang) });
+    if (a.kind === 'monthly') return T('altMonthly', { d: won(a.patch.deposit, lang), m: won(a.patch.monthly, lang) });
+    if (a.kind === 'apt') return T('altApt');
+    return T('altGuarOk');
+  }
+
+  function altReason(a, T) {
+    if (a.kind === 'deposit') return T('altReasonRate', { p: pct(a.num.p) });
+    if (a.kind === 'monthly') return T('altReasonMonthly');
+    if (a.kind === 'apt') return T('altReasonApt');
+    return T('altReasonGuarOk');
+  }
+
+  var API = {
+    fmtNum: fmtNum, money: money, won: won, shortWon: shortWon, pct: pct, levelOf: levelOf,
+    marketOf: marketOf, metrics: metrics, analyze: analyze, alternatives: alternatives, reasons: reasons,
+    scoreWith: scoreWith, promptText: promptText, reasonText: reasonText, altLabel: altLabel,
+    altReason: altReason
+  };
+  root.LTC_E = API;
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* 전세·월세 계약 함정 체커 — 화면 동작 (단일 파일 · 외부 요청 없음 · confirm/alert/prompt 미사용) */
+(function () {
+  'use strict';
+
+  var D = window.LTC, E = window.LTC_E;
+  var IS_MINI = !!window.__LTC_MINI;
+  var K_UI = 'ltc.ui', K_FORM = 'ltc.form', K_SNAP = 'ltc.snapshot', K_CASES = 'ltc.cases',
+      K_CASE = 'ltc.case.', K_CHK = 'ltc.chk.', K_FAV = 'ltc.fav.';
+
+  var BLANK = function () {
+    return { mode: 'market', market: 0, publicv: 0, type: 'villa', deposit: 0, monthly: 0, senior: 0,
+      guarantee: 'unknown', violation: false, seizure: false };
+  };
+
+  var state = {
+    lang: 'ko', theme: 'dark', tab: 'risk',
+    form: BLANK(), advanced: false,
+    stage: 'pre', filter: 'all',
+    open: {}, chk: {}, fav: {}, saved: [],
+    undo: null, undoTimer: null, toastTimer: null
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function T(k, vars) {
+    var s = (D.STR[state.lang] && D.STR[state.lang][k]) || D.STR.ko[k] || k;
+    if (vars) {
+      s = s.replace(/\{(\w+)\}/g, function (_, key) {
+        return vars[key] !== undefined && vars[key] !== null ? String(vars[key]) : '{' + key + '}';
+      });
+    }
+    return s;
+  }
+  function T2(obj) { return obj[state.lang] || obj.ko; }
+  function lvKey(lvl) { return 'lv' + lvl.charAt(0).toUpperCase() + lvl.slice(1); }
+
+  function read(key, fb) { try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } }
+  function write(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
+  function drop(key) { try { localStorage.removeItem(key); } catch (e) {} }
+  function uid() { return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+  /* ------------------------------------------------------------- storage */
+  function loadAll() {
+    var ui = read(K_UI, null);
+    if (ui && typeof ui === 'object') {
+      if (D.LANGS.indexOf(ui.lang) >= 0) state.lang = ui.lang;
+      if (ui.theme === 'light' || ui.theme === 'dark') state.theme = ui.theme;
+      if (['risk', 'check', 'clause', 'ref'].indexOf(ui.tab) >= 0) state.tab = ui.tab;
+    } else {
+      var nav = (navigator.language || 'ko').toLowerCase();
+      state.lang = nav.indexOf('ko') === 0 ? 'ko' : nav.indexOf('ja') === 0 ? 'ja' : nav.indexOf('zh') === 0 ? 'zh' : 'en';
+      try { state.theme = (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark'; } catch (e) {}
+    }
+    var f = read(K_FORM, null);
+    if (f && typeof f === 'object') state.form = normalizeForm(f);
+    for (var i = 0; i < D.STAGES.length; i++) {
+      for (var j = 0; j < D.STAGES[i].items.length; j++) {
+        var id = D.STAGES[i].items[j].id;
+        if (read(K_CHK + id, null) === 1) state.chk[id] = true;
+      }
+    }
+    for (var k = 0; k < D.CLAUSES.length; k++) {
+      if (read(K_FAV + D.CLAUSES[k].id, null) === 1) state.fav[D.CLAUSES[k].id] = true;
+    }
+    var ids = read(K_CASES, []);
+    state.saved = [];
+    if (Array.isArray(ids)) {
+      for (var m = 0; m < ids.length; m++) {
+        var c = read(K_CASE + ids[m], null);
+        if (c && c.id === ids[m] && c.form) { c.form = normalizeForm(c.form); state.saved.push(c); }
+      }
+    }
+  }
+
+  function normalizeForm(f) {
+    var b = BLANK();
+    if (f.mode === 'public') b.mode = 'public';
+    ['market', 'publicv', 'deposit', 'monthly', 'senior'].forEach(function (k) {
+      var n = Number(f[k]);
+      b[k] = isFinite(n) && n > 0 ? Math.min(n, 999999999999) : 0;
+    });
+    if (['apt', 'villa', 'multi'].indexOf(f.type) >= 0) b.type = f.type;
+    if (['ok', 'no', 'unknown'].indexOf(f.guarantee) >= 0) b.guarantee = f.guarantee;
+    b.violation = !!f.violation;
+    b.seizure = !!f.seizure;
+    return b;
+  }
+  function saveUI() { write(K_UI, { lang: state.lang, theme: state.theme, tab: state.tab }); }
+  function saveForm() { write(K_FORM, state.form); }
+  function saveCases() { write(K_CASES, state.saved.map(function (c) { return c.id; })); }
+
+  /* --------------------------------------------------------------- toast */
+  function toast(msg, ms) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.hidden = false;
+    if (state.toastTimer) clearTimeout(state.toastTimer);
+    state.toastTimer = setTimeout(function () { t.hidden = true; }, ms || 2400);
+  }
+
+  /* ---------------------------------------------------------------- undo */
+  function showUndo(text, fn) {
+    var bar = $('undoBar'), prog = $('undoProg');
+    state.undo = fn;
+    $('undoText').textContent = text;
+    bar.hidden = false;
+    var left = 6;
+    $('undoSec').textContent = String(left);
+    prog.style.animation = 'none';
+    void prog.offsetWidth;
+    prog.style.animation = '';
+    if (state.undoTimer) clearInterval(state.undoTimer);
+    state.undoTimer = setInterval(function () {
+      left -= 1;
+      $('undoSec').textContent = String(Math.max(0, left));
+      if (left <= 0) hideUndo();
+    }, 1000);
+  }
+  function hideUndo() {
+    $('undoBar').hidden = true;
+    if (state.undoTimer) { clearInterval(state.undoTimer); state.undoTimer = null; }
+    state.undo = null;
+  }
+
+  /* --------------------------------------------------------------- modal */
+  function openSheet(title, bodyHTML, onMount) {
+    $('modalTitle').textContent = title;
+    $('modalBody').innerHTML = bodyHTML;
+    $('modal').hidden = false;
+    if (onMount) onMount($('modalBody'));
+  }
+  function closeSheet() {
+    $('modal').hidden = true;
+    $('modalBody').innerHTML = '';
+  }
+
+  /* ------------------------------------------------------- copy / export */
+  /* 복사: 공개 웹은 build.py 가 넣은 window.__LTCCopy(클립보드+폴백)를 쓰고,
+     미니앱 화면에는 그 도우미가 없으므로 선택 복사 시트를 연다. */
+  function copyText(text, okKey, titleKey) {
+    var hint = IS_MINI ? 'copyHintMini' : null;
+    if (!IS_MINI && window.__LTCCopy) {
+      window.__LTCCopy(text, function (ok) {
+        if (ok) toast(T(okKey || 'clauseCopied'));
+        else openCopySheet(T(titleKey || 'clauseCopyTitle'), text);
+      });
+      return;
+    }
+    openCopySheet(T(titleKey || 'clauseCopyTitle'), text, hint);
+  }
+
+  function openCopySheet(title, text, hintKey) {
+    openSheet(title, '<p class="confirmtext">' + esc(T(hintKey || 'clauseCopyFail')) + '</p>' +
+      '<textarea class="copybox pu-selectable" id="copyBox" rows="8" readonly>' + esc(text) + '</textarea>' +
+      '<button type="button" class="btn ghost wide" id="copyPick">' + esc(T('copySelectAll')) + '</button>', function (root) {
+        var ta = $('copyBox');
+        if (ta) { ta.focus(); ta.select(); }
+        $('copyPick').addEventListener('click', function () {
+          if (ta) { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); }
+        });
+      });
+  }
+  function downloadBlob(name, text, mime) {
+    try {
+      var blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name; a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 2000);
+      document.body.removeChild(a);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ------------------------------------------------------------- render */
+  function applyStaticText() {
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = T(nodes[i].getAttribute('data-i18n'));
+    var arias = document.querySelectorAll('[data-i18n-aria]');
+    for (var j = 0; j < arias.length; j++) arias[j].setAttribute('aria-label', T(arias[j].getAttribute('data-i18n-aria')));
+    var phs = document.querySelectorAll('[data-i18n-ph]');
+    for (var k = 0; k < phs.length; k++) phs[k].setAttribute('placeholder', T(phs[k].getAttribute('data-i18n-ph')));
+    document.title = T('appName');
+    $('langCur').textContent = D.LANG_SHORT[state.lang];
+    var pl = document.querySelectorAll('.promptlink');
+    for (var m = 0; m < pl.length; m++) pl[m].hidden = pl[m].getAttribute('data-lang') !== state.lang;
+    var tb = $('themeBtn');
+    var toLight = state.theme === 'dark';
+    tb.textContent = toLight ? '☀️' : '🌙';
+    tb.setAttribute('aria-label', T(toLight ? 'themeToLight' : 'themeToDark'));
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', state.theme);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', state.theme === 'dark' ? '#0C1015' : '#F2EDE2');
+    applyStaticText();
+  }
+
+  function setLang(lang) {
+    if (D.LANGS.indexOf(lang) < 0) return;
+    state.lang = lang;
+    document.documentElement.lang = lang;
+    saveUI();
+    applyStaticText();
+    renderAll();
+  }
+
+  function switchTab(tab) {
+    state.tab = tab;
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-tab') === tab;
+      tabs[i].classList.toggle('on', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    var panels = ['risk', 'check', 'clause', 'ref'];
+    for (var j = 0; j < panels.length; j++) $('panel-' + panels[j]).hidden = panels[j] !== tab;
+    saveUI();
+  }
+
+  function syncSnapshot() {
+    var m = E.metrics(state.form);
+    write(K_SNAP, {
+      app: 'lease-trap-checker', lang: state.lang, updated: new Date().toISOString(),
+      form: state.form, score: m.score, level: m.level,
+      metrics: {
+        market: m.market, rate: m.rate === null ? null : Math.round(m.rate * 1000) / 10,
+        loss: Math.round(m.loss), hugLimit: Math.round(m.limit), converted: Math.round(m.conv),
+        hugPass: m.hug.pass
+      },
+      saved: state.saved.map(function (c) { return { name: c.name, score: c.score }; }),
+      checked: Object.keys(state.chk).length,
+      favourites: Object.keys(state.fav)
+    });
+  }
+
+  function renderAll() {
+    buildRefs();
+    renderRisk();
+    renderCheck();
+    renderClause();
+    renderSaved();
+    syncSnapshot();
+  }
+
+  /* ---------------------------------------------------------------- risk */
+  function money(n) { return E.won(n, state.lang); }
+
+  function renderRisk() {
+    var m = E.analyze(state.form);
+    var lvl = m.level;
+    $('heroCard').className = 'card hero lvl-' + lvl;
+    $('gaugeNum').textContent = m.score === null ? '—' : String(m.score);
+    $('stampLv').textContent = m.score === null ? '—' : T(lvKey(lvl));
+    $('stampDesc').textContent = m.score === null ? T('heroEmpty') : T(lvKey(lvl) + 'D');
+    var arc = m.score === null ? 0 : m.score;
+    $('arcVal').setAttribute('stroke-dasharray', arc + ' 100');
+    $('needle').setAttribute('transform', 'rotate(' + (arc * 1.8 - 90) + ' 120 118)');
+    $('gaugeBox').setAttribute('aria-label', T('heroScore') + ' ' + (m.score === null ? '-' : m.score) + '/100' +
+      (m.score === null ? '' : ' ' + T(lvKey(lvl))));
+
+    $('statRate').textContent = m.rate === null ? '—' : E.pct(m.rate) + '%';
+    $('statLoss').textContent = m.valid ? money(m.loss) : '—';
+    if (!m.valid) {
+      $('statRoom').textContent = '—';
+      $('labRoom').textContent = T('heroLimit');
+    } else if (m.room < 0) {
+      $('statRoom').textContent = money(Math.abs(m.room));
+      $('labRoom').textContent = T('heroShort');
+    } else {
+      $('statRoom').textContent = money(m.room);
+      $('labRoom').textContent = T('heroLimit');
+    }
+
+    $('houseBar').hidden = !(m.market > 0);
+    if (m.market > 0) {
+      var sP = (m.senior / m.market) * 100;
+      var dP = (m.deposit / m.market) * 100;
+      if (sP + dP > 100) { var k = 100 / (sP + dP); sP *= k; dP *= k; }
+      var fP = Math.max(0, 100 - sP - dP);
+      $('segSenior').style.width = sP.toFixed(2) + '%';
+      $('segDep').style.width = dP.toFixed(2) + '%';
+      $('segFree').style.width = fP.toFixed(2) + '%';
+      $('barMark').style.left = (m.market > 0 ? (m.auction / m.market) * 100 : 80) + '%';
+      $('barMax').textContent = T('barMax', { v: money(m.market) });
+      $('lgSenior').textContent = money(m.senior);
+      $('lgDep').textContent = money(m.deposit);
+      $('lgFree').textContent = money(Math.max(0, m.market - m.senior - m.deposit));
+      $('overBadge').hidden = (m.senior + m.deposit) <= m.market;
+    }
+
+    /* 왜 이 점수인가 */
+    var wl = $('whyList');
+    if (!m.reasons.length) {
+      wl.innerHTML = '<li class="bad"><span class="wico">💡</span><span>' + esc(T('reasonNone')) + '</span></li>';
+    } else {
+      wl.innerHTML = m.reasons.map(function (r) {
+        return '<li class="' + (r.bad ? 'bad' : 'good') + '"><span class="wico">' + (r.bad ? '⚠️' : '✅') + '</span><span>' +
+          esc(E.reasonText(r, state.lang, T)) + '</span></li>';
+      }).join('');
+    }
+
+    /* 항목별 기여도 */
+    var maxes = { rate: 34, senior: 16, loss: 22, type: 10, guarantee: 12, building: 6, seizure: 6 };
+    var keys = ['rate', 'senior', 'loss', 'type', 'guarantee', 'building', 'seizure'];
+    $('factorList').innerHTML = keys.map(function (k) {
+      var pts = Math.round(m.parts[k] * 10) / 10;
+      return '<div class="fac"><span class="fname">' + esc(T('fac' + k.charAt(0).toUpperCase() + k.slice(1))) + '</span>' +
+        '<span class="fpts">' + pts + ' / ' + maxes[k] + '</span>' +
+        '<span class="ftrack"><i style="width:' + Math.min(100, (m.parts[k] / maxes[k]) * 100) + '%"></i></span></div>';
+    }).join('');
+    $('facTotal').textContent = (m.score === null ? '—' : m.score) + ' / 100';
+
+    /* 다른 선택지 */
+    var al = [];
+    al.push('<div class="alt"><div class="althead"><span class="altname">' + esc(T('altNow')) + '</span>' +
+      '<span class="altscore">' + (m.score === null ? '—' : m.score) + '</span></div>' +
+      '<p>' + esc(m.rate === null ? T('heroEmpty') : T('heroRate') + ' · ' + E.pct(m.rate) + '%') + '</p></div>');
+    var best = null;
+    if (m.valid && m.alts.length && m.alts[0].score < m.score) best = m.alts[0];
+    for (var i = 0; i < m.alts.length; i++) {
+      var a = m.alts[i];
+      var isBest = best && a.kind === best.kind;
+      al.push('<div class="alt' + (isBest ? ' best' : '') + '">' +
+        '<div class="althead"><span class="altname">' + (isBest ? '★ ' : '') + esc(E.altLabel(a, state.lang, T)) + '</span>' +
+        '<span class="altscore lvl-' + a.level + '">' + a.score + '</span></div>' +
+        '<p>' + esc(E.altReason(a, T)) + (m.score !== null ? ' ' + esc(T('altBetter', { d: m.score - a.score })) : '') + '</p>' +
+        '<div class="altacts"><button type="button" class="btn ghost sm" data-alt="' + i + '">' + esc(T('altApply')) + '</button></div></div>');
+    }
+    $('altList').innerHTML = al.join('');
+    $('altNone').hidden = !(m.valid && !best);
+
+    /* HUG */
+    var hb = [];
+    if (!m.valid) {
+      hb.push('<p class="note">' + esc(T('heroEmpty')) + '</p>');
+    } else {
+      hb.push('<span class="hugflag ' + (m.hug.pass ? 'ok' : 'no') + '">' + (m.hug.pass ? '✅ ' + esc(T('hugPass')) : '⚠️ ' + esc(T('hugFail'))) + '</span>');
+      hb.push('<div class="hugline"><span>' + esc(T('hugLimit')) + '</span><b>' + esc(money(m.limit)) + '</b></div>');
+      hb.push('<div class="hugline"><span>' + esc(T('hugNeed', { v: money(m.deposit), l: money(m.limit) })) + '</span></div>');
+      if (!m.hug.pass60) hb.push('<div class="warnline">' + esc(T('hugSenior60')) + '</div>');
+      hb.push('<div class="hugline"><span>' + esc(T('hugConv', { v: money(m.conv) })) + '</span><b>' + esc(T('hugConvLimit')) + '</b></div>');
+      if (m.hug.convOver) hb.push('<div class="warnline">' + esc(T('hugConvOver', { r: money(500000000) })) + '</div>');
+      if (state.form.guarantee === 'ok' && !m.hug.pass) hb.push('<div class="warnline">' + esc(T('guarConflict')) + '</div>');
+    }
+    $('hugBox').innerHTML = hb.join('');
+
+    /* 시세 추정 안내 */
+    if (state.form.mode === 'public' && m.market > 0) {
+      $('marketEst').hidden = false;
+      $('marketEst').textContent = T('barMax', { v: money(m.market) }) + ' · ×1.26';
+    } else {
+      $('marketEst').hidden = true;
+    }
+    syncSnapshot();
+  }
+
+  /* --------------------------------------------------------------- form */
+  function fmtInput(v) { return v ? E.fmtNum(v) : ''; }
+
+  function fillForm() {
+    var f = state.form;
+    $('fMarket').value = fmtInput(f.market);
+    $('fPublic').value = fmtInput(f.publicv);
+    $('fDeposit').value = fmtInput(f.deposit);
+    $('fMonthly').value = fmtInput(f.monthly);
+    $('fSenior').value = fmtInput(f.senior);
+    $('rowMarket').hidden = f.mode !== 'market';
+    $('rowPublic').hidden = f.mode !== 'public';
+    press('segMode', 'mode', f.mode);
+    press('segType', 'type', f.type);
+    press('segGuar', 'guar', f.guarantee);
+    $('swViolation').setAttribute('aria-checked', f.violation ? 'true' : 'false');
+    $('swSeizure').setAttribute('aria-checked', f.seizure ? 'true' : 'false');
+    $('advBox').hidden = !state.advanced;
+    $('advToggle').setAttribute('aria-expanded', state.advanced ? 'true' : 'false');
+    var lab = $('advToggle').querySelector('span:last-child');
+    if (lab) lab.textContent = state.advanced ? T('advancedHide') : T('advancedToggle');
+  }
+
+  function press(groupId, attr, val) {
+    var btns = $(groupId).querySelectorAll('.segbtn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-' + attr) === val ? 'true' : 'false');
+    }
+  }
+
+  function bindMoney(id, key) {
+    var el = $(id);
+    el.addEventListener('input', function () {
+      var digits = String(el.value).replace(/[^0-9]/g, '').slice(0, 13);
+      state.form[key] = digits ? Number(digits) : 0;
+      if (el.value !== digits) el.value = digits;
+      saveForm();
+      renderRisk();
+    });
+    el.addEventListener('blur', function () {
+      el.value = fmtInput(state.form[key]);
+    });
+  }
+
+  /* --------------------------------------------------------------- check */
+  function stageById(id) {
+    for (var i = 0; i < D.STAGES.length; i++) if (D.STAGES[i].id === id) return D.STAGES[i];
+    return D.STAGES[0];
+  }
+  function stageDone(st) {
+    var n = 0;
+    for (var i = 0; i < st.items.length; i++) if (state.chk[st.items[i].id]) n++;
+    return n;
+  }
+  function totalDone() {
+    var n = 0, t = 0;
+    for (var i = 0; i < D.STAGES.length; i++) { n += stageDone(D.STAGES[i]); t += D.STAGES[i].items.length; }
+    return { d: n, t: t };
+  }
+
+  function renderCheck() {
+    var stages = D.STAGES;
+    $('stages').innerHTML = stages.map(function (st) {
+      var d = stageDone(st), t = st.items.length;
+      return '<button type="button" class="stagebtn' + (st.id === state.stage ? ' on' : '') + (d === t ? ' done' : '') +
+        '" role="tab" aria-selected="' + (st.id === state.stage ? 'true' : 'false') + '" data-stage="' + st.id + '">' +
+        '<span class="sname2">' + st.icon + ' ' + esc(T2(st.t)) + '</span>' +
+        '<span class="scount">' + d + ' / ' + t + '</span></button>';
+    }).join('');
+
+    var st = stageById(state.stage);
+    $('stageSub').textContent = T2(st.s);
+    $('chkList').innerHTML = st.items.map(function (it) {
+      var on = !!state.chk[it.id];
+      var sum = T2(it.d);
+      if (sum.length > 74) sum = sum.slice(0, 72) + '…';
+      return '<li><div class="chkrow">' +
+        '<button type="button" class="cboxbtn" role="checkbox" aria-checked="' + (on ? 'true' : 'false') +
+        '" data-chk="' + it.id + '" aria-label="' + esc(T2(it.t)) + '"><span class="cbox" aria-hidden="true">✓</span></button>' +
+        '<button type="button" class="ctext" data-detail="' + it.id + '">' +
+        '<span class="ctitle">' + esc(T2(it.t)) + '</span><span class="csum">' + esc(sum) + '</span></button>' +
+        '<span class="cmore" aria-hidden="true">›</span></div></li>';
+    }).join('');
+
+    var td = totalDone();
+    $('progNum').textContent = T('progress', { d: td.d, t: td.t });
+    $('progBar').style.width = (td.t ? (td.d / td.t) * 100 : 0) + '%';
+  }
+
+  function toggleChk(id) {
+    if (state.chk[id]) { delete state.chk[id]; drop(K_CHK + id); }
+    else { state.chk[id] = true; write(K_CHK + id, 1); }
+    renderCheck();
+    syncSnapshot();
+  }
+
+  function openItem(id) {
+    var it = null;
+    for (var i = 0; i < D.STAGES.length; i++) {
+      for (var j = 0; j < D.STAGES[i].items.length; j++) if (D.STAGES[i].items[j].id === id) it = D.STAGES[i].items[j];
+    }
+    if (!it) return;
+    var on = !!state.chk[id];
+    openSheet(T2(it.t), '<p class="confirmtext">' + esc(T2(it.d)) + '</p>' +
+      '<button type="button" class="btn ' + (on ? 'ghost' : 'primary') + ' wide" id="itemToggle">' +
+      esc(on ? T('itemUndone') : T('itemDone')) + '</button>', function () {
+        $('itemToggle').addEventListener('click', function () {
+          toggleChk(id);
+          closeSheet();
+          toast(state.chk[id] ? T('itemDone') : T('itemUndone'));
+        });
+      });
+  }
+
+  /* -------------------------------------------------------------- clause */
+  function renderClause() {
+    var list = D.CLAUSES.filter(function (c) {
+      return state.filter === 'fav' ? !!state.fav[c.id] : true;
+    });
+    $('chipAll').setAttribute('aria-pressed', state.filter === 'all' ? 'true' : 'false');
+    $('chipFav').setAttribute('aria-pressed', state.filter === 'fav' ? 'true' : 'false');
+    $('favEmpty').hidden = !(state.filter === 'fav' && !list.length);
+    $('clauseList').innerHTML = list.map(function (c) {
+      var idx = D.CLAUSES.indexOf(c) + 1;
+      var star = !!state.fav[c.id];
+      var open = !!state.open[c.id];
+      var tags = (c.tags || []).map(function (tg) {
+        var k = { day: 'tagDay', move: 'tagMove', pre: 'tagPre', multi: 'tagMulti', monthly: 'tagMonthly' }[tg];
+        return k ? '<span class="cltag">' + esc(T(k)) + '</span>' : '';
+      }).join('');
+      return '<div class="clause' + (star ? ' starred' : '') + (open ? ' open' : '') + '">' +
+        '<div class="clhead"><span class="clno">' + idx + '</span>' +
+        '<span class="cltitle">' + esc(T2(c.t)) + '</span>' +
+        '<button type="button" class="clstar" data-star="' + c.id + '" aria-pressed="' + (star ? 'true' : 'false') +
+        '" aria-label="' + esc(T('clauseStar')) + '">' + (star ? '★' : '☆') + '</button></div>' +
+        '<p class="clbody pu-selectable">' + esc(T2(c.b)) + '</p>' +
+        (tags ? '<div class="cltags">' + tags + '</div>' : '') +
+        '<div class="clacts">' +
+        '<button type="button" class="btn sm" data-copy="' + c.id + '">📋 ' + esc(T('clauseCopy')) + '</button>' +
+        '<button type="button" class="btn ghost sm" data-exp="' + c.id + '">' + esc(T(open ? 'clauseCollapse' : 'clauseExpand')) + '</button>' +
+        '</div></div>';
+    }).join('');
+  }
+
+  function clauseById(id) {
+    for (var i = 0; i < D.CLAUSES.length; i++) if (D.CLAUSES[i].id === id) return D.CLAUSES[i];
+    return null;
+  }
+  function copyClause(id) {
+    var c = clauseById(id);
+    if (!c) return;
+    var idx = D.CLAUSES.indexOf(c) + 1;
+    var text = '제' + idx + '조 (' + T2(c.t) + ')\n' + T2(c.b);
+    copyText(text, 'clauseCopied');
+  }
+
+  function exportClauses() {
+    var head = T('clauseExport') + '\n' + T('basisDate') + '\n\n';
+    var body = D.CLAUSES.map(function (c, i) {
+      return '제' + (i + 1) + '조 (' + T2(c.t) + ')\n' + T2(c.b) + '\n';
+    }).join('\n');
+    var ok = downloadBlob('lease-clauses.txt', head + body, 'text/plain;charset=utf-8');
+    if (!ok) toast(T('clauseExportEmpty'));
+  }
+
+  /* --------------------------------------------------------------- saved */
+  function renderSaved() {
+    $('savedCount').textContent = String(state.saved.length);
+    $('savedList').innerHTML = state.saved.map(function (c) {
+      return '<li><div class="savedrow">' +
+        '<button type="button" class="ctext" data-load="' + c.id + '">' +
+        '<span class="sname">' + esc(c.name) + '</span>' +
+        '<span class="smeta"><i class="sdot lvl-' + c.level + '"></i>' + esc(T('savedScore', { s: c.score })) + ' · ' + esc(money(c.form.deposit || 0)) + '</span></button>' +
+        '<button type="button" class="savebtn" data-delcase="' + c.id + '" aria-label="' + esc(T('savedDel')) + '">🗑</button>' +
+        '</div></li>';
+    }).join('');
+    $('savedEmpty').hidden = state.saved.length > 0;
+  }
+
+  function saveCase(name) {
+    var m = E.metrics(state.form);
+    if (m.score === null) { toast(T('aiNeed')); return; }
+    var c = { id: uid(), name: name, form: normalizeForm(state.form), score: m.score, level: m.level, ts: Date.now() };
+    state.saved.unshift(c);
+    write(K_CASE + c.id, c);
+    saveCases();
+    renderSaved();
+    syncSnapshot();
+    toast(T('saveOk'));
+  }
+
+  function loadCase(id) {
+    for (var i = 0; i < state.saved.length; i++) {
+      if (state.saved[i].id === id) {
+        state.form = normalizeForm(state.saved[i].form);
+        saveForm(); fillForm(); renderRisk(); switchTab('risk');
+        toast(T('saveOk'));
+        return;
+      }
+    }
+  }
+
+  function deleteCase(id) {
+    var idx = -1;
+    for (var i = 0; i < state.saved.length; i++) if (state.saved[i].id === id) idx = i;
+    if (idx < 0) return;
+    var c = state.saved[idx];
+    state.saved.splice(idx, 1);
+    drop(K_CASE + id);
+    saveCases(); renderSaved(); syncSnapshot();
+    showUndo(T('deleted', { name: c.name }), function () {
+      state.saved.splice(idx, 0, c);
+      write(K_CASE + c.id, c);
+      saveCases(); renderSaved(); syncSnapshot();
+    });
+  }
+
+  /* -------------------------------------------------------------- backup */
+  function exportBackup() {
+    var m = E.metrics(state.form);
+    var data = {
+      app: 'lease-trap-checker', version: 1, exported: new Date().toISOString(),
+      form: state.form, score: m.score, level: m.level,
+      checked: Object.keys(state.chk), favourites: Object.keys(state.fav),
+      cases: state.saved
+    };
+    if (!downloadBlob('lease-check-backup.json', JSON.stringify(data, null, 2), 'application/json')) toast(T('backupBad'));
+  }
+
+  function importBackup(text) {
+    var data = null;
+    try { data = JSON.parse(String(text)); } catch (e) { data = null; }
+    if (!data || data.app !== 'lease-trap-checker' || !data.form) { toast(T('backupBad')); return; }
+    state.form = normalizeForm(data.form);
+    state.chk = {};
+    state.fav = {};
+    state.saved = [];
+    var i;
+    if (Array.isArray(data.checked)) {
+      for (i = 0; i < data.checked.length; i++) { state.chk[data.checked[i]] = true; write(K_CHK + data.checked[i], 1); }
+    }
+    if (Array.isArray(data.favourites)) {
+      for (i = 0; i < data.favourites.length; i++) { state.fav[data.favourites[i]] = true; write(K_FAV + data.favourites[i], 1); }
+    }
+    if (Array.isArray(data.cases)) {
+      for (i = 0; i < data.cases.length; i++) {
+        var c = data.cases[i];
+        if (!c || !c.form) continue;
+        var item = { id: c.id || uid(), name: String(c.name || T('savedTitle')).slice(0, 24), form: normalizeForm(c.form), score: Number(c.score) || 0, level: c.level || 'care', ts: c.ts || Date.now() };
+        state.saved.push(item);
+        write(K_CASE + item.id, item);
+      }
+    }
+    saveCases(); saveForm(); fillForm(); renderAll();
+    toast(T('backupOk', { n: state.saved.length + Object.keys(state.chk).length }));
+  }
+
+  function clearEverything() {
+    var keepUi = { lang: state.lang, theme: state.theme, tab: state.tab };
+    var backup = {
+      form: normalizeForm(state.form),
+      chk: {},
+      fav: {},
+      saved: state.saved.slice()
+    };
+    for (var k in state.chk) if (Object.prototype.hasOwnProperty.call(state.chk, k)) backup.chk[k] = true;
+    for (var f in state.fav) if (Object.prototype.hasOwnProperty.call(state.fav, f)) backup.fav[f] = true;
+
+    cleanAllKeys();
+    write(K_UI, keepUi);
+    state.form = BLANK();
+    state.chk = {}; state.fav = {}; state.saved = [];
+    saveForm(); saveCases();
+    fillForm(); renderAll();
+    showUndo(T('cleared'), function () {
+      state.form = normalizeForm(backup.form);
+      state.chk = backup.chk; state.fav = backup.fav; state.saved = backup.saved;
+      for (var i in state.chk) write(K_CHK + i, 1);
+      for (var j in state.fav) write(K_FAV + j, 1);
+      for (var m = 0; m < state.saved.length; m++) write(K_CASE + state.saved[m].id, state.saved[m]);
+      saveCases(); saveForm(); fillForm(); renderAll();
+    });
+  }
+
+  function cleanAllKeys() {
+    var rm = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('ltc.') === 0 && k.indexOf('ltc.pu.') !== 0) rm.push(k);
+      }
+      for (var j = 0; j < rm.length; j++) localStorage.removeItem(rm[j]);
+    } catch (e) {}
+  }
+
+  /* -------------------------------------------------------------- events */
+  function confirmSheet(ask, yesKey, onYes, titleKey) {
+    openSheet(T(titleKey || 'clearAll'), '<p class="confirmtext">' + esc(ask) + '</p>' +
+      '<button type="button" class="btn primary wide" id="cfYes">' + esc(T(yesKey)) + '</button>' +
+      '<button type="button" class="btn ghost wide" id="cfNo">' + esc(T('clearAllNo')) + '</button>', function () {
+        $('cfNo').addEventListener('click', closeSheet);
+        $('cfYes').addEventListener('click', function () { closeSheet(); onYes(); });
+      });
+  }
+
+  function bind() {
+    $('langBtn').addEventListener('click', function () {
+      openSheet(T('langLabel'), D.LANGS.map(function (l) {
+        return '<button type="button" class="btn ' + (l === state.lang ? 'primary' : 'ghost') + ' wide" data-lang-pick="' + l + '">' + esc(D.LANG_NAME[l]) + '</button>';
+      }).join(''), function (root) {
+        root.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-lang-pick]');
+          if (!b) return;
+          closeSheet();
+          setLang(b.getAttribute('data-lang-pick'));
+        });
+      });
+    });
+
+    $('themeBtn').addEventListener('click', function () {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveUI();
+      applyTheme();
+    });
+
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].addEventListener('click', function () { switchTab(this.getAttribute('data-tab')); });
+    }
+
+    /* 예시 */
+    $('presetSafe').addEventListener('click', function () {
+      state.form = normalizeForm(D.PRESETS.safe);
+      saveForm(); fillForm(); renderRisk(); toast(T('presetDone'));
+    });
+    $('presetRisk').addEventListener('click', function () {
+      state.form = normalizeForm(D.PRESETS.risk);
+      saveForm(); fillForm(); renderRisk(); toast(T('presetDone'));
+    });
+
+    /* 세그먼트 */
+    $('segMode').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-mode]');
+      if (!b) return;
+      state.form.mode = b.getAttribute('data-mode');
+      saveForm(); fillForm(); renderRisk();
+    });
+    $('segType').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-type]');
+      if (!b) return;
+      state.form.type = b.getAttribute('data-type');
+      saveForm(); press('segType', 'type', state.form.type); renderRisk();
+    });
+    $('segGuar').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-guar]');
+      if (!b) return;
+      state.form.guarantee = b.getAttribute('data-guar');
+      saveForm(); press('segGuar', 'guar', state.form.guarantee); renderRisk();
+    });
+
+    bindMoney('fMarket', 'market');
+    bindMoney('fPublic', 'publicv');
+    bindMoney('fDeposit', 'deposit');
+    bindMoney('fMonthly', 'monthly');
+    bindMoney('fSenior', 'senior');
+
+    $('advToggle').addEventListener('click', function () {
+      state.advanced = !state.advanced;
+      fillForm();
+    });
+    $('swViolation').addEventListener('click', function () {
+      state.form.violation = !state.form.violation;
+      this.setAttribute('aria-checked', state.form.violation ? 'true' : 'false');
+      saveForm(); renderRisk();
+    });
+    $('swSeizure').addEventListener('click', function () {
+      state.form.seizure = !state.form.seizure;
+      this.setAttribute('aria-checked', state.form.seizure ? 'true' : 'false');
+      saveForm(); renderRisk();
+    });
+
+    /* 대안 적용 */
+    $('altList').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-alt]');
+      if (!b) return;
+      var m = E.analyze(state.form);
+      var idx = Number(b.getAttribute('data-alt'));
+      var a = m.alts[idx];
+      if (!a) return;
+      for (var k in a.patch) if (Object.prototype.hasOwnProperty.call(a.patch, k)) state.form[k] = a.patch[k];
+      saveForm(); fillForm(); renderRisk();
+      toast(T('altApplied'));
+    });
+
+    /* 저장 */
+    $('saveBtn').addEventListener('click', function () {
+      var m = E.metrics(state.form);
+      if (m.score === null) { toast(T('aiNeed')); return; }
+      openSheet(T('saveAsk'), '<label class="flab" for="saveName">' + esc(T('saveAsk')) + '</label>' +
+        '<input class="fin" id="saveName" type="text" maxlength="24" autocomplete="off" placeholder="' + esc(T('savePh')) + '">' +
+        '<button type="button" class="btn primary wide" id="saveYes">' + esc(T('saveBtn')) + '</button>', function () {
+          var inp = $('saveName');
+          inp.focus();
+          function go() {
+            var nm = inp.value.trim();
+            if (!nm) { toast(T('saveNeed')); inp.focus(); return; }
+            closeSheet();
+            saveCase(nm.slice(0, 24));
+          }
+          $('saveYes').addEventListener('click', go);
+          inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') go(); });
+        });
+    });
+    $('savedList').addEventListener('click', function (e) {
+      var del = e.target.closest('[data-delcase]');
+      if (del) { deleteCase(del.getAttribute('data-delcase')); return; }
+      var ld = e.target.closest('[data-load]');
+      if (ld) loadCase(ld.getAttribute('data-load'));
+    });
+
+    /* 체크 */
+    $('stages').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-stage]');
+      if (!b) return;
+      state.stage = b.getAttribute('data-stage');
+      renderCheck();
+    });
+    $('chkList').addEventListener('click', function (e) {
+      var c = e.target.closest('[data-chk]');
+      if (c) { toggleChk(c.getAttribute('data-chk')); return; }
+      var d = e.target.closest('[data-detail]');
+      if (d) openItem(d.getAttribute('data-detail'));
+    });
+    $('stageReset').addEventListener('click', function () {
+      confirmSheet(T('resetAsk'), 'resetYes', function () {
+        var st = stageById(state.stage);
+        var saved = {};
+        for (var i = 0; i < st.items.length; i++) {
+          var id = st.items[i].id;
+          if (state.chk[id]) { saved[id] = true; delete state.chk[id]; drop(K_CHK + id); }
+        }
+        renderCheck(); syncSnapshot();
+        showUndo(T('resetDone'), function () {
+          for (var k in saved) { state.chk[k] = true; write(K_CHK + k, 1); }
+          renderCheck(); syncSnapshot();
+        });
+      }, 'stageReset');
+    });
+
+    /* 특약 */
+    $('chipAll').addEventListener('click', function () { state.filter = 'all'; renderClause(); });
+    $('chipFav').addEventListener('click', function () { state.filter = 'fav'; renderClause(); });
+    $('clauseList').addEventListener('click', function (e) {
+      var cp = e.target.closest('[data-copy]');
+      if (cp) { copyClause(cp.getAttribute('data-copy')); return; }
+      var ex = e.target.closest('[data-exp]');
+      if (ex) {
+        var id = ex.getAttribute('data-exp');
+        state.open[id] = !state.open[id];
+        renderClause();
+        return;
+      }
+      var st = e.target.closest('[data-star]');
+      if (st) {
+        var cid = st.getAttribute('data-star');
+        if (state.fav[cid]) { delete state.fav[cid]; drop(K_FAV + cid); toast(T('clauseStarOff')); }
+        else { state.fav[cid] = true; write(K_FAV + cid, 1); toast(T('clauseStarOn')); }
+        renderClause(); syncSnapshot();
+      }
+    });
+    $('expClause').addEventListener('click', exportClauses);
+
+    /* 백업 */
+    $('expBtn').addEventListener('click', exportBackup);
+    $('impFile').addEventListener('change', function () {
+      var f = this.files && this.files[0];
+      if (!f) return;
+      var reader = new FileReader();
+      reader.onload = function () { importBackup(reader.result); };
+      reader.readAsText(f);
+      this.value = '';
+    });
+    $('clearAll').addEventListener('click', function () {
+      confirmSheet(T('clearAllAsk'), 'clearAllYes', clearEverything);
+    });
+
+    /* AI (공개 웹) */
+    var aiCopy = $('aiCopy');
+    if (aiCopy) {
+      aiCopy.addEventListener('click', function () {
+        var m = E.analyze(state.form);
+        if (m.score === null) { toast(T('aiNeed')); return; }
+        var text = E.promptText(state.form, m, state.lang, T);
+        copyText(text, 'aiCopied', 'aiTitle');
+      });
+    }
+
+    $('undoBtn').addEventListener('click', function () {
+      var fn = state.undo;
+      hideUndo();
+      if (fn) fn();
+    });
+
+    $('modalClose').addEventListener('click', closeSheet);
+    $('modalBack').addEventListener('click', closeSheet);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
+    $('toast').addEventListener('click', function () { this.hidden = true; });
+  }
+
+  /* ---------------------------------------------------------------- build */
+  function buildTicks() {
+    var g = $('ticks');
+    if (!g) return;
+    var out = '';
+    for (var i = 0; i <= 20; i++) {
+      var deg = -90 + i * 9;
+      var major = i % 2 === 0;
+      var r1 = major ? 100 : 103, r2 = 108;
+      var rad = deg * Math.PI / 180;
+      var cx = 120, cy = 118;
+      var x1 = cx + Math.sin(rad) * r1, y1 = cy - Math.cos(rad) * r1;
+      var x2 = cx + Math.sin(rad) * r2, y2 = cy - Math.cos(rad) * r2;
+      out += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) +
+        '" stroke="var(--line2)" stroke-width="' + (major ? 2 : 1) + '" stroke-linecap="round" opacity="' + (major ? '.9' : '.55') + '"/>';
+    }
+    g.innerHTML = out;
+  }
+
+  function buildRefs() {
+    $('refList').innerHTML = D.LINKS.map(function (l) {
+      return '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' +
+        '<span><span class="rname">' + esc(T(l.l)) + '</span><span class="rsub">' + esc(T(l.s)) + '</span></span>' +
+        '<span class="arw" aria-hidden="true">↗</span></a></li>';
+    }).join('');
+    $('basisList').innerHTML = [1, 2, 3, 4, 5, 6].map(function (n) {
+      return '<li><span class="bnum">' + n + '</span><span>' + esc(T('basis' + n)) + '</span></li>';
+    }).join('');
+  }
+
+  /* ----------------------------------------------------------------- init */
+  function init() {
+    loadAll();
+    document.documentElement.setAttribute('data-theme', state.theme);
+    document.documentElement.lang = state.lang;
+    buildTicks();
+    buildRefs();
+    bind();
+    fillForm();
+    applyStaticText();
+    switchTab(state.tab);
+    renderAll();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  /* ── 하단 ⚙️ 화면 설정 연결: 앱이 쓰는 저장키·함수를 그대로 넘긴다 ── */
+  window.__PU_APP = {
+    getLang: function () { return state.lang; },
+    setLang: function (l) { setLang(l); },
+    getTheme: function () { return state.theme === 'light' ? 'light' : 'dark'; },
+    setTheme: function (t) {
+      var v = t === 'light' ? 'light' : 'dark';
+      if (state.theme === v) return;
+      state.theme = v; saveUI(); applyTheme();
+    }
+  };
+})();
+</script>
+<script>
+(function(){
+  'use strict';
+  window.__LTCCopy = function(text, cb){
+    function fallback(){
+      var ok = false;
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly','');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      }catch(e){ ok = false; }
+      cb(ok);
+    }
+    try{
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function(){ cb(true); }, fallback);
+      } else fallback();
+    }catch(e){ fallback(); }
+  };
+})();
+</script>
+<script>
+/* 공개 웹 PWA 도우미 — 같은 출처의 sw.js만 등록한다. 외부 요청 0 · 개인정보 0 */
+(function () {
+  'use strict';
+  try {
+    if (!('serviceWorker' in navigator)) return;
+    var proto = location.protocol;
+    var host = location.hostname;
+    if (proto !== 'https:' && host !== 'localhost' && host !== '127.0.0.1') return;
+    window.addEventListener('load', function () {
+      try { navigator.serviceWorker.register('./sw.js').catch(function () {}); } catch (e) {}
+    });
+  } catch (e) {}
+})();
+
+</script>
+<!--PU-BODY-->
+<script id="pu-js">
+window.PU_CFG={"app": "ltc", "hide": ["#langBtn", "#themeBtn"]};
+/* ============================================================
+   PU — 공통 하단 바 · ⚙️ 화면 설정 (테마 / 글자 크기 / 화면 여백 / 언어)
+   · 테마·언어는 각 앱이 이미 쓰던 저장키와 함수를 그대로 위임한다(window.__PU_APP).
+   · 글자 크기·화면 여백은 앱의 CSS 규칙을 읽어 같은 선택자로 배율만 다시 쓴다(레이아웃 폭 불변).
+   · 모든 값은 localStorage(앱별 키)에 저장되어 새로고침 뒤에도 유지된다.
+   ============================================================ */
+(function () {
+  'use strict';
+  var D = document, W = window;
+  var CFG = W.PU_CFG || {};
+  var APP = CFG.app || 'app';
+  var SK = APP + '.pu.v1';
+  var LANGS = CFG.langs || ['ko', 'en', 'ja', 'zh'];
+  var FONT = { sm: 0.92, md: 1, lg: 1.12 };
+  var DENS = { tight: 0.76, normal: 1, loose: 1.24 };
+
+  /* ---------- 문구 ---------- */
+  var TX = {
+    ko: { bar: '화면 설정', barShort: '설정', title: '화면 설정', close: '닫기', top: '맨 위로',
+      theme: '테마', light: '라이트', dark: '다크',
+      font: '글자 크기', fsm: '작게', fmd: '보통', flg: '크게',
+      dens: '화면 여백', dt: '촘촘', dn: '보통', dl: '여유',
+      lang: '언어', note: '설정은 이 기기에 저장되어 다음에도 그대로 적용됩니다.' },
+    en: { bar: 'Display', barShort: 'Display', title: 'Display settings', close: 'Close', top: 'Back to top',
+      theme: 'Theme', light: 'Light', dark: 'Dark',
+      font: 'Text size', fsm: 'Small', fmd: 'Default', flg: 'Large',
+      dens: 'Spacing', dt: 'Tight', dn: 'Default', dl: 'Roomy',
+      lang: 'Language', note: 'Saved on this device and applied next time too.' },
+    ja: { bar: '画面設定', barShort: '設定', title: '画面設定', close: '閉じる', top: 'ページ上部へ',
+      theme: 'テーマ', light: 'ライト', dark: 'ダーク',
+      font: '文字サイズ', fsm: '小', fmd: '標準', flg: '大',
+      dens: '余白', dt: '詰める', dn: '標準', dl: 'ゆったり',
+      lang: '言語', note: '設定はこの端末に保存され、次回も適用されます。' },
+    zh: { bar: '屏幕设置', barShort: '设置', title: '屏幕设置', close: '关闭', top: '回到顶部',
+      theme: '主题', light: '浅色', dark: '深色',
+      font: '字号', fsm: '小', fmd: '标准', flg: '大',
+      dens: '行距', dt: '紧凑', dn: '标准', dl: '宽松',
+      lang: '语言', note: '设置保存在本机，下次打开同样适用。' }
+  };
+
+  var state = { font: 'md', dens: 'normal' };
+  try {
+    var raw = W.localStorage.getItem(SK);
+    if (raw) {
+      var o = JSON.parse(raw);
+      if (o && FONT[o.font]) state.font = o.font;
+      if (o && DENS[o.dens]) state.dens = o.dens;
+    }
+  } catch (e) {}
+  function save() {
+    try { W.localStorage.setItem(SK, JSON.stringify({ font: state.font, dens: state.dens })); } catch (e) {}
+  }
+
+  /* ---------- 앱 연결고리 ---------- */
+  function AP() { return W.__PU_APP || {}; }
+  function langNow() {
+    var a = AP();
+    try { var l = a.getLang ? a.getLang() : (D.documentElement.lang || 'ko'); } catch (e) { l = 'ko'; }
+    if (LANGS.indexOf(l) < 0) l = LANGS[0];
+    return l;
+  }
+  function themeNow() {
+    var a = AP();
+    try { if (a.getTheme) return a.getTheme(); } catch (e) {}
+    return D.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+  function setLang(l) {
+    var a = AP();
+    if (a.setLang) { try { a.setLang(l); } catch (e) {} }
+    syncAll();
+  }
+  function setTheme(t) {
+    var a = AP();
+    if (a.setTheme) { try { a.setTheme(t); } catch (e) {} }
+    else D.documentElement.setAttribute('data-theme', t);
+    syncAll();
+  }
+  function t(k) { var l = langNow(); return (TX[l] || TX.ko)[k] || (TX.ko)[k] || ''; }
+
+  /* ---------- CSS 규칙 스케일 ---------- */
+  var BASE = null;      /* [{sel, media, font, pt, pb, mt, mb, gap, rgap}] */
+  var MINFIX = [];      /* 터치 44px 보정된 요소들 */
+  var SKIP_DENS = /(button|\bbtn\b|btn|\.tab\b|tablabel|\bchip|\.seg\b|dock|\.cta\b|\bico\b|icon|dbtn|swbtn|\.x\b|favbtn|chipbtn|iconbtn|icon-btn|navbtn|rail|gmg|rb-btn|ut-btn|msbtn|opt\b)/i;
+
+  function pxNum(v) {
+    if (!v) return null;
+    var m = /^(-?\d*\.?\d+)px$/.exec(String(v).trim());
+    return m ? parseFloat(m[1]) : null;
+  }
+  function collect() {
+    if (BASE) return BASE;
+    var out = [];
+    var sheets = D.styleSheets;
+    for (var i = 0; i < sheets.length; i++) {
+      var sh = sheets[i], own = sh.ownerNode;
+      if (own && own.id && own.id.indexOf('pu-') === 0) continue;
+      var rules;
+      try { rules = sh.cssRules || sh.rules; } catch (e) { rules = null; }
+      if (rules) walk(rules, '');
+    }
+    BASE = out;
+    return out;
+
+    function walk(list, media) {
+      for (var j = 0; j < list.length; j++) {
+        var r = list[j];
+        try {
+          if (r.media && r.cssRules) { walk(r.cssRules, media ? media + ' and ' + r.media.mediaText : r.media.mediaText); continue; }
+          if (r.type !== 1 || !r.selectorText || !r.style) continue;
+          var st = r.style;
+          var fv = st.getPropertyValue('font-size');
+          var f = pxNum(fv);
+          var fraw = null;
+          if (f === null && fv && /(px|vw|vh|vmin|vmax)/.test(fv) && !/em\b/.test(fv)) fraw = fv.trim();
+          var pt = pxNum(st.getPropertyValue('padding-top'));
+          var pb = pxNum(st.getPropertyValue('padding-bottom'));
+          var mt = pxNum(st.getPropertyValue('margin-top'));
+          var mb = pxNum(st.getPropertyValue('margin-bottom'));
+          var g = st.getPropertyValue('gap') || st.getPropertyValue('grid-gap');
+          var rg = st.getPropertyValue('row-gap');
+          var gn = pxNum(g), rgn = pxNum(rg);
+          if (f === null && fraw === null && pt === null && pb === null && mt === null && mb === null && gn === null && rgn === null) continue;
+          out.push({ sel: r.selectorText, media: media, font: f, fraw: fraw, pt: pt, pb: pb, mt: mt, mb: mb, gap: gn, rgap: rgn, keepPad: SKIP_DENS.test(r.selectorText) });
+        } catch (e) {}
+      }
+    }
+  }
+  function round(v) { return Math.round(v * 100) / 100; }
+  /* clamp(25px, 7.2vw, 34px) 처럼 단위가 섞인 글자 크기 — px·vw 숫자만 같은 비율로 키운다 */
+  function scaleNums(v, f) {
+    return String(v).replace(/(-?\d*\.?\d+)(px|vw|vh|vmin|vmax|%)/g, function (m, n, u) {
+      return round(parseFloat(n) * f) + u;
+    });
+  }
+  function buildCSS() {
+    var fs = FONT[state.font] || 1, df = DENS[state.dens] || 1;
+    if (fs === 1 && df === 1) return '';
+    var list = collect(), groups = {}, order = [];
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i], d = [];
+      if (fs !== 1) {
+        if (r.font !== null && r.font > 0) d.push('font-size:' + round(r.font * fs) + 'px !important');
+        else if (r.fraw) d.push('font-size:' + scaleNums(r.fraw, fs) + ' !important');
+      }
+      if (df !== 1) {
+        if (r.mt !== null) d.push('margin-top:' + round(r.mt * df) + 'px !important');
+        if (r.mb !== null) d.push('margin-bottom:' + round(r.mb * df) + 'px !important');
+        if (r.gap !== null) d.push('gap:' + round(r.gap * df) + 'px !important');
+        if (r.rgap !== null) d.push('row-gap:' + round(r.rgap * df) + 'px !important');
+        if (!r.keepPad) {
+          if (r.pt !== null) d.push('padding-top:' + round(Math.max(0, r.pt) * df) + 'px !important');
+          if (r.pb !== null) d.push('padding-bottom:' + round(Math.max(0, r.pb) * df) + 'px !important');
+        }
+      }
+      if (!d.length) continue;
+      var mk = r.media || '';
+      if (!groups[mk]) { groups[mk] = []; order.push(mk); }
+      groups[mk].push(r.sel + '{' + d.join(';') + '}');
+    }
+    var out = [];
+    for (var k = 0; k < order.length; k++) {
+      var m = order[k], body = groups[m].join('\n');
+      out.push(m ? '@media ' + m + '{\n' + body + '\n}' : body);
+    }
+    return out.join('\n');
+  }
+  function scaleEl() {
+    var el = D.getElementById('pu-scale');
+    if (!el) { el = D.createElement('style'); el.id = 'pu-scale'; }
+    if (!el.parentNode) D.head.appendChild(el);
+    return el;
+  }
+  function clearFix() {
+    for (var i = 0; i < MINFIX.length; i++) { try { MINFIX[i].style.minHeight = ''; } catch (e) {} }
+    MINFIX = [];
+  }
+  function interactives() {
+    var nodes = D.querySelectorAll('button,a[href],input,select,textarea,[role="button"],[role="tab"],[role="checkbox"],[role="radio"]');
+    var out = [], n = 0;
+    for (var i = 0; i < nodes.length && n < 900; i++) {
+      var e = nodes[i];
+      if (e.closest('#puBar') || e.closest('#puWrap')) continue;
+      var r = e.getBoundingClientRect();
+      if (r.width < 1 || r.height < 1) continue;
+      out.push([e, r.height]); n++;
+    }
+    return out;
+  }
+  function applyScale() {
+    var st = scaleEl();
+    var fs = FONT[state.font] || 1, df = DENS[state.dens] || 1;
+    clearFix();
+    if (fs === 1 && df === 1) { st.textContent = ''; return; }
+    st.textContent = '';
+    var base = interactives();
+    st.textContent = buildCSS();
+    var after = interactives();
+    var map = new Map();
+    for (var i = 0; i < base.length; i++) map.set(base[i][0], base[i][1]);
+    for (var j = 0; j < after.length; j++) {
+      var e = after[j][0], h0 = map.get(e), h1 = after[j][1];
+      if (h0 != null && h0 >= 44 && h1 < 43.6) { e.style.minHeight = '44px'; MINFIX.push(e); }
+    }
+  }
+  function applyRootFont() {
+    var fs = FONT[state.font] || 1;
+    var st = D.getElementById('pu-root');
+    if (!st) { st = D.createElement('style'); st.id = 'pu-root'; D.head.appendChild(st); }
+    st.textContent = fs === 1 ? '' : ':root,html{font-size:' + round(16 * fs) + 'px !important}';
+  }
+
+  /* ---------- UI ---------- */
+  var bar, btnTop, btnOpen, wrap, sheet, lastFocus;
+  function el(tag, cls, txt) { var e = D.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+  function hideAppControls() {
+    var sel = CFG.hide || [];
+    for (var i = 0; i < sel.length; i++) {
+      var nodes;
+      try { nodes = D.querySelectorAll(sel[i]); } catch (e) { continue; }
+      for (var j = 0; j < nodes.length; j++) nodes[j].classList.add('pu-hide');
+    }
+  }
+
+  function appCSS() {
+    if (!CFG.css) return;
+    var st = D.getElementById('pu-app') || D.createElement('style');
+    st.id = 'pu-app';
+    st.textContent = CFG.css;
+    if (!st.parentNode) D.head.appendChild(st);
+  }
+
+  function build() {
+    D.documentElement.setAttribute('data-pu', APP);
+    hideAppControls();
+    appCSS();
+
+    bar = el('div'); bar.id = 'puBar';
+
+    btnTop = el('button', 'pu-ic'); btnTop.type = 'button'; btnTop.id = 'puTop';
+    btnTop.innerHTML = '<span aria-hidden="true">↑</span>';
+    btnTop.hidden = true;
+    btnTop.addEventListener('click', function () {
+      var tgt = CFG.scrollEl ? D.querySelector(CFG.scrollEl) : null;
+      if (tgt) tgt.scrollTo({ top: 0, behavior: 'smooth' });
+      else W.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    btnOpen = el('button', 'pu-main'); btnOpen.type = 'button'; btnOpen.id = 'puOpen';
+    btnOpen.setAttribute('aria-haspopup', 'dialog');
+    btnOpen.setAttribute('aria-expanded', 'false');
+    var ico = el('span', 'pu-ico', '⚙️'); ico.setAttribute('aria-hidden', 'true');
+    var lbl = el('span', 'pu-lbl', '');
+    btnOpen.appendChild(ico); btnOpen.appendChild(lbl);
+    btnOpen.addEventListener('click', openSheet);
+
+    bar.appendChild(btnTop); bar.appendChild(btnOpen);
+
+    /* 시트 */
+    wrap = el('div'); wrap.id = 'puWrap'; wrap.hidden = true;
+    var bd = el('div'); bd.id = 'puBd'; bd.addEventListener('click', closeSheet);
+    sheet = el('div'); sheet.id = 'puSheet'; sheet.setAttribute('tabindex', '-1'); sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-labelledby', 'puTtl');
+    var grip = el('div', 'pu-grip');
+    var hd = el('div', 'pu-hd');
+    var ttl = el('b', '', ''); ttl.id = 'puTtl';
+    var x = el('button', 'pu-x'); x.type = 'button'; x.id = 'puX'; x.innerHTML = '<span aria-hidden="true">✕</span>';
+    x.addEventListener('click', closeSheet);
+    hd.appendChild(ttl); hd.appendChild(x);
+    var body = el('div', 'pu-body'); body.id = 'puBody';
+
+    body.appendChild(group('theme', [['light', 'light'], ['dark', 'dark']], 'theme', false));
+    body.appendChild(group('font', [['sm', 'fsm'], ['md', 'fmd'], ['lg', 'flg']], 'font', true));
+    body.appendChild(group('dens', [['tight', 'dt'], ['normal', 'dn'], ['loose', 'dl']], 'dens', false));
+    if (LANGS.length > 1) {
+      var lg = el('section', 'pu-grp');
+      var lgh = el('h3', '', ''); lgh.id = 'puLangH';
+      var grid = el('div', 'pu-grid'); grid.id = 'puLangBox';
+      lg.appendChild(lgh); lg.appendChild(grid); body.appendChild(lg);
+    }
+    var note = el('p', 'pu-note', ''); note.id = 'puNote';
+    body.appendChild(note);
+
+    sheet.appendChild(grip); sheet.appendChild(hd); sheet.appendChild(body);
+    wrap.appendChild(bd); wrap.appendChild(sheet);
+    D.body.appendChild(wrap);
+
+    if (CFG.bar === 'nav' && CFG.navSel) {
+      var nav = D.querySelector(CFG.navSel);
+      if (nav) {
+        btnOpen.className = 'pu-navbtn';
+        btnOpen.innerHTML = '';
+        var g = el('span', 'g', '⚙️'); g.setAttribute('aria-hidden', 'true');
+        var gl = el('span', 'nl', '');
+        btnOpen.appendChild(g); btnOpen.appendChild(gl);
+        var inBox = nav.querySelector('.tb-in') || nav;
+        inBox.appendChild(btnOpen);
+        nav.setAttribute('data-pu-nav', '1');
+      } else D.body.appendChild(bar);
+    } else {
+      D.body.appendChild(bar);
+    }
+
+    D.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !wrap.hidden) { e.preventDefault(); closeSheet(); }
+    });
+  }
+
+  function group(kind, items, titleKey, hasAu) {
+    var sec = el('section', 'pu-grp');
+    var h = el('h3', '', ''); h.id = 'puH_' + kind; sec.appendChild(h);
+    var seg = el('div', 'pu-seg'); seg.id = 'puSeg_' + kind;
+    seg.setAttribute('role', 'group');
+    for (var i = 0; i < items.length; i++) {
+      (function (val, key) {
+        var b = el('button'); b.type = 'button'; b.setAttribute('data-v', val);
+        b.setAttribute('aria-pressed', 'false');
+        if (hasAu) {
+          var au = el('span', 'au s' + (i + 1), 'Aa'); au.setAttribute('aria-hidden', 'true');
+          b.appendChild(au);
+          var tx = el('span', 'lv', ''); tx.setAttribute('data-k', key);
+          b.appendChild(tx);
+        } else {
+          var tx2 = el('span', 'lv', ''); tx2.setAttribute('data-k', key); b.appendChild(tx2);
+        }
+        b.addEventListener('click', function () {
+          if (kind === 'theme') setTheme(val);
+          else if (kind === 'font') { state.font = val; save(); applyRootFont(); applyScale(); }
+          else if (kind === 'dens') { state.dens = val; save(); applyScale(); }
+          syncAll();
+        });
+        seg.appendChild(b);
+      })(items[i][0], items[i][1]);
+    }
+    sec.appendChild(seg);
+    return sec;
+  }
+
+  var LANG_NAME = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文' };
+  var LANG_SHORT = { ko: 'KO', en: 'EN', ja: 'JA', zh: 'ZH' };
+  function buildLangs() {
+    var box = D.getElementById('puLangBox');
+    if (!box) return;
+    box.innerHTML = '';
+    for (var i = 0; i < LANGS.length; i++) {
+      (function (l) {
+        var b = el('button'); b.type = 'button'; b.setAttribute('data-l', l);
+        b.setAttribute('lang', l === 'zh' ? 'zh-CN' : l);
+        var nm = el('span', '', LANG_NAME[l] || l);
+        var fn = el('span', 'fn', LANG_SHORT[l] || '');
+        b.appendChild(nm); b.appendChild(fn);
+        b.addEventListener('click', function () { setLang(l); });
+        box.appendChild(b);
+      })(LANGS[i]);
+    }
+  }
+
+  function syncThemeAttr() {
+    var t = themeNow() === 'dark' ? 'dark' : 'light';
+    D.documentElement.setAttribute('data-pu-theme', t);
+    return t;
+  }
+
+  function syncAll() {
+    var l = langNow();
+    syncThemeAttr();
+    /* 하단 바 */
+    if (btnOpen) {
+      btnOpen.setAttribute('aria-label', t('bar'));
+      if (CFG.bar === 'nav') { var nl = btnOpen.querySelector('.nl'); if (nl) nl.textContent = t('barShort'); }
+      else { var pl = btnOpen.querySelector('.pu-lbl'); if (pl) pl.textContent = t('bar'); }
+    }
+    if (btnTop) { btnTop.setAttribute('aria-label', t('top')); btnTop.title = t('top'); }
+    /* 시트 문구 */
+    var ttl = D.getElementById('puTtl'); if (ttl) ttl.textContent = t('title');
+    var x = sheet && sheet.querySelector('.pu-x'); if (x) x.setAttribute('aria-label', t('close'));
+    var hTheme = D.getElementById('puH_theme'); if (hTheme) hTheme.textContent = t('theme');
+    var hFont = D.getElementById('puH_font'); if (hFont) hFont.textContent = t('font');
+    var hDens = D.getElementById('puH_dens'); if (hDens) hDens.textContent = t('dens');
+    var hLang = D.getElementById('puLangH'); if (hLang) hLang.textContent = t('lang');
+    var note = D.getElementById('puNote'); if (note) note.textContent = t('note');
+    var k = { theme: ['light', 'dark'], font: ['fsm', 'fmd', 'flg'], dens: ['dt', 'dn', 'dl'] };
+    for (var g in k) {
+      var seg = D.getElementById('puSeg_' + g);
+      if (!seg) continue;
+      var btns = seg.querySelectorAll('button');
+      for (var i = 0; i < btns.length; i++) {
+        var sp = btns[i].querySelector('[data-k]');
+        if (sp) sp.textContent = t(k[g][i]);
+      }
+      var seg2 = D.getElementById('puSeg_' + g);
+      if (g === 'theme') mark(seg2, syncThemeAttr());
+      if (g === 'font') mark(seg2, state.font);
+      if (g === 'dens') mark(seg2, state.dens);
+    }
+    var lb = D.getElementById('puLangBox');
+    if (lb) {
+      var lbn = lb.querySelectorAll('button');
+      for (var j = 0; j < lbn.length; j++) {
+        lbn[j].setAttribute('aria-pressed', lbn[j].getAttribute('data-l') === l ? 'true' : 'false');
+      }
+    }
+  }
+  function mark(seg, val) {
+    if (!seg) return;
+    var btns = seg.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-v') === val ? 'true' : 'false');
+  }
+
+  var locked = false, prevOverflow = '';
+  function openSheet() {
+    BASE = null; collect();
+    wrap.hidden = false;
+    lastFocus = D.activeElement;
+    btnOpen.setAttribute('aria-expanded', 'true');
+    syncAll();
+    W.requestAnimationFrame(function () { wrap.className = 'on'; });
+    if (!locked) { prevOverflow = D.body.style.overflow; D.body.style.overflow = 'hidden'; locked = true; }
+    try { sheet.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function closeSheet() {
+    wrap.className = '';
+    btnOpen.setAttribute('aria-expanded', 'false');
+    if (locked) { D.body.style.overflow = prevOverflow || ''; locked = false; }
+    setTimeout(function () { if (!wrap.className) wrap.hidden = true; }, 200);
+    if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  /* 상단으로 버튼 · 바 표시 조건 */
+  function updTop() {
+    if (!btnTop) return;
+    var tgt = CFG.scrollEl ? D.querySelector(CFG.scrollEl) : null;
+    var y = tgt ? tgt.scrollTop : (W.pageYOffset || D.documentElement.scrollTop || 0);
+    btnTop.hidden = y < 260;
+  }
+  function updVisible() {
+    if (!bar || !CFG.visibleWhen) return;
+    if (updVisible.busy) return;          /* 옵저버 재진입 방지 */
+    updVisible.busy = true;
+    try {
+      var show = true;
+      try { show = !!W[CFG.visibleWhen](); } catch (e) { show = true; }
+      /* 같은 값을 다시 쓰면 setAttribute 가 다시 mutation 을 만들어 무한 루프가 된다 → 값이 바뀔 때만 */
+      if (bar.hidden === show) bar.hidden = !show;
+      if (btnOpen && btnOpen.id === 'puOpen') {
+        var ex = (show && !wrap.hidden) ? 'true' : 'false';
+        if (btnOpen.getAttribute('aria-expanded') !== ex) btnOpen.setAttribute('aria-expanded', ex);
+      }
+    } finally { updVisible.busy = false; }
+  }
+
+  function init() {
+    build();
+    hideAppControls();
+    buildLangs();
+    applyRootFont();
+    applyScale();
+    syncAll();
+    W.addEventListener('scroll', updTop, { passive: true });
+    updTop();
+    /* 앱이 스스로 언어를 바꾼 경우(html lang 변경)에도 시트 문구를 맞춘다 */
+    try {
+      new MutationObserver(function () { syncAll(); }).observe(D.documentElement, { attributes: true, attributeFilter: ['lang', 'data-theme'] });
+    } catch (e) {}
+    if (CFG.visibleWhen) {
+      updVisible();
+      var mo = new MutationObserver(function () { updVisible(); });
+      mo.observe(D.body, { attributes: true, subtree: true, attributeFilter: ['class', 'hidden'] });
+      setInterval(updVisible, 800);
+    }
+  }
+
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  /* 바깥에서 설정을 바꿀 수 있게 */
+  W.PU = {
+    open: openSheet, close: closeSheet,
+    setFont: function (v) { if (FONT[v]) { state.font = v; save(); applyRootFont(); applyScale(); syncAll(); } },
+    setDens: function (v) { if (DENS[v]) { state.dens = v; save(); applyScale(); syncAll(); } },
+    refresh: function () { BASE = null; applyScale(); syncAll(); }
+  };
+})();
+
+</script>
+</body>
+</html>
