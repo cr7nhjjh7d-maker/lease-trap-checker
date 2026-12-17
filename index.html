@@ -1104,6 +1104,21 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
 #puConsent .pu-consent-f{ margin:0 0 10px; padding:0 2px; font-size:12px; line-height:1.55; color:var(--pu-muted); word-break:keep-all; overflow-wrap:anywhere; }
 
 </style>
+<!--SHARE-CSS-START-->
+<style>/* 결과 공유 (2026-12-17) */
+.sharerow{ display:flex; gap:8px; margin:0 0 10px; }
+.sharerow .btn{ flex:1 1 0; min-width:0; white-space:nowrap; gap:4px; }
+#shareCard .cardhead{ margin-bottom:10px; }
+</style>
+<!--SHARE-CSS-END-->
+<!--SEO-OG-START-->
+<link rel="canonical" href="https://cr7nhjjh7d-maker.github.io/lease-trap-checker/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:description" content="보증금 반환 위험도를 0~100으로 계산하고, 단계별 함정 체커와 필수 특약 10종, HUG 금액 요건 점검까지 한 화면에. 4개국어, 로그인 없음.">
+<!--SEO-OG-END-->
 </head>
 <body>
 <div class="app" id="app">
@@ -1197,6 +1212,17 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
         </div>
 
         <p class="note" id="heroNote" data-i18n="heroNote">예상 낙찰가는 시세의 80%로 가정했어요. 실제 경매 결과와 다를 수 있어요.</p>
+      </div>
+
+      <div class="card" id="shareCard">
+        <div class="cardhead">
+          <h2 class="h2"><span aria-hidden="true">🔁</span><span data-i18n="shareTitle">결과 공유</span></h2>
+        </div>
+        <div class="sharerow">
+          <button type="button" class="btn sm" id="btnShareCopy">📋 <span data-i18n="shareCopy">결과 요약 복사</span></button>
+          <button type="button" class="btn sm ghost" id="btnShareLink">🔗 <span data-i18n="shareLink">링크 공유</span></button>
+        </div>
+        <p class="note" data-i18n="shareNote">이름·연락처는 담기지 않아요. 참고용이니 계약 전 공식 확인이 필요해요.</p>
       </div>
 
       <div class="card">
@@ -1503,6 +1529,12 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       aiPromptNums: '부채비율 {rate}% · 경매 예상 손실 {loss} · HUG 한도 {limit}',
       aiPromptAlts: '바꿔 볼 조건과 예상 점수:',
       aiAsk: '이 조건에서 계약 전에 확인할 점과, 보증금을 지키려면 무엇을 바꿔야 하는지 순서대로 알려줘.',
+      shareTitle: '결과 공유',
+      shareCopy: '결과 요약 복사', shareLink: '링크 공유',
+      shareCopied: '결과 요약을 복사했어요', shareLinkCopied: '링크를 복사했어요',
+      shareNeed: '계약 조건을 먼저 입력하면 요약을 만들 수 있어요.',
+      shareNote: '이름·연락처는 담기지 않아요. 참고용이니 계약 전 공식 확인이 필요해요.',
+      shareTail: '내 조건으로 1분 위험 진단 · 참고용 · 무료 · 로그인 없음',
 
       checkIntro: '계약 전 → 계약 당일 → 잔금·입주 순서로 확인하세요. 항목을 누르면 자세한 설명이 나와요.',
       stagePre: '계약 전', stageDay: '계약 당일', stageMove: '잔금·입주',
@@ -1667,6 +1699,12 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       aiPromptNums: 'Debt ratio {rate}% · expected auction loss {loss} · HUG cap {limit}',
       aiPromptAlts: 'Alternatives and their scores:',
       aiAsk: 'Tell me what to check before signing and what to change, in order.',
+      shareTitle: 'Share result',
+      shareCopy: 'Copy summary', shareLink: 'Share link',
+      shareCopied: 'Result summary copied', shareLinkCopied: 'Link copied',
+      shareNeed: 'Enter your contract terms first to build a summary.',
+      shareNote: 'No name or contact details are included. For reference only — confirm officially before signing.',
+      shareTail: '1-minute risk check on my terms · reference only · free · no login',
 
       checkIntro: 'Work through before signing, signing day, then balance and move-in. Tap an item for detail.',
       stagePre: 'Before', stageDay: 'Signing day', stageMove: 'Balance / move-in',
@@ -1831,6 +1869,12 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       aiPromptNums: '負債比率 {rate}% · 競売予想損失 {loss} · HUG限度 {limit}',
       aiPromptAlts: '変えた場合の条件と点数：',
       aiAsk: '契約前に確認する点と、保証金を守るために変えるべき点を順番に教えてください。',
+      shareTitle: '結果を共有',
+      shareCopy: '結果サマリーをコピー', shareLink: 'リンクを共有',
+      shareCopied: '結果サマリーをコピーしました', shareLinkCopied: 'リンクをコピーしました',
+      shareNeed: '先に契約条件を入力するとサマリーを作れます。',
+      shareNote: '氏名・連絡先は含まれません。参考用ですので契約前に公式の確認をしてください。',
+      shareTail: '自分の条件で1分リスク診断 · 参考用 · 無料 · ログイン不要',
 
       checkIntro: '契約前 → 契約当日 → 残金・入居の順に確認してください。項目を押すと説明が出ます。',
       stagePre: '契約前', stageDay: '契約当日', stageMove: '残金・入居',
@@ -1995,6 +2039,12 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       aiPromptNums: '负债比 {rate}% · 拍卖预计损失 {loss} · HUG 上限 {limit}',
       aiPromptAlts: '可调整的条件与预计分数：',
       aiAsk: '签合同前要确认什么，押金要守住需要改什么，请按顺序告诉我。',
+      shareTitle: '分享结果',
+      shareCopy: '复制结果摘要', shareLink: '分享链接',
+      shareCopied: '已复制结果摘要', shareLinkCopied: '已复制链接',
+      shareNeed: '请先输入合同条件后再生成摘要。',
+      shareNote: '不包含姓名和联系方式。仅供参考，签约前请向官方确认。',
+      shareTail: '用我的条件做1分钟风险诊断 · 仅供参考 · 免费 · 无需登录',
 
       checkIntro: '按签约前 → 签约当天 → 尾款·入住的顺序检查。点项目可看详细说明。',
       stagePre: '签约前', stageDay: '签约当天', stageMove: '尾款·入住',
@@ -3578,6 +3628,55 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
         if (m.score === null) { toast(T('aiNeed')); return; }
         var text = E.promptText(state.form, m, state.lang, T);
         copyText(text, 'aiCopied', 'aiTitle');
+      });
+    }
+
+    /* 결과 공유 (2026-12-17) — 이름·연락처 없는 1탭 요약 + 링크 */
+    var SHARE_URL = (function () {
+      var lk = document.querySelector('link[rel="canonical"]');
+      return (lk && lk.href) ? lk.href : (location.origin + location.pathname);
+    })();
+    function shareSummary() {
+      var m = E.analyze(state.form);
+      if (m.score === null) return '';
+      var lv = 'lv' + m.level.charAt(0).toUpperCase() + m.level.slice(1);
+      var out = [T('appName') + ' — ' + T(lv) + ' ' + m.score + '/100'];
+      out.push(T('heroRate') + ': ' + (m.rate === null ? '—' : E.pct(m.rate) + '%'));
+      var bad = 0;
+      for (var si = 0; si < m.reasons.length && bad < 2; si++) {
+        if (!m.reasons[si].bad) continue;
+        out.push('⚠️ ' + E.reasonText(m.reasons[si], state.lang, T));
+        bad += 1;
+      }
+      out.push(T('shareTail'));
+      out.push(SHARE_URL);
+      return out.join('\n');
+    }
+    var shareCopyBtn = $('btnShareCopy');
+    if (shareCopyBtn) {
+      shareCopyBtn.addEventListener('click', function () {
+        var txt = shareSummary();
+        if (!txt) { toast(T('shareNeed')); return; }
+        copyText(txt, 'shareCopied', 'shareTitle');
+      });
+    }
+    var shareLinkBtn = $('btnShareLink');
+    if (shareLinkBtn) {
+      shareLinkBtn.addEventListener('click', function () {
+        var txt = shareSummary();
+        if (window.navigator && window.navigator.share) {
+          try {
+            var pr = window.navigator.share({ title: T('appName'), text: txt || T('shareTail'), url: SHARE_URL });
+            if (pr && pr.catch) {
+              pr.catch(function (err) {
+                if (err && err.name === 'AbortError') return;
+                copyText(SHARE_URL, 'shareLinkCopied', 'shareTitle');
+              });
+            }
+            return;
+          } catch (e) {}
+        }
+        copyText(SHARE_URL, 'shareLinkCopied', 'shareTitle');
       });
     }
 
