@@ -1,6 +1,6 @@
 /* Service Worker — 전세·월세 계약 함정 체커 (같은 출처 정적 파일만 캐시, 외부 요청 없음) */
 'use strict';
-var VERSION = 'ltc-pwa-20261217a';
+var VERSION = 'ltc-pwa-20261217b';
 var PRECACHE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './og-image.png'];
 
 self.addEventListener('install', function (e) {
