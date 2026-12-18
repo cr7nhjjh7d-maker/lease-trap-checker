@@ -725,6 +725,11 @@ select.fin { -webkit-appearance: none; appearance: none; background-image: none;
 .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .001ms !important; transition-duration: .001ms !important; } }
 
+/* ---------- 결과 화면 하단 응원 1줄 (2026-12-19) ---------- */
+.cheer { margin: 18px 2px 2px; padding: 12px 14px; border-radius: var(--r-md); border: 1px solid var(--line);
+  background: var(--panel2); color: var(--ink); font-size: 13.5px; line-height: 1.6; font-weight: 600;
+  text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+
 /* ---------- 익명 의견 폼 (2026-12-18) ---------- */
 .feedback { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 18px 2px 0; text-align: center; }
 .feedback .btn-feedback { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 16px;
@@ -753,6 +758,19 @@ html[data-pu-theme="light"]{
   --pu-barline:rgba(15,23,35,.10);
   --pu-chip:#FBFCFE;
   --pu-shadow:0 -18px 48px -18px rgba(15,23,35,.28);
+}
+html[data-pu-theme="sepia"]{
+  --pu-surface:#FBF3DF;
+  --pu-surface2:#EFE2C4;
+  --pu-ink:#33261A;
+  --pu-ink2:#5B4932;
+  --pu-muted:#7C6A50;
+  --pu-line:rgba(60,40,15,.16);
+  --pu-line2:rgba(60,40,15,.28);
+  --pu-bar:rgba(251,243,223,.94);
+  --pu-barline:rgba(60,40,15,.12);
+  --pu-chip:#F6ECD2;
+  --pu-shadow:0 -18px 48px -18px rgba(60,40,15,.28);
 }
 html[data-pu-theme="dark"], html[data-pu]:not([data-pu-theme]){
   --pu-surface:#171C26;
@@ -1320,6 +1338,8 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
         <p class="note" id="savedEmpty" data-i18n="savedEmpty">저장한 진단이 없어요.</p>
       </div>
 
+      <p class="cheer" data-i18n="cheer"></p>
+
       <div class="airow" id="aiSlot"><button type="button" class="btn aibtn" id="aiCopy"><span aria-hidden="true">🤖</span><span data-i18n="aiBtn">AI에게 이 조건 더 물어보기</span></button></div>
     </section>
 
@@ -1572,6 +1592,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       basisDate: '기준일 2026년 12월 17일 · 제도와 요율은 바뀔 수 있어요',
       disclaimer: '참고용이에요. 최종 계약 전 등기부등본·건축물대장을 직접 확인하고, 필요하면 공인중개사·대한법률구조공단·HUG에 확인하세요. 이 앱은 법률 자문이 아니에요.',
       footer: '로그인·서버 없음 · 입력값은 이 기기에만 · 참고용 진단',
+      cheer: '미리 확인하신 것만으로도 큰 실수를 막으신 거예요. 좋은 계약 되시길 바랍니다.',
 
       rRate: '선순위 채권까지 더한 부채비율이 {p}%예요. 집값이 그만큼 떨어지면 보증금을 받을 담보가 사라져요.',
       rSenior: '근저당 채권최고액이 {v}(집값의 {p}%)예요. 경매에서는 이 돈을 먼저 가져가요.',
@@ -1737,6 +1758,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       basisDate: 'Basis date 17 Dec 2026 · rules and rates can change',
       disclaimer: 'For reference only. Before signing, check the registry and building register yourself and confirm with a licensed agent, the Korea Legal Aid Corporation, or HUG. This app is not legal advice.',
       footer: 'No login, no server · values stay on this device · reference check',
+      cheer: 'Checking in advance already saves you from costly mistakes. Wishing you a good contract.',
 
       rRate: 'Debt including senior claims is {p}% of the value. A fall of that size leaves no collateral for your deposit.',
       rSenior: 'The mortgage maximum is {v}, or {p}% of the value, and it is paid first in an auction.',
@@ -1902,6 +1924,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       basisDate: '基準日 2026年12月17日 · 制度と料率は変わることがあります',
       disclaimer: '参考用です。契約前に登記簿と建築物台帳を自分で確認し、必要なら公認仲介士・大韓法律構造公団・HUGに確認してください。このアプリは法律相談ではありません。',
       footer: 'ログイン・サーバーなし · 入力値はこの端末にのみ · 参考用の診断',
+      cheer: '事前に確認しただけで、大きな失敗を防げています。良い契約になりますように。',
 
       rRate: '先順位債権まで含めた負債比率は{p}%です。その分価格が下がると保証金の担保が消えます。',
       rSenior: '根抵当の債権最高額は{v}（価格の{p}%）で、競売では先に持っていかれます。',
@@ -2067,6 +2090,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       basisDate: '基准日 2026年12月17日 · 制度与费率可能变化',
       disclaimer: '仅供参考。签约前请自己确认登记簿与建筑台账，必要时向持牌中介、大韩法律救助公团或 HUG 确认。本应用不是法律意见。',
       footer: '无需登录·没有服务器 · 输入值只在这台设备 · 参考诊断',
+      cheer: '提前核对一遍，就已经避开很多大坑了。祝你签下满意的合同。',
 
       rRate: '加上优先债权后的负债比是{p}%。房价跌这么多，押金就没有担保了。',
       rSenior: '最高额抵押债权为{v}（占房价{p}%），拍卖时先被拿走。',
@@ -3736,22 +3760,22 @@ window.PU_CFG={"app": "ltc", "asOf": "2026-12-17", "hide": ["#langBtn", "#themeB
   /* ---------- 문구 ---------- */
   var TX = {
     ko: { bar: '화면 설정', barShort: '설정', title: '화면 설정', close: '닫기', top: '맨 위로', list: '목록', copied: '복사했어요', copyHint: '이 기기에서는 자동 복사가 막혀 있어요. 아래 글자를 길게 눌러 복사해 주세요.', copySel: '전체 선택', copyTitle: '복사할 내용',
-      theme: '테마', light: '라이트', dark: '다크',
+      theme: '테마', light: '라이트', dark: '다크', sep: '세피아',
       font: '글자 크기', fsm: '작게', fmd: '보통', flg: '크게',
       dens: '화면 여백', dt: '촘촘', dn: '보통', dl: '여유',
       lang: '언어', note: '설정은 이 기기에 저장되어 다음에도 그대로 적용됩니다.' },
     en: { bar: 'Display', barShort: 'Display', title: 'Display settings', close: 'Close', top: 'Back to top', list: 'List', copied: 'Copied', copyHint: 'Automatic copy is blocked on this device. Press and hold the text below to copy it.', copySel: 'Select all', copyTitle: 'Text to copy',
-      theme: 'Theme', light: 'Light', dark: 'Dark',
+      theme: 'Theme', light: 'Light', dark: 'Dark', sep: 'Sepia',
       font: 'Text size', fsm: 'Small', fmd: 'Default', flg: 'Large',
       dens: 'Spacing', dt: 'Tight', dn: 'Default', dl: 'Roomy',
       lang: 'Language', note: 'Saved on this device and applied next time too.' },
     ja: { bar: '画面設定', barShort: '設定', title: '画面設定', close: '閉じる', top: 'ページ上部へ', list: '一覧', copied: 'コピーしました', copyHint: 'この端末では自動コピーが使えません。下の文字を長押ししてコピーしてください。', copySel: 'すべて選択', copyTitle: 'コピーする内容',
-      theme: 'テーマ', light: 'ライト', dark: 'ダーク',
+      theme: 'テーマ', light: 'ライト', dark: 'ダーク', sep: 'セピア',
       font: '文字サイズ', fsm: '小', fmd: '標準', flg: '大',
       dens: '余白', dt: '詰める', dn: '標準', dl: 'ゆったり',
       lang: '言語', note: '設定はこの端末に保存され、次回も適用されます。' },
     zh: { bar: '屏幕设置', barShort: '设置', title: '屏幕设置', close: '关闭', top: '回到顶部', list: '列表', copied: '已复制', copyHint: '此设备无法自动复制，请长按下方文字复制。', copySel: '全选', copyTitle: '要复制的内容',
-      theme: '主题', light: '浅色', dark: '深色',
+      theme: '主题', light: '浅色', dark: '深色', sep: '复古米色',
       font: '字号', fsm: '小', fmd: '标准', flg: '大',
       dens: '行距', dt: '紧凑', dn: '标准', dl: '宽松',
       lang: '语言', note: '设置保存在本机，下次打开同样适用。' }
@@ -4047,7 +4071,9 @@ window.PU_CFG={"app": "ltc", "asOf": "2026-12-17", "hide": ["#langBtn", "#themeB
     hd.appendChild(ttl); hd.appendChild(x);
     var body = el('div', 'pu-body'); body.id = 'puBody';
 
-    body.appendChild(group('theme', [['light', 'light'], ['dark', 'dark']], 'theme', false));
+    var themeItems = [['light', 'light'], ['dark', 'dark']];
+    if (CFG.sepia) themeItems.push(['sepia', 'sep']);
+    body.appendChild(group('theme', themeItems, 'theme', false));
     body.appendChild(group('font', [['sm', 'fsm'], ['md', 'fmd'], ['lg', 'flg']], 'font', true));
     body.appendChild(group('dens', [['tight', 'dt'], ['normal', 'dn'], ['loose', 'dl']], 'dens', false));
     if (LANGS.length > 1) {
@@ -4143,7 +4169,8 @@ window.PU_CFG={"app": "ltc", "asOf": "2026-12-17", "hide": ["#langBtn", "#themeB
   }
 
   function syncThemeAttr() {
-    var t = themeNow() === 'dark' ? 'dark' : 'light';
+    var raw = themeNow();
+    var t = raw === 'dark' ? 'dark' : (raw === 'sepia' && CFG.sepia ? 'sepia' : 'light');
     D.documentElement.setAttribute('data-pu-theme', t);
     return t;
   }
@@ -4166,7 +4193,7 @@ window.PU_CFG={"app": "ltc", "asOf": "2026-12-17", "hide": ["#langBtn", "#themeB
     var hDens = D.getElementById('puH_dens'); if (hDens) hDens.textContent = t('dens');
     var hLang = D.getElementById('puLangH'); if (hLang) hLang.textContent = t('lang');
     var note = D.getElementById('puNote'); if (note) note.textContent = t('note');
-    var k = { theme: ['light', 'dark'], font: ['fsm', 'fmd', 'flg'], dens: ['dt', 'dn', 'dl'] };
+    var k = { theme: CFG.sepia ? ['light', 'dark', 'sep'] : ['light', 'dark'], font: ['fsm', 'fmd', 'flg'], dens: ['dt', 'dn', 'dl'] };
     for (var g in k) {
       var seg = D.getElementById('puSeg_' + g);
       if (!seg) continue;
