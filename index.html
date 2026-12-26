@@ -744,6 +744,22 @@ select.fin { -webkit-appearance: none; appearance: none; background-image: none;
   font-size: 12.5px; font-weight: 800; line-height: 1.45; text-align: left;
   word-break: keep-all; overflow-wrap: anywhere; }
 html:lang(ja) .refwarn, html:lang(zh) .refwarn { word-break: normal; }
+
+/* ── 기준일 경과 경고 배지 — 30일 amber · 60일 이상 red (2026-12-26, 안전 기능 1) ── */
+.asofage { display: block; margin: 0 0 10px; padding: 7px 10px 7px 11px; border-radius: 10px;
+  border-left: 4px solid var(--amber); background: var(--panel2);
+  color: color-mix(in srgb, var(--amber) 86%, var(--ink));
+  font-size: 12.5px; font-weight: 800; line-height: 1.45; text-align: left;
+  word-break: keep-all; overflow-wrap: anywhere; }
+.asofage.alert { border-left-color: var(--high); color: color-mix(in srgb, var(--high) 90%, var(--ink)); }
+.asofage[hidden] { display: none !important; }
+html:lang(ja) .asofage, html:lang(zh) .asofage { word-break: normal; }
+
+/* ── 공식 기관 직행 버튼 (2026-12-26, 안전 기능 3) ── */
+.offcard .cardhead { margin-bottom: 2px; }
+.offgrid { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.offgrid a.offlink { width: 100%; min-height: var(--tap); text-decoration: none; justify-content: flex-start; text-align: left; }
+.offgrid a.offlink span:last-child { margin-left: auto; color: var(--blue); font-size: 15px; flex: 0 0 auto; }
 </style>
 <!--PU-HEAD-->
 <style id="pu-css">
@@ -1181,6 +1197,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
 
       <div class="card hero lvl-none" id="heroCard">
         <p class="refwarn" data-i18n="refWarn"></p>
+        <p class="asofage" data-asof-age hidden></p>
         <div class="hero-top">
           <div class="gauge" id="gaugeBox" role="img" aria-label="보증금 반환 위험도" data-i18n-aria="heroScore">
             <svg viewBox="0 0 240 140" aria-hidden="true" class="gaugesvg">
@@ -1235,6 +1252,15 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
         </div>
 
         <p class="note" id="heroNote" data-i18n="heroNote">예상 낙찰가는 시세의 80%로 가정했어요. 실제 경매 결과와 다를 수 있어요.</p>
+      </div>
+
+      <div class="card offcard" id="offCard">
+        <div class="cardhead"><h2 class="h2"><span aria-hidden="true">🔗</span><span data-i18n="offTitle">공식 기관에서 직접 확인</span></h2></div>
+        <p class="note" data-i18n="offHint">버튼을 누르면 공식 기관 페이지가 열려요. 실제 보증 가능 여부·한도는 공식 안내가 기준이에요.</p>
+        <div class="offgrid">
+          <a class="btn ghost offlink" href="https://www.khug.or.kr/" target="_blank" rel="noopener noreferrer"><span data-i18n="offHug">HUG 전세보증금반환보증 확인</span><span aria-hidden="true">↗</span></a>
+          <a class="btn ghost offlink" href="https://www.iros.go.kr/" target="_blank" rel="noopener noreferrer"><span data-i18n="offIros">인터넷등기소 등기부등본 열람</span><span aria-hidden="true">↗</span></a>
+        </div>
       </div>
 
       <div class="card">
@@ -1457,6 +1483,12 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
   var STR = {
     ko: {
       feedbackBtn: '의견 보내기', feedbackNote: '익명 Google 폼 · 로그인·이메일 수집 없음', feedbackAria: '익명 Google 폼으로 의견 보내기(새 탭에서 열립니다)',
+      asOfAgeWarn: '기준일로부터 {n}일 경과 — 최신 기준 확인 권장',
+      asOfAgeAlert: '기준일로부터 {n}일 경과 — 규정 변동 가능성 높음, 공식 사이트에서 꼭 확인하세요',
+      offTitle: '공식 기관에서 직접 확인',
+      offHint: '버튼을 누르면 공식 기관 페이지가 열려요. 실제 보증 가능 여부·한도는 공식 안내가 기준이에요.',
+      offHug: 'HUG 전세보증금반환보증 확인',
+      offIros: '인터넷등기소 등기부등본 열람',
       appName: '전세·월세 함정 체커',
       tagline: '1분 위험 진단 · 단계별 함정 체커 · 필수 특약 10종',
       tabsLabel: '기능 탭',
@@ -1624,6 +1656,12 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
 
     en: {
       feedbackBtn: 'Send feedback', feedbackNote: 'Anonymous Google Form · no login or email collected', feedbackAria: 'Send feedback through an anonymous Google Form (opens in a new tab)',
+      asOfAgeWarn: '{n} days since the basis date — check for updated figures',
+      asOfAgeAlert: '{n} days since the basis date — rules may have changed; check the official site',
+      offTitle: 'Check directly at the official site',
+      offHint: 'Opens the official page. Real eligibility and limits follow the official notice.',
+      offHug: 'HUG jeonse deposit return guarantee',
+      offIros: 'Internet Registry Office — registry copy',
       appName: 'Lease Trap Checker',
       tagline: '1-minute risk score · step-by-step traps · 10 must-have clauses',
       tabsLabel: 'Sections',
@@ -1791,6 +1829,12 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
 
     ja: {
       feedbackBtn: 'ご意見を送る', feedbackNote: '匿名の Google フォーム · ログイン・メール収集なし', feedbackAria: '匿名の Google フォームでご意見を送る（新しいタブで開きます）',
+      asOfAgeWarn: '基準日から{n}日経過 — 最新の基準をご確認ください',
+      asOfAgeAlert: '基準日から{n}日経過 — 制度変更の可能性が高いため、公式サイトで必ず確認してください',
+      offTitle: '公式サイトで直接確認',
+      offHint: 'ボタンを押すと公式ページが開きます。実際の保証可否・限度は公式案内が基準です。',
+      offHug: 'HUG チョンセ保証金返還保証を確認',
+      offIros: 'インターネット登記所 登記簿閲覧',
       appName: '賃貸契約トラップ診断',
       tagline: '1分リスク診断・段階別チェック・必須特約10種',
       tabsLabel: '機能タブ',
@@ -1958,6 +2002,12 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
 
     zh: {
       feedbackBtn: '发送意见', feedbackNote: '匿名 Google 表单 · 不收集登录信息或邮箱', feedbackAria: '通过匿名 Google 表单发送意见（在新标签页打开）',
+      asOfAgeWarn: '距基准日已过 {n} 天 — 建议确认最新标准',
+      asOfAgeAlert: '距基准日已过 {n} 天 — 规定可能已变动，请务必在官方网站确认',
+      offTitle: '前往官方机构直接确认',
+      offHint: '点击后打开官方页面。实际能否受保与额度以官方说明为准。',
+      offHug: 'HUG 全租押金返还保证',
+      offIros: '网上登记所 登记簿查阅',
       appName: '租房合同陷阱检测',
       tagline: '1分钟风险诊断 · 分阶段检查 · 必备特约10条',
       tabsLabel: '功能标签',
@@ -2474,6 +2524,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
     LANGS: LANGS, LANG_NAME: LANG_NAME, LANG_SHORT: LANG_SHORT, LOCALE: LOCALE,
     STR: STR, STAGES: STAGES, CLAUSES: CLAUSES, LINKS: LINKS, PRESETS: PRESETS,
     PROMPT_STATIC: PROMPT_STATIC,
+    ASOF: '2026-12-17',
     CONVERT_RATE: 0.065, HUG_RATIO: 0.9, SENIOR_SHARE: 0.6, AUCTION_RATIO: 0.8, PUBLIC_FACTOR: 1.26
   };
   root.LTC = API;
@@ -2531,6 +2582,18 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
   }
 
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  /* 안전 기능 1: 기준일(asOf) 경과 배지 — 30일 이상 warn, 60일 이상 alert, 30일 미만 ok */
+  function asOfAge(asOf, now) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(asOf || ''));
+    if (!m) return { days: 0, level: 'ok' };
+    var base = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+    var n = (now && typeof now.getFullYear === 'function') ? now : new Date();
+    var today = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
+    var days = Math.floor((today - base) / 86400000);
+    if (!(days > 0)) days = 0;
+    return { days: days, level: days >= 60 ? 'alert' : (days >= 30 ? 'warn' : 'ok') };
+  }
 
   /* ------------------------------------------------------------- 점수 곡선 */
   function fRate(r) {
@@ -2770,7 +2833,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
     fmtNum: fmtNum, money: money, won: won, shortWon: shortWon, pct: pct, levelOf: levelOf,
     marketOf: marketOf, metrics: metrics, analyze: analyze, alternatives: alternatives, reasons: reasons,
     scoreWith: scoreWith, promptText: promptText, reasonText: reasonText, altLabel: altLabel,
-    altReason: altReason
+    altReason: altReason, asOfAge: asOfAge
   };
   root.LTC_E = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
@@ -2815,6 +2878,31 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
   }
   function T2(obj) { return obj[state.lang] || obj.ko; }
   function lvKey(lvl) { return 'lv' + lvl.charAt(0).toUpperCase() + lvl.slice(1); }
+
+  /* ── 기준일 경과 배지 (안전 기능 1) · 공식 직행 버튼 새 탭(안전 기능 3) ── */
+  function renderAsOfAge() {
+    var nodes = document.querySelectorAll('.asofage');
+    if (!nodes.length) return;
+    var info = E.asOfAge(D.ASOF, new Date());
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (info.level === 'ok') {
+        el.hidden = true; el.textContent = ''; el.className = 'asofage';
+        el.removeAttribute('data-level'); el.removeAttribute('data-days');
+        continue;
+      }
+      el.hidden = false;
+      el.className = 'asofage ' + info.level;
+      el.setAttribute('data-level', info.level);
+      el.setAttribute('data-days', String(info.days));
+      el.textContent = T(info.level === 'alert' ? 'asOfAgeAlert' : 'asOfAgeWarn', { n: info.days });
+    }
+  }
+  function enhanceOfficialLinks() {
+    if (IS_MINI) return;
+    var links = document.querySelectorAll('a.offlink');
+    for (var i = 0; i < links.length; i++) links[i].setAttribute('target', '_blank');
+  }
 
   function read(key, fb) { try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } }
   function write(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
@@ -2972,6 +3060,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
     var toLight = state.theme === 'dark';
     tb.textContent = toLight ? '☀️' : '🌙';
     tb.setAttribute('aria-label', T(toLight ? 'themeToLight' : 'themeToDark'));
+    renderAsOfAge();
   }
 
   function applyTheme() {
@@ -3684,6 +3773,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
     loadAll();
     document.documentElement.setAttribute('data-theme', state.theme);
     document.documentElement.lang = state.lang;
+    enhanceOfficialLinks();
     buildTicks();
     buildRefs();
     bind();
